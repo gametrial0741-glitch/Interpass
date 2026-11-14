@@ -1,0 +1,825 @@
+[
+ {
+  "id": 1,
+  "slug": "uk-student-visa-applicants-must-show-more-money",
+  "status": "published",
+  "c": "visa",
+  "k": "uk",
+  "g": [
+   "mid",
+   "up"
+  ],
+  "d": "2026-09-14",
+  "f": 1,
+  "src": [
+   {
+    "name": "University of Bath",
+    "url": "https://www.bath.ac.uk/announcements/upcoming-changes-affecting-student-visa-applications/"
+   },
+   {
+    "name": "Expat.com",
+    "url": "https://www.expat.com/en/expat-mag/13060-living-working-or-studying-in-the-uk-what-changes-from-october-2026.html"
+   }
+  ],
+  "th": {
+   "t": "ยื่นวีซ่านักเรียน UK ตั้งแต่ 30 พ.ย. ต้องแสดงเงินค่าครองชีพมากขึ้น",
+   "s": "กฎใหม่ของรัฐบาลอังกฤษขยับยอดเงินขั้นต่ำที่ต้องมีในบัญชีตอนยื่นวีซ่า Student ใครเรียนในลอนดอนต้องมีอย่างน้อย £1,570 ต่อเดือน นอกลอนดอน £1,203 ต่อเดือน",
+   "pts": [
+    "ใช้กับใบสมัครวีซ่าที่ยื่นตั้งแต่ 30 พ.ย. 2026 เป็นต้นไป",
+    "คิดค่าครองชีพสูงสุด 9 เดือน คือ £14,130 ในลอนดอน และ £10,827 นอกลอนดอน",
+    "เงินต้องอยู่ในบัญชีต่อเนื่องอย่างน้อย 28 วันก่อนยื่น รวมกับค่าเรียนปีแรก"
+   ],
+   "body": [
+    "การเปลี่ยนแปลงนี้มาจากเอกสารแก้ไขกฎตรวจคนเข้าเมืองของ UK (Statement of Changes HC 584) ลงวันที่ 3 ก.ย. 2026 รัฐบาลอธิบายว่ายอดใหม่อิงกับเงินกู้ค่าครองชีพที่นักศึกษาในประเทศได้รับ",
+    "สำหรับนักเรียนที่เรียนนอกลอนดอน ยอดต่อเดือนขยับจาก £1,171 เป็น £1,203 ส่วนในลอนดอนเป็น £1,570 ผู้ยื่นต้องแสดงเงินสำหรับทุกเดือนของคอร์ส แต่ไม่เกิน 9 เดือน",
+    "เรื่องที่หลายครอบครัวพลาดคือกฎ 28 วัน ยอดค่าครองชีพรวมกับค่าเรียนของปีการศึกษาแรก ต้องอยู่ในบัญชีต่อเนื่องอย่างน้อย 28 วันก่อนวันยื่น ถ้ายอดลดต่ำกว่าเกณฑ์แม้วันเดียว อาจถูกปฏิเสธวีซ่าได้",
+    "ยอดเหล่านี้ยังไม่รวมค่าธรรมเนียมวีซ่าและค่า Immigration Health Surcharge ใครยื่นก่อน 30 พ.ย. ยังใช้เกณฑ์เดิม"
+   ],
+   "why": "นักเรียนไทยที่จะเริ่มเรียนที่ UK ในเดือนมกราคม หรือยื่นวีซ่าสำหรับเปิดเทอมกันยายนปีหน้า จะใช้เกณฑ์ใหม่ทั้งหมด ผู้ปกครองควรโอนเงินเข้าบัญชีให้ครบก่อนวันยื่นอย่างน้อย 28 วัน และคำนวณโดยเผื่ออัตราแลกเปลี่ยนไว้ด้วย",
+   "todo": [
+    "เช็กว่าโรงเรียนหรือมหาลัยอยู่ในลอนดอนหรือไม่ เพื่อใช้ยอดที่ถูกต้อง",
+    "รวมค่าเรียนปีแรกที่ยังไม่จ่ายกับค่าครองชีพ 9 เดือน แล้วเผื่อค่าเงินผันผวน",
+    "เก็บ statement ที่แสดงยอดครบต่อเนื่อง 28 วัน และลองใช้ตัวคำนวณในหน้า \"ผู้ปกครอง\""
+   ],
+   "q": [
+    "ทำไมรัฐบาลจึงอิงยอดเงินกับค่าครองชีพของนักศึกษาในประเทศ คิดว่ายุติธรรมไหม",
+    "ถ้าเป็นผู้กำหนดนโยบาย จะชั่งน้ำหนักระหว่างการคัดกรองผู้สมัครกับการเปิดโอกาสให้ครอบครัวรายได้ปานกลางอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "UK student visa applicants must show more money from 30 November",
+   "s": "New UK rules raise the minimum living-cost funds needed for a Student visa: at least £1,570 a month in London and £1,203 a month elsewhere.",
+   "pts": [
+    "Applies to applications made on or after 30 November 2026",
+    "Living costs count for up to nine months: £14,130 in London, £10,827 outside",
+    "Funds plus first-year tuition must be held for 28 consecutive days before applying"
+   ],
+   "body": [
+    "The change comes from a Statement of Changes to the Immigration Rules (HC 584) dated 3 September 2026. The government says the new figures are linked to the maintenance loans available to home students.",
+    "Outside London, the monthly figure rises from £1,171 to £1,203; in London it is £1,570. Applicants must cover every month of the course, up to a maximum of nine.",
+    "The 28-day rule catches many families out: living costs plus the first year’s tuition must stay in the account for at least 28 consecutive days before the application. Dropping below the threshold for even a day can lead to a refusal.",
+    "The figures exclude the visa fee and the Immigration Health Surcharge. Anyone applying before 30 November stays on the old amounts."
+   ],
+   "why": "Thai students starting in January, or applying ahead of a September start, will all use the new figures. Parents should move funds in at least 28 days before applying and leave a margin for exchange-rate swings.",
+   "todo": [
+    "Check whether the school or university is in London",
+    "Add unpaid first-year tuition to nine months of living costs, plus a currency buffer",
+    "Keep statements showing 28 days of continuous funds"
+   ],
+   "q": [
+    "Is it fair to link the amount to home students’ living-cost loans?",
+    "How should policymakers balance screening applicants with access for middle-income families?"
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "slug": "cambridge-as-a-level-june-2027-results-come",
+  "status": "published",
+  "c": "exam",
+  "k": "uk",
+  "g": [
+   "up"
+  ],
+  "d": "2026-11-03",
+  "src": [
+   {
+    "name": "Bernama / Cambridge International",
+    "url": "https://bernama.com/en/press/news.php?id=2629436"
+   }
+  ],
+  "th": {
+   "t": "Cambridge AS & A Level รอบ June 2027 ประกาศผลเร็วขึ้นเกือบ 2 สัปดาห์",
+   "s": "Cambridge International จะประกาศผลสอบ AS & A Level รอบ June 2027 วันที่ 28 ก.ค. 2027 ให้นักเรียนมีเวลายืนยันที่เรียน ทำวีซ่า และเตรียมเดินทางมากขึ้น",
+   "pts": [
+    "ผลรอบ June 2027 ออกวันที่ 28 ก.ค. 2027",
+    "เร็วกว่ารอบก่อน ๆ เกือบ 2 สัปดาห์",
+    "ผล IGCSE และ O Level รอบ June ยังออกวันเดิม"
+   ],
+   "body": [
+    "Cambridge University Press & Assessment ประกาศเรื่องนี้เมื่อ 3 พ.ย. 2026 โดยบอกว่าตัดสินใจจากเสียงของโรงเรียน นักเรียน และครอบครัว ที่ต้องการให้ผลออกเร็วขึ้น",
+    "เหตุผลหลักคือเพิ่มเวลาให้นักเรียนยืนยันที่เรียนในมหาลัย ลงทะเบียน ยื่นวีซ่า และจัดการเดินทาง ในบางประเทศ นักเรียนจะเข้าเรียนมหาลัยได้ภายในปีเดียวกับที่สอบจบ ซึ่งเดิมทำไม่ได้",
+    "ผลสอบรอบ March และ November รวมทั้ง IGCSE และ O Level รอบ June ยังใช้วันประกาศผลเดิม"
+   ],
+   "why": "นักเรียนไทยที่สอบ A-Level ของ Cambridge แล้วยื่นมหาลัย UK จะรู้ผลก่อนวันประกาศผล A-Level ฝั่ง UK (12 ส.ค. 2027) จึงมีเวลาเตรียมวีซ่าและที่พักก่อนเปิดเทอมเดือนกันยายนมากขึ้น",
+   "todo": [
+    "บอกครูแนะแนวให้ปรับแผนยืนยันที่เรียนตามวันใหม่",
+    "เตรียมเอกสารวีซ่าส่วนอื่นให้พร้อมก่อน 28 ก.ค.",
+    "เช็กว่าโรงเรียนสอบกับ Cambridge หรือ Pearson Edexcel เพราะวันประกาศผลต่างกัน"
+   ],
+   "q": [
+    "การประกาศผลเร็วขึ้นมีข้อเสียไหม เช่น เวลาตรวจข้อสอบที่สั้นลง",
+    "ปฏิทินการศึกษาที่ไม่ตรงกันของแต่ละประเทศส่งผลต่อนักเรียนต่างชาติอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "Cambridge AS & A Level June 2027 results come almost two weeks earlier",
+   "s": "Cambridge International will release June 2027 AS & A Level results on 28 July 2027, giving students more time to confirm places, apply for visas and plan travel.",
+   "pts": [
+    "June 2027 results out on 28 July 2027",
+    "Almost two weeks earlier than before",
+    "IGCSE and O Level June results keep their usual date"
+   ],
+   "body": [
+    "Cambridge University Press & Assessment announced the change on 3 November 2026, saying schools, students and families had asked for earlier results.",
+    "The aim is more time to confirm university places, enrol, apply for visas and arrange travel. In some countries students can now start university in the same calendar year, which was not possible before.",
+    "March and November series dates, and June IGCSE and O Level dates, are unchanged."
+   ],
+   "why": "Thai students using Cambridge A Levels for UK universities will now get results before UK A Level results day (12 August 2027), leaving more time for visas and housing.",
+   "todo": [
+    "Tell your counsellor so your confirmation plan reflects the new date",
+    "Have other visa documents ready before 28 July",
+    "Check whether your school uses Cambridge or Pearson Edexcel"
+   ],
+   "q": [
+    "Are there downsides to faster results, such as shorter marking time?",
+    "How do mismatched academic calendars affect international students?"
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "slug": "us-f-1-visas-four-year-limit-and",
+  "status": "published",
+  "c": "visa",
+  "k": "us",
+  "g": [
+   "up"
+  ],
+  "d": "2026-09-14",
+  "src": [
+   {
+    "name": "Poets&Quants / Inside Higher Ed",
+    "url": "https://poetsandquants.com/2026/09/14/5-things-to-know-about-new-international-student-visa-limits/?pq-category=mba-news"
+   },
+   {
+    "name": "Bloomberg Tax",
+    "url": "https://news.bloombergtax.com/daily-labor-report/foreign-students-time-in-us-restricted-under-finalized-dhs-rule"
+   }
+  ],
+  "th": {
+   "t": "วีซ่า F-1 สหรัฐฯ: อยู่ได้ไม่เกิน 4 ปี และเวลาหลังเรียนจบลดเหลือ 30 วัน",
+   "s": "กระทรวงความมั่นคงแห่งมาตุภูมิสหรัฐฯ (DHS) ยกเลิกระบบ \"duration of status\" ที่ใช้มาราว 50 ปี นักเรียน F-1 ใหม่จะอยู่ได้สูงสุด 4 ปี ใครเรียนนานกว่านั้นต้องยื่นขอขยาย",
+   "pts": [
+    "มีผลกับนักเรียนที่เริ่มเรียนหลัง 15 ก.ย. 2026",
+    "อยู่ได้ถึงวันจบหลักสูตรหรือ 4 ปี แล้วแต่อะไรถึงก่อน",
+    "grace period หลังสถานะหมดลดจาก 60 วันเหลือ 30 วัน"
+   ],
+   "body": [
+    "ภายใต้กฎใหม่ นักเรียนจะได้ Admit Until Date ซึ่งเป็นวันสุดท้ายของหลักสูตร หรือ 4 ปีหลังเดินทางเข้าประเทศ แล้วแต่วันไหนมาก่อน ต่างจากเดิมที่อยู่ได้ตราบที่ยังมีสถานะนักเรียน",
+    "ถ้าต้องเรียนเกินกำหนด ต้องยื่นขอขยายกับ USCIS ค่าธรรมเนียม $400 ต่อครั้งและอุทธรณ์ไม่ได้ เหตุผลที่รับพิจารณาคือเหตุผลทางวิชาการที่จำเป็น เหตุผลทางการแพทย์ หรือเหตุสุดวิสัย การเรียนไม่ผ่านหลายวิชาไม่นับ ระหว่างรอผลซึ่งตอนนี้ใช้เวลาเฉลี่ยเกินหนึ่งปี เรียนหรือทำงานต่อได้ไม่เกิน 240 วัน",
+    "กฎยังจำกัดการเปลี่ยนแปลงระหว่างเรียน นักศึกษาปริญญาตรีเปลี่ยนสาขาหรือย้ายมหาลัยไม่ได้ในปีแรก และใครอยากทำงานหลังจบผ่าน OPT ต้องขอขยายสถานะเพิ่มจากการอนุมัติ OPT",
+    "นักเรียนที่อยู่ในสหรัฐฯ ก่อน 15 ก.ย. และอยู่ต่อเนื่องยังใช้ระบบเดิม แต่ถ้าออกนอกประเทศแล้วกลับเข้ามา จะใช้กฎใหม่ ขณะนี้กลุ่มสมาคมการศึกษาระดับสูงกำลังฟ้องศาลเพื่อขอยกเลิกหรือระงับกฎนี้"
+   ],
+   "why": "ปริญญาตรีในสหรัฐฯ ส่วนใหญ่ใช้เวลา 4 ปีพอดี จึงแทบไม่เหลือที่ว่างสำหรับการเรียนซ้ำหรือการทำสองสาขาที่ยืดเวลา นักเรียนไทยที่วางแผนไปสหรัฐฯ ควรเลือกสาขาให้มั่นใจตั้งแต่ก่อนเข้าเรียน",
+   "todo": [
+    "ถามมหาลัยว่าหลักสูตรใช้เวลากี่ปีจริง รวมเทอมฤดูร้อนหรือ co-op",
+    "วางแผนวิชาให้จบใน 4 ปี และคุยกับ international student office ตั้งแต่ปีแรก",
+    "ติดตามผลคดีในศาล เพราะกฎอาจถูกระงับหรือเปลี่ยน"
+   ],
+   "q": [
+    "ข้อดีและข้อเสียของการกำหนดวันอยู่ตายตัวสำหรับนักเรียนต่างชาติคืออะไร",
+    "การห้ามเปลี่ยนสาขาในปีแรกส่งผลต่อนักเรียนที่ยังไม่แน่ใจเรื่องอาชีพอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "US F-1 visas: four-year limit and a 30-day grace period",
+   "s": "The Department of Homeland Security has ended the roughly 50-year-old “duration of status” policy. New F-1 students get a maximum of four years and must apply to extend beyond that.",
+   "pts": [
+    "Applies to students starting after 15 September 2026",
+    "Stay until the programme end date or four years, whichever is first",
+    "Grace period after status ends drops from 60 to 30 days"
+   ],
+   "body": [
+    "Students now receive an Admit Until Date: the last day of their programme or four years after arrival, whichever comes first.",
+    "Staying longer requires a USCIS extension costing $400, with no appeal. Accepted reasons are compelling academic or medical reasons or exceptional circumstances; failing classes does not count. Decisions currently average over a year, and students may keep studying or working for up to 240 days while waiting.",
+    "Undergraduates cannot change major or institution in their first year, and students seeking OPT need a status extension on top of OPT approval.",
+    "Students already in the US before 15 September who stay continuously keep the old rules; leaving and re-entering moves them onto the new ones. Higher-education associations are suing to block the rule."
+   ],
+   "why": "Most US bachelor’s degrees take exactly four years, leaving little room for repeats or extended double majors. Thai students should be confident in their major before they start.",
+   "todo": [
+    "Ask how long the programme really takes, including summer or co-op terms",
+    "Plan courses to finish in four years and meet the international office early",
+    "Follow the court case, as the rule could be paused or changed"
+   ],
+   "q": [
+    "What are the pros and cons of fixed stay periods for international students?",
+    "How does a first-year ban on changing major affect undecided students?"
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "slug": "australia-holds-2027-new-student-level-at-295",
+  "status": "published",
+  "c": "visa",
+  "k": "au",
+  "g": [
+   "up"
+  ],
+  "d": "2026-07-15",
+  "src": [
+   {
+    "name": "Study Australia",
+    "url": "https://www.studyaustralia.gov.au/en/tools-and-resources/news/australia-confirms-international-education-settings-for-2027"
+   },
+   {
+    "name": "The PIE News",
+    "url": "https://thepienews.com/student-visa-fees-rise-again-as-australia-adds-elicos-pricing-tier/"
+   }
+  ],
+  "th": {
+   "t": "ออสเตรเลียคงเป้านักศึกษาต่างชาติใหม่ปี 2027 ที่ 295,000 คน ค่าวีซ่าขึ้นเป็น A$2,500",
+   "s": "รัฐบาลออสเตรเลียประกาศ National Planning Level ปี 2027 เท่าปี 2026 และย้ำว่าไม่ใช่เพดาน ส่วนค่าสมัครวีซ่านักเรียนขึ้นเป็น A$2,500 ตั้งแต่ 1 ก.ค. 2026",
+   "pts": [
+    "เป้านักศึกษาใหม่ปี 2027: 295,000 คน เท่าปี 2026",
+    "ใบสมัครวีซ่าได้คิวเร่งด่วนจนกว่าสถาบันจะรับถึง 80% ของโควตา",
+    "ค่าวีซ่า subclass 500 ขึ้นจาก A$2,000 เป็น A$2,500"
+   ],
+   "body": [
+    "National Planning Level คือเครื่องมือวางแผนขนาดของระบบการศึกษานานาชาติ รัฐบาลบอกชัดว่าไม่ใช่เพดานหรือการจำกัดจำนวนนักเรียน และไม่มีสถาบันที่เปิดรับอยู่ที่จะได้โควตาปี 2027 น้อยกว่าปี 2026",
+    "ในทางปฏิบัติ ใบสมัครวีซ่าจะได้รับการพิจารณาแบบ Priority 1 จนกว่าสถาบันที่เลือกจะรับนักเรียนใหม่ถึง 80% ของโควตา หลังจากนั้นยังสมัครได้ แต่จะพิจารณาช้าลง นักเรียนที่ผ่านเงื่อนไขยังได้วีซ่าตามปกติ",
+    "ค่าสมัครวีซ่า subclass 500 ขึ้นจาก A$2,000 เป็น A$2,500 ตั้งแต่ 1 ก.ค. 2026 ส่วนผู้ที่ไปเรียนภาษาอังกฤษในหลักสูตร ELICOS มีอัตราแยกที่ A$2,050"
+   ],
+   "why": "ยิ่งยื่นเร็ว ยิ่งมีโอกาสได้คิวพิจารณาเร่งด่วนก่อนสถาบันจะรับเต็ม 80% ครอบครัวไทยที่เล็งมหาลัยยอดนิยมควรรับ offer และยื่นวีซ่าเร็ว และเผื่องบค่าวีซ่าที่สูงขึ้น",
+   "todo": [
+    "รับ offer และขอ CoE ให้เร็วที่สุด",
+    "เผื่องบค่าวีซ่า A$2,500 และประกันสุขภาพ OSHC",
+    "ถามมหาลัยว่าตอนนี้ใช้โควตาไปแล้วเท่าไร"
+   ],
+   "q": [
+    "การจัดลำดับการพิจารณาวีซ่าตามโควตาของสถาบันยุติธรรมกับนักเรียนหรือไม่",
+    "ค่าวีซ่าที่สูงขึ้นจะเปลี่ยนการตัดสินใจเลือกประเทศของนักเรียนอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "Australia holds 2027 new-student level at 295,000; visa fee now A$2,500",
+   "s": "Australia’s 2027 National Planning Level matches 2026 and is “not a cap”, while the student visa charge rose to A$2,500 on 1 July 2026.",
+   "pts": [
+    "295,000 new international students planned for 2027",
+    "Visas are fast-tracked until a provider reaches 80% of its allocation",
+    "Subclass 500 fee up from A$2,000 to A$2,500"
+   ],
+   "body": [
+    "The National Planning Level is a planning tool for the size of the sector, not a limit on student numbers, and no active provider will get a smaller allocation in 2027 than in 2026.",
+    "Visa applications are processed as Priority 1 until the chosen provider reaches 80% of its allocation; after that they are still accepted but processed more slowly. Genuine students who meet the requirements can still get a visa.",
+    "The Student visa (subclass 500) charge rose from A$2,000 to A$2,500 on 1 July 2026, with a separate A$2,050 rate for ELICOS English courses."
+   ],
+   "why": "Applying early improves the chance of priority processing before a popular university fills 80% of its places. Families should accept offers and lodge visas early, and budget for the higher fee.",
+   "todo": [
+    "Accept your offer and get your CoE quickly",
+    "Budget A$2,500 for the visa plus OSHC health cover",
+    "Ask the university how much of its allocation is used"
+   ],
+   "q": [
+    "Is processing speed linked to provider allocations fair to students?",
+    "How might higher visa fees change where students choose to study?"
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "slug": "new-zealand-puts-nz-2-5m-into-helping",
+  "status": "published",
+  "c": "school",
+  "k": "nz",
+  "g": [
+   "low",
+   "mid"
+  ],
+  "d": "2026-10-21",
+  "src": [
+   {
+    "name": "The PIE News",
+    "url": "https://thepienews.com/new-zealand-to-help-more-schools-recruit-international-students/"
+   },
+   {
+    "name": "Education New Zealand",
+    "url": "https://www.enz.govt.nz/news-and-research/ed-news/contracting-support-to-grow-international-education-in-schools"
+   }
+  ],
+  "th": {
+   "t": "นิวซีแลนด์ทุ่ม NZ$2.5 ล้าน ช่วยโรงเรียนรับนักเรียนต่างชาติตั้งแต่ปี 2027",
+   "s": "รัฐบาลนิวซีแลนด์ลงทุนสูงสุด NZ$2.5 ล้าน ในบริการใหม่ที่ช่วยโรงเรียนรับสมัคร รับเข้า และดูแลนักเรียนต่างชาติ เปิดให้ทั้งโรงเรียนที่รับอยู่แล้วและโรงเรียนที่ยังไม่เคยรับ",
+   "pts": [
+    "ตอนนี้มีโรงเรียนราว 611 แห่งที่รับนักเรียนต่างชาติ",
+    "ทุกโรงเรียนใช้บริการได้ รวมถึงโรงเรียนที่ยังไม่มีนักเรียนต่างชาติ",
+    "เป้าหมายรัฐบาล: นักเรียนต่างชาติ 105,000 คนภายในปี 2027"
+   ],
+   "body": [
+    "บริการใหม่จะให้เครื่องมือ แบบฟอร์ม และสื่อต่าง ๆ รวมทั้งการอบรม โค้ชชิ่ง และคำปรึกษาตลอดเส้นทางของนักเรียนต่างชาติ Education New Zealand (ENZ) จะจ้างองค์กรภายนอกมาดำเนินงาน",
+    "รัฐบาลระบุว่าโรงเรียนหลายแห่งยังติดปัญหา เช่น ขาดความเชี่ยวชาญด้านรับสมัครและดูแลนักเรียนต่างชาติ ไม่มีเครือข่ายในต่างประเทศ และหาที่พักแบบโฮมสเตย์ได้ยาก",
+    "โครงการนี้เป็นส่วนหนึ่งของแผน International Education Going for Growth ที่ตั้งเป้านักเรียนต่างชาติ 105,000 คนภายในปี 2027 และรายได้จากภาคการศึกษานานาชาติ NZ$7.2 พันล้านภายในปี 2034"
+   ],
+   "why": "ครอบครัวไทยที่สนใจโรงเรียนมัธยมในนิวซีแลนด์อาจมีตัวเลือกมากขึ้น โรงเรียนที่เพิ่งเริ่มรับอาจมีนักเรียนไทยน้อย ซึ่งดีต่อการฝึกภาษา แต่ควรถามเรื่องระบบดูแลนักเรียนต่างชาติให้ละเอียด",
+   "todo": [
+    "ถามโรงเรียนว่ามีเจ้าหน้าที่ดูแลนักเรียนต่างชาติกี่คน",
+    "ถามว่าโฮมสเตย์คัดเลือกและตรวจสอบอย่างไร",
+    "เทียบโรงเรียนด้วยฟีเจอร์เปรียบเทียบในหน้า \"ค่าย·โรงเรียน·ทุน\""
+   ],
+   "q": [
+    "โรงเรียนได้ประโยชน์อะไรจากการมีนักเรียนต่างชาติ นอกจากรายได้",
+    "ถ้าเป็นนักเรียนต่างชาติคนแรกของโรงเรียน อยากให้โรงเรียนเตรียมอะไรไว้"
+   ]
+  },
+  "en": {
+   "t": "New Zealand puts NZ$2.5m into helping schools recruit international students",
+   "s": "A new service from 2027 will help schools recruit, enrol and support international students, including schools that have never taken them before.",
+   "pts": [
+    "About 611 schools currently enrol international students",
+    "All schools can use the service, even those with none yet",
+    "Government target: 105,000 international enrolments by 2027"
+   ],
+   "body": [
+    "The service will offer tools, templates and resources plus training, coaching and advice across the student journey. Education New Zealand is contracting an outside organisation to run it.",
+    "The government says schools face barriers such as limited recruitment and support expertise, weak overseas networks and difficulty finding homestays.",
+    "It is part of the International Education Going for Growth plan, which targets 105,000 international enrolments by 2027 and NZ$7.2 billion in export earnings by 2034."
+   ],
+   "why": "Thai families may see more New Zealand school options. Schools new to international students may have few Thai pupils, which helps with English, but ask carefully about pastoral support.",
+   "todo": [
+    "Ask how many staff support international students",
+    "Ask how homestays are selected and checked",
+    "Compare schools with the comparison tool"
+   ],
+   "q": [
+    "Besides fees, how do schools benefit from international students?",
+    "If you were a school’s first international student, what would you want it to prepare?"
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "slug": "nine-in-ten-international-students-rate-new-zealand",
+  "status": "published",
+  "c": "school",
+  "k": "nz",
+  "g": [
+   "low",
+   "mid",
+   "up"
+  ],
+  "d": "2026-11-01",
+  "src": [
+   {
+    "name": "The PIE News",
+    "url": "https://thepienews.com/?p=278881"
+   }
+  ],
+  "th": {
+   "t": "นักเรียนต่างชาติ 9 ใน 10 พอใจการเรียนที่นิวซีแลนด์ สูงสุดตั้งแต่เริ่มสำรวจ",
+   "s": "ผลสำรวจปี 2026 ของ Education New Zealand พบว่า 90% ให้คะแนนประสบการณ์โดยรวมในแง่บวก เพิ่มจาก 87% ปีก่อน แต่เรื่องหางานพาร์ทไทม์ยังเป็นจุดอ่อน",
+   "pts": [
+    "90% พอใจโดยรวม และ 47% บอกว่า \"ดีเยี่ยม\"",
+    "ผู้ตอบ 6,129 คน จากกว่า 100 สัญชาติ",
+    "มีแค่ 33% ที่มองว่าหางานพาร์ทไทม์ได้ง่าย"
+   ],
+   "body": [
+    "ทั้งความพอใจโดยรวมและสัดส่วนที่ให้ \"ดีเยี่ยม\" สูงที่สุดตั้งแต่เริ่มทำสำรวจในปี 2019 ประสบการณ์การใช้ชีวิต (90%) มีผลต่อความพอใจโดยรวมมากที่สุด รองลงมาคือการเรียน",
+    "ด้านที่ได้คะแนนดีคือผู้คนและความสัมพันธ์ (93%) การต้อนรับและปฐมนิเทศ (92%) การเรียน (91%) และความปลอดภัย (91%) นักเรียน 93% บอกว่าครูให้การสนับสนุนและให้ความเคารพ ความคุ้มค่าเงินได้ 78% ซึ่งสูงสุดของการสำรวจ",
+    "จุดอ่อนคือประสบการณ์ทำงาน ได้ 55% เท่าปีก่อน และมีเพียง 33% ที่บอกว่าหางานพาร์ทไทม์ได้ง่าย นักเรียนยังกังวลเรื่องค่าครองชีพ ค่าเรียน และค่าเดินทางระหว่างประเทศ",
+    "นิวซีแลนด์มีนักเรียนต่างชาติ 92,580 คนในปี 2025 ยังต่ำกว่าปี 2019 ที่มี 115,705 คน แต่คาดว่าจะถึงราว 99,000 คนในปี 2026"
+   ],
+   "why": "ตัวเลขด้านความปลอดภัยและการดูแลจากครูตอบคำถามที่ผู้ปกครองไทยถามบ่อย แต่ถ้านักเรียนหวังทำงานพาร์ทไทม์ช่วยค่าใช้จ่าย ควรวางแผนการเงินโดยไม่พึ่งรายได้ส่วนนี้",
+   "todo": [
+    "ใช้ผลสำรวจเป็นข้อมูลประกอบ และถามรุ่นพี่ที่โรงเรียนเป้าหมายด้วย",
+    "วางงบโดยไม่นับรายได้จากงานพาร์ทไทม์",
+    "ถามโรงเรียนเรื่องบริการช่วยเหลือที่นักเรียนเข้าถึงยาก"
+   ],
+   "q": [
+    "ทำไมประสบการณ์การใช้ชีวิตจึงส่งผลต่อความพอใจโดยรวมมากกว่าการเรียน",
+    "ผลสำรวจที่นักเรียนตอบเองมีข้อจำกัดอะไรบ้าง"
+   ]
+  },
+  "en": {
+   "t": "Nine in ten international students rate New Zealand positively, a record",
+   "s": "Education New Zealand’s 2026 survey found 90% rated their overall experience positively, up from 87%, though finding part-time work remains hard.",
+   "pts": [
+    "90% positive overall; 47% said “excellent”",
+    "6,129 respondents from over 100 nationalities",
+    "Only 33% found part-time work easy to get"
+   ],
+   "body": [
+    "Both overall satisfaction and the share saying “excellent” are the highest since the survey began in 2019. Living experience (90%) had the strongest influence on overall satisfaction, followed by education.",
+    "People and connections scored 93%, arrival and orientation 92%, education 91% and safety 91%. 93% called their teachers supportive and respectful, and value for money reached a survey-high 78%.",
+    "Work experience was weakest at 55%, unchanged, and only 33% found part-time work easy. Students were also less positive about living, study and travel costs.",
+    "New Zealand had 92,580 international students in 2025, below 115,705 in 2019, and is on track for about 99,000 in 2026."
+   ],
+   "why": "The safety and teacher-support figures answer questions Thai parents often ask. But students hoping part-time work will cover costs should budget without it.",
+   "todo": [
+    "Use the survey alongside conversations with current students",
+    "Budget without part-time income",
+    "Ask schools which support services students find hard to reach"
+   ],
+   "q": [
+    "Why might living experience matter more to satisfaction than education?",
+    "What are the limits of self-reported surveys?"
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "slug": "ntu-singapore-opens-2027-applications-for-ib-and",
+  "status": "published",
+  "c": "apply",
+  "k": "sg",
+  "g": [
+   "up"
+  ],
+  "d": "2026-10-15",
+  "src": [
+   {
+    "name": "NTU Admissions",
+    "url": "https://www.ntu.edu.sg/undergraduate/admissions"
+   }
+  ],
+  "th": {
+   "t": "NTU สิงคโปร์เปิดรับสมัครปี 2027 สำหรับ IB และวุฒินานาชาติ ปิด 19 มี.ค.",
+   "s": "Nanyang Technological University เปิดรับใบสมัครปีการศึกษา 2027 สำหรับนักเรียนวุฒินานาชาติ ตั้งแต่ 15 ต.ค. 2026 ถึง 19 มี.ค. 2027 ส่วน NUS ยังไม่ประกาศรอบใหม่",
+   "pts": [
+    "ช่วงสมัคร 15 ต.ค. 2026 – 19 มี.ค. 2027 (วันที่แน่นอนขึ้นกับวุฒิ)",
+    "ผู้ถือ IB Diploma ใช้ช่วงเวลาเดียวกัน",
+    "หลักสูตรแพทย์ (MBBS) ต้องสอบ UCAT ภายใน 12 เดือนก่อนเข้าเรียน"
+   ],
+   "body": [
+    "NTU แยกหน้าข้อกำหนดตามวุฒิการศึกษา เช่น IB Diploma และวุฒิของประเทศอื่น ผู้สมัครควรเลือกวุฒิของตัวเองเพื่อดูเอกสารที่ต้องใช้",
+    "มหาลัยแนะนำให้อ่านเอกสารเรื่องภาวะทางการแพทย์บางอย่างก่อนสมัคร เพราะอาจมีผลต่อการรับเข้าบางหลักสูตร ส่วนหลักสูตรแพทย์ต้องลงทะเบียนและสอบ UCAT ภายใน 12 เดือนก่อนเข้าเรียน",
+    "ปีที่แล้ว NUS เปิดรับวุฒินานาชาติวันที่ 3 ธ.ค. และปิด 23 ก.พ. รอบปี 2027 ยังต้องรอประกาศทางการ"
+   ],
+   "why": "สิงคโปร์อยู่ใกล้และเดินทางสะดวก นักเรียน IB ไทยหลายคนสมัครทั้ง UK และสิงคโปร์ ช่วงสมัคร NTU ทับกับเดดไลน์ UCAS 13 ม.ค. จึงควรเตรียม predicted grades และเอกสารชุดเดียวกันไว้ใช้ทั้งสองที่",
+   "todo": [
+    "เลือกวุฒิของตัวเองในหน้า NTU เพื่อดูข้อกำหนด",
+    "เตรียม predicted grades และผลภาษาอังกฤษให้พร้อม",
+    "ถ้าสนใจแพทย์ ลงทะเบียนสอบ UCAT ให้ทัน"
+   ],
+   "q": [
+    "การเรียนใกล้บ้านกับไกลบ้านมีข้อดีข้อเสียอย่างไร",
+    "ทำไมบางหลักสูตรถึงต้องการข้อสอบเฉพาะ เช่น UCAT"
+   ]
+  },
+  "en": {
+   "t": "NTU Singapore opens 2027 applications for IB and international qualifications",
+   "s": "Nanyang Technological University is accepting AY2027 applications from international-qualification holders from 15 October 2026 to 19 March 2027. NUS has not yet announced its round.",
+   "pts": [
+    "Window: 15 Oct 2026 – 19 Mar 2027 (exact dates vary by qualification)",
+    "IB Diploma holders use the same window",
+    "MBBS applicants must sit the UCAT within 12 months before admission"
+   ],
+   "body": [
+    "NTU has separate requirement pages for each qualification, such as the IB Diploma. Applicants should select theirs to see what to submit.",
+    "NTU asks applicants to check its special medical conditions document, which may affect eligibility for some programmes. Medicine applicants must register for and take the UCAT within 12 months before admission.",
+    "Last year NUS opened to international qualifications on 3 December and closed on 23 February; its 2027 dates are not yet confirmed."
+   ],
+   "why": "Singapore is close and easy to reach, and many Thai IB students apply to both the UK and Singapore. NTU’s window overlaps the 13 January UCAS deadline, so prepare one set of predicted grades and documents for both.",
+   "todo": [
+    "Select your qualification on NTU’s site",
+    "Prepare predicted grades and English results",
+    "For medicine, register for the UCAT in time"
+   ],
+   "q": [
+    "What are the trade-offs of studying close to home versus far away?",
+    "Why do some courses require their own admissions tests?"
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "slug": "chinese-government-scholarship-2027-opens-undergraduates-must-sit",
+  "status": "published",
+  "c": "fund",
+  "k": "cn",
+  "g": [
+   "up"
+  ],
+  "d": "2026-10-29",
+  "src": [
+   {
+    "name": "สถานกงสุลใหญ่จีน ณ เมลเบิร์น",
+    "url": "https://melbourne.china-consulate.gov.cn/eng/tz/202511/t20251113_11752245.htm"
+   },
+   {
+    "name": "University of Glasgow Confucius Institute",
+    "url": "https://www.gla.ac.uk/explore/confucius/scholarshipsandprogrammes/headline_1300734_en.html"
+   }
+  ],
+  "th": {
+   "t": "ทุนรัฐบาลจีน 2027 เริ่มเปิดรับ ผู้สมัครปริญญาตรีต้องสอบ CSCA ก่อน",
+   "s": "มหาลัยจีนเริ่มเปิดรับสมัครทุนรัฐบาลจีน (CSC) สำหรับปีการศึกษา 2027 แล้ว เรื่องสำคัญสำหรับนักเรียน ม.ปลาย คือผู้สมัครปริญญาตรีต้องลงทะเบียนและสอบ CSCA ก่อนยื่นขอทุน",
+   "pts": [
+    "ทุนบริหารโดย China Scholarship Council สมัครผ่านระบบ Campus China",
+    "ตั้งแต่รอบ 2026/2027 ผู้สมัครปริญญาตรีต้องสอบ CSCA ก่อนสมัคร",
+    "แต่ละมหาลัยตั้งเดดไลน์และเอกสารเอง"
+   ],
+   "body": [
+    "ทุนรัฐบาลจีนมีหลายประเภท บางประเภทสมัครผ่านสถานทูต บางประเภท (Type B) สมัครตรงกับมหาลัย เช่น มหาวิทยาลัยหนานไคที่เปิดรับทุน Type B ปี 2027 สำหรับปริญญาโทและเอก ทุนประเภทนี้ยกเว้นค่าเรียนเต็มจำนวน",
+    "สถานกงสุลจีนแจ้งว่าตั้งแต่ปีการศึกษา 2026/2027 ผู้สมัครทุนระดับปริญญาตรีต้องลงทะเบียนล่วงหน้าและสอบ CSCA ก่อนยื่นใบสมัครทุน",
+    "ขั้นตอนทั่วไปคือ ติดต่อมหาลัยที่สนใจ สร้างบัญชีในระบบ Campus China กรอกใบสมัคร แล้วส่งเอกสารตามที่มหาลัยกำหนด เดดไลน์และเอกสารต่างกันในแต่ละที่ จึงต้องเช็กหน้ารับสมัครของมหาลัยโดยตรง"
+   ],
+   "why": "นักเรียนไทยที่เรียนภาษาจีนหรือเคยไปค่ายที่จีน และอยากเรียนต่อปริญญาตรีที่นั่น ควรวางแผนสอบ CSCA ตั้งแต่ G11–12 ไม่ใช่รอจนใกล้เดดไลน์ทุน",
+   "todo": [
+    "เช็กกำหนดการสอบ CSCA ที่ csca.cn",
+    "ทำรายชื่อมหาลัยจีนที่สนใจ และเดดไลน์ทุนของแต่ละแห่ง",
+    "เตรียมผลการเรียน แผนการเรียน และจดหมายแนะนำ"
+   ],
+   "q": [
+    "ทำไมรัฐบาลหลายประเทศจึงให้ทุนนักเรียนต่างชาติ",
+    "การเพิ่มข้อสอบกลางอย่าง CSCA มีข้อดีข้อเสียต่อผู้สมัครอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "Chinese Government Scholarship 2027 opens; undergraduates must sit the CSCA",
+   "s": "Chinese universities have begun taking 2027 Chinese Government Scholarship applications. For school leavers, the key change is that undergraduate applicants must register for and take the CSCA before applying.",
+   "pts": [
+    "Run by the China Scholarship Council via the Campus China system",
+    "From 2026/2027, undergraduate applicants must take the CSCA first",
+    "Each university sets its own deadlines and documents"
+   ],
+   "body": [
+    "There are several scholarship types: some go through embassies, others (Type B) directly through universities. Nankai University, for example, has opened 2027 Type B places for master’s and PhD study with a full tuition waiver.",
+    "Chinese diplomatic missions say that from the 2026/2027 year, undergraduate scholarship applicants must register in advance and take the China Scholastic Competency Assessment (CSCA).",
+    "Typically you contact your chosen university, create a Campus China account, complete the form and submit the documents that university requires. Check each university’s admissions page."
+   ],
+   "why": "Thai students who study Chinese or have attended a camp in China and want a degree there should plan for the CSCA in G11–12, not just before the deadline.",
+   "todo": [
+    "Check CSCA dates at csca.cn",
+    "List target universities and their scholarship deadlines",
+    "Prepare transcripts, a study plan and recommendation letters"
+   ],
+   "q": [
+    "Why do governments fund international students?",
+    "What are the pros and cons of a central test like the CSCA?"
+   ]
+  }
+ },
+ {
+  "id": 9,
+  "slug": "ib-may-2027-exams-run-23-april-18",
+  "status": "published",
+  "c": "exam",
+  "k": "glo",
+  "g": [
+   "up"
+  ],
+  "d": "2026-10-06",
+  "src": [
+   {
+    "name": "IB Assessment FAQ",
+    "url": "https://ibo.org/programmes/diploma-programme/assessment-and-exams/getting-results/assessment-faq/"
+   },
+   {
+    "name": "Clastify",
+    "url": "https://www.clastify.com/knowledge-hub/post/ib-exam-dates-may-2027"
+   }
+  ],
+  "th": {
+   "t": "IB รอบ May 2027 สอบ 23 เม.ย.–18 พ.ค. ผลออก 6 ก.ค. 19:00 น. เวลาไทย",
+   "s": "ตารางสอบ IB Diploma รอบ May 2027 ใช้ช่วงวันเดียวกันทุกโซน วันแรกเริ่มบ่ายวันศุกร์ที่ 23 เม.ย. และวันสุดท้ายคือวันอังคารที่ 18 พ.ค.",
+   "pts": [
+    "สอบ 23 เม.ย. – 18 พ.ค. 2027 ใช้กับทุกโซน (A, B, C)",
+    "นักเรียนดูผลได้ตั้งแต่ 12:00 GMT วันที่ 6 ก.ค. ตรงกับ 19:00 เวลาไทย",
+    "โรงเรียนได้ผลก่อนหนึ่งวัน คือ 5 ก.ค."
+   ],
+   "body": [
+    "แต่ละวันสอบมีรอบเช้าและบ่าย ยกเว้นเช้าวันที่ 23 เม.ย. ที่ไม่มีสอบ วันสุดท้ายมีภาษาฝรั่งเศส (listening และ reading) ช่วงเช้า และ Mathematics AA กับ AI HL Paper 3 ช่วงบ่าย",
+    "เวลาเริ่มสอบตามเวลาท้องถิ่นขึ้นกับโซนที่โรงเรียนได้รับ นักเรียนควรใช้ตารางที่ผู้ประสานงาน IB ของโรงเรียนแจกเท่านั้น",
+    "IB ระบุว่าผลของรอบ May เปิดให้นักเรียนดูบนเว็บ candidates.ibo.org ตั้งแต่ 12:00 GMT วันที่ 6 ก.ค. ของทุกปี"
+   ],
+   "why": "นักเรียน G12 เหลือเวลาทบทวนประมาณ 5 เดือน ควรเริ่มตารางทบทวนตั้งแต่ตอนนี้ และอย่าจองตั๋วเดินทางก่อนรู้วันสอบวิชาสุดท้ายของตัวเอง",
+   "todo": [
+    "ขอตารางสอบรายวิชาจากผู้ประสานงาน IB",
+    "ใช้ตัววางตารางทบทวนในหน้า \"เครื่องมือ\"",
+    "จดวันที่ 6 ก.ค. 19:00 น. ไว้ในปฏิทิน"
+   ],
+   "q": [
+    "การสอบปลายภาคครั้งเดียวกับการประเมินต่อเนื่อง แบบไหนสะท้อนความสามารถได้ดีกว่า",
+    "ถ้าต้องสอบหลายวิชาติดกัน จะจัดการความเครียดอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "IB May 2027 exams run 23 April–18 May; results 6 July",
+   "s": "The IB Diploma May 2027 session uses the same dates in every zone, starting on the afternoon of Friday 23 April and ending on Tuesday 18 May.",
+   "pts": [
+    "Exams 23 Apr – 18 May 2027 in all zones (A, B, C)",
+    "Candidates see results from 12:00 GMT on 6 July (19:00 in Thailand)",
+    "Schools receive results a day earlier, on 5 July"
+   ],
+   "body": [
+    "Each exam day has morning and afternoon sessions, except the morning of 23 April. The last day has French listening and reading in the morning and Mathematics AA and AI HL Paper 3 in the afternoon.",
+    "Local start times depend on the school’s exam zone, so use only the timetable from your IB coordinator.",
+    "The IB says May-session results open on candidates.ibo.org from 12:00 GMT on 6 July every year."
+   ],
+   "why": "G12 students have about five months left. Start a revision plan now, and do not book travel until you know your last exam date.",
+   "todo": [
+    "Get your subject timetable from the IB coordinator",
+    "Use the revision planner on the Tools page",
+    "Put 6 July, 19:00 in your calendar"
+   ],
+   "q": [
+    "Do final exams or continuous assessment better reflect ability?",
+    "How would you manage stress across back-to-back exams?"
+   ]
+  }
+ },
+ {
+  "id": 10,
+  "slug": "ucas-2027-main-deadline-is-13-january-1am",
+  "status": "published",
+  "c": "apply",
+  "k": "uk",
+  "g": [
+   "up"
+  ],
+  "d": "2026-11-12",
+  "src": [
+   {
+    "name": "UCAS",
+    "url": "https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546"
+   }
+  ],
+  "th": {
+   "t": "UCAS 2027: เดดไลน์หลัก 13 ม.ค. ตรงกับตีหนึ่งวันที่ 14 เวลาไทย",
+   "s": "ใบสมัครปริญญาตรีปี 2027 ที่ส่งถึง UCAS ภายใน 18:00 เวลา UK วันที่ 13 ม.ค. 2027 จะได้รับการพิจารณาอย่างเท่าเทียม ตรงกับ 01:00 วันที่ 14 ม.ค. เวลาไทย",
+   "pts": [
+    "ใช้กับทุกคอร์ส ยกเว้นคอร์สที่มีเดดไลน์ 15 ต.ค.",
+    "ส่งทันเดดไลน์ = มหาลัยต้องพิจารณาเท่ากับทุกใบที่ส่งทัน",
+    "หลังเดดไลน์ มหาลัยไม่มีหน้าที่ต้องพิจารณา"
+   ],
+   "body": [
+    "\"Equal consideration\" หมายถึงมหาลัยต้องพิจารณาใบสมัครทุกใบที่ถึงก่อนเดดไลน์อย่างเท่าเทียม ไม่ว่าจะส่งตั้งแต่ตุลาคมหรือวันสุดท้าย",
+    "ใบสมัครที่มาหลัง 13 ม.ค. มหาลัยไม่จำเป็นต้องพิจารณา แต่อาจพิจารณาถ้ายังมีที่ว่างหลังพิจารณาใบที่ส่งทันแล้ว คอร์สยอดนิยมมักเต็มก่อน",
+    "คอร์สบางกลุ่ม เช่น Oxford, Cambridge และแพทย์ ทันตแพทย์ สัตวแพทย์ มีเดดไลน์ 15 ต.ค. ซึ่งผ่านไปแล้ว ผู้สมัครควรเช็กเดดไลน์ของคอร์สตัวเองในระบบค้นหาของ UCAS"
+   ],
+   "why": "เวลาไทยเร็วกว่า UK 7 ชั่วโมงในช่วงนี้ เดดไลน์จึงตกตีหนึ่งของวันที่ 14 ม.ค. แต่ใบสมัครต้องผ่านครูเขียน reference ก่อน โรงเรียนนานาชาติส่วนใหญ่จึงตั้งเดดไลน์ภายในเร็วกว่านี้หลายสัปดาห์",
+   "todo": [
+    "ถามครูแนะแนวเรื่องเดดไลน์ภายในของโรงเรียน",
+    "ตรวจ personal statement และ predicted grades ให้เรียบร้อย",
+    "ใช้ \"ติดตามใบสมัคร\" ในหน้าเครื่องมือเพื่อเช็กสิ่งที่ยังขาด"
+   ],
+   "q": [
+    "การส่งใบสมัครผ่านศูนย์กลางแบบ UCAS ต่างจากการสมัครตรงกับมหาลัยอย่างไร",
+    "ทำไมบางคณะถึงมีเดดไลน์เร็วกว่าคณะอื่น"
+   ]
+  },
+  "en": {
+   "t": "UCAS 2027: main deadline is 13 January (1am on the 14th in Thailand)",
+   "s": "2027-entry undergraduate applications that reach UCAS by 18:00 UK time on 13 January 2027 get equal consideration. That is 01:00 on 14 January in Thailand.",
+   "pts": [
+    "Covers all courses except those with a 15 October deadline",
+    "On-time applications must be considered equally",
+    "After the deadline, universities need not consider applications"
+   ],
+   "body": [
+    "“Equal consideration” means every application received before the deadline is treated the same, whether sent in October or on the final day.",
+    "Universities do not have to consider applications after 13 January, but may if places remain once on-time applications are dealt with. Popular courses often fill first.",
+    "Oxford, Cambridge, medicine, dentistry and veterinary courses had a 15 October deadline, which has passed. Check your course’s deadline in the UCAS search tool."
+   ],
+   "why": "Thailand is seven hours ahead of the UK in winter, so the deadline falls at 1am on 14 January. Your teacher must add a reference first, so most international schools set internal deadlines weeks earlier.",
+   "todo": [
+    "Ask your counsellor for the school’s internal deadline",
+    "Finalise your personal statement and predicted grades",
+    "Use the application tracker on the Tools page"
+   ],
+   "q": [
+    "How does a central system like UCAS differ from applying directly?",
+    "Why do some courses have earlier deadlines?"
+   ]
+  }
+ },
+ {
+  "id": 11,
+  "slug": "sat-on-5-december-regular-registration-closes-20",
+  "status": "published",
+  "c": "exam",
+  "k": "us",
+  "g": [
+   "mid",
+   "up"
+  ],
+  "d": "2026-11-13",
+  "src": [
+   {
+    "name": "College Board",
+    "url": "https://satsuite.collegeboard.org/SAT/DATES-DEADLINES"
+   },
+   {
+    "name": "Test Ninjas",
+    "url": "https://test-ninjas.com/sat-test-dates"
+   }
+  ],
+  "th": {
+   "t": "SAT รอบ 5 ธ.ค. ปิดรับสมัครปกติ 20 พ.ย.",
+   "s": "SAT รอบ 5 ธ.ค. 2026 เป็นรอบสุดท้ายของปี ลงทะเบียนปกติถึง 20 พ.ย. และสมัครล่าช้าได้ถึง 24 พ.ย. โดยเสียค่าธรรมเนียมเพิ่ม",
+   "pts": [
+    "ลงทะเบียนปกติปิด 20 พ.ย. สมัครล่าช้าปิด 24 พ.ย.",
+    "ค่าสมัครนอกสหรัฐฯ $111 รวมค่าธรรมเนียมภูมิภาค $43",
+    "คะแนนรอบ ธ.ค. ออกวันที่ 18 ธ.ค."
+   ],
+   "body": [
+    "SAT ใช้ปฏิทินเดียวกันทั้งในและนอกสหรัฐฯ หลังรอบ ธ.ค. รอบถัดไปคือ 6 มี.ค., 1 พ.ค. และ 5 มิ.ย. 2027",
+    "ค่าสมัครสำหรับนักเรียนนอกสหรัฐฯ คือ $111 ซึ่งรวมค่าธรรมเนียมภูมิภาค $43 ถ้าสมัครล่าช้าต้องจ่ายเพิ่มอีก $38",
+    "SAT สอบแบบดิจิทัลผ่านแอป Bluebook นักเรียนใช้แล็ปท็อปหรือแท็บเล็ตของตัวเอง ถ้าไม่มีอุปกรณ์ที่ใช้ได้ ต้องขอยืมจาก College Board อย่างน้อย 30 วันก่อนวันสอบ"
+   ],
+   "why": "ถ้าจะใช้คะแนนยื่นมหาลัยที่ปิดรับต้นเดือนมกราคม รอบ ธ.ค. เป็นรอบสุดท้ายที่คะแนนออกก่อนเดดไลน์ ส่วนนักเรียน G10–11 ควรเริ่มสอบรอบ มี.ค. หรือ พ.ค. เพื่อมีเวลาสอบซ้ำ",
+   "todo": [
+    "ลงทะเบียนในบัญชี College Board ก่อน 20 พ.ย.",
+    "ตรวจอุปกรณ์และติดตั้งแอป Bluebook",
+    "ทำข้อสอบฝึกแบบจับเวลาอย่างน้อย 1 ชุด"
+   ],
+   "q": [
+    "ข้อสอบมาตรฐานควรมีบทบาทแค่ไหนในการรับเข้ามหาลัย",
+    "การสอบแบบดิจิทัลต่างจากสอบบนกระดาษอย่างไร"
+   ]
+  },
+  "en": {
+   "t": "SAT on 5 December: regular registration closes 20 November",
+   "s": "The 5 December 2026 SAT is the last of the year. Regular registration closes on 20 November, with late registration until 24 November for an extra fee.",
+   "pts": [
+    "Regular deadline 20 Nov; late deadline 24 Nov",
+    "International fee $111 including a $43 regional fee",
+    "December scores released on 18 December"
+   ],
+   "body": [
+    "The SAT uses one calendar worldwide. After December, the next dates are 6 March, 1 May and 5 June 2027.",
+    "Students outside the US pay $111, including a $43 regional fee, plus $38 for late registration.",
+    "The SAT is digital and taken in the Bluebook app on your own laptop or tablet. If you need to borrow a device from College Board, request it at least 30 days before test day."
+   ],
+   "why": "For universities with early-January deadlines, December is the last sitting whose scores arrive in time. G10–11 students should aim for March or May to leave room for a retake.",
+   "todo": [
+    "Register in your College Board account by 20 November",
+    "Check your device and install Bluebook",
+    "Do at least one timed practice test"
+   ],
+   "q": [
+    "How much weight should standardised tests carry in admissions?",
+    "How does digital testing differ from paper testing?"
+   ]
+  }
+ },
+ {
+  "id": 12,
+  "slug": "igcse-ib-or-a-level-how-to-choose",
+  "status": "published",
+  "c": "guide",
+  "k": "glo",
+  "g": [
+   "low",
+   "mid"
+  ],
+  "d": "2026-11-14",
+  "src": [
+   {
+    "name": "บทความคู่มือโดย InterPass",
+    "url": ""
+   }
+  ],
+  "th": {
+   "t": "IGCSE, IB หรือ A-Level: เลือกเส้นทางยังไงดี",
+   "s": "สามหลักสูตรยอดนิยมของโรงเรียนนานาชาติต่างกันที่ความกว้างและความลึกของวิชา บทความนี้ช่วยให้เลือกตามนิสัยการเรียนและเป้าหมายมหาลัย",
+   "pts": [
+    "IGCSE: พื้นฐานหลายวิชา ช่วง Year 10–11",
+    "IB Diploma: 6 วิชา พร้อม Extended Essay, TOK และ CAS",
+    "A-Level: 3–4 วิชา เรียนลึก เหมาะกับคนรู้ทิศทางแล้ว"
+   ],
+   "body": [
+    "IGCSE มักเรียนช่วง Year 10–11 (G9–10) นักเรียนเลือกหลายวิชาเป็นพื้นฐานก่อนเลือกเส้นทางสองปีสุดท้าย",
+    "IB Diploma เรียน 6 วิชา แบ่งเป็นระดับ HL และ SL พร้อมวิชาแกนคือ Extended Essay, TOK และ CAS คะแนนเต็ม 45 เหมาะกับคนที่ชอบเรียนหลายด้านและจัดการเวลาได้ดี",
+    "A-Level มักเลือก 3–4 วิชาและเรียนลึกในแต่ละวิชา เหมาะกับคนที่รู้แล้วว่าอยากเรียนคณะอะไร หรือเก่งเฉพาะด้าน",
+    "มหาลัยใน UK, สิงคโปร์ และอีกหลายประเทศรับทั้ง IB และ A-Level ประเด็นสำคัญจึงไม่ใช่ว่าหลักสูตรไหนดีกว่า แต่คือวิชาที่เลือกตรงกับข้อกำหนดของคณะหรือไม่"
+   ],
+   "why": "ก่อนเลือก ให้ดูข้อกำหนดวิชาของคณะที่สนใจ เช่น แพทย์มักต้องเรียนเคมี วิศวะมักต้องเรียนคณิตระดับสูง และคุยกับครูเรื่องจุดแข็งของตัวเอง",
+   "todo": [
+    "ลิสต์คณะที่สนใจ 3 คณะ แล้วดูวิชาที่ต้องเรียน",
+    "เทียบภาระงานของ IB กับ A-Level กับนิสัยการเรียนของตัวเอง",
+    "นัดปรึกษาฟรีถ้ายังตัดสินใจไม่ได้"
+   ],
+   "q": [
+    "การเรียนกว้างกับการเรียนลึก แบบไหนเตรียมคนสำหรับโลกการทำงานได้ดีกว่า",
+    "ควรให้นักเรียนเลือกเส้นทางเองตั้งแต่อายุ 15–16 ปีหรือไม่"
+   ]
+  },
+  "en": {
+   "t": "IGCSE, IB or A Level: how to choose your path",
+   "s": "The three most common international-school routes differ in breadth and depth. This guide helps you choose by study style and university goals.",
+   "pts": [
+    "IGCSE: broad foundation in Years 10–11",
+    "IB Diploma: six subjects plus Extended Essay, TOK and CAS",
+    "A Level: three or four subjects in depth"
+   ],
+   "body": [
+    "IGCSEs are usually taken in Years 10–11 (G9–10) across many subjects as a foundation for the final two years.",
+    "The IB Diploma has six subjects at Higher and Standard Level plus the core: Extended Essay, TOK and CAS. It is scored out of 45 and suits students who like breadth and manage time well.",
+    "A Levels usually mean three or four subjects studied in depth, suiting students who already know their direction or have clear strengths.",
+    "Universities in the UK, Singapore and many other countries accept both IB and A Levels. What matters is whether your subjects meet your course requirements."
+   ],
+   "why": "Check subject requirements first: medicine usually needs chemistry and engineering usually needs advanced maths. Talk to teachers about your strengths.",
+   "todo": [
+    "List three target courses and their required subjects",
+    "Compare IB and A Level workloads with your study habits",
+    "Book a free consultation if you are still unsure"
+   ],
+   "q": [
+    "Does breadth or depth better prepare people for work?",
+    "Should students choose a pathway at 15–16?"
+   ]
+  }
+ }
+]

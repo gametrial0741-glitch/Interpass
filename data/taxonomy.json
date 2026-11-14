@@ -1,0 +1,119 @@
+{
+ "countries": {
+  "uk": "UK",
+  "us": "US",
+  "sg": "Singapore",
+  "nz": "New Zealand",
+  "au": "Australia",
+  "cn": "China",
+  "glo": "ทั่วโลก"
+ },
+ "categories": {
+  "visa": {
+   "th": "วีซ่า",
+   "color": "#c93c22"
+  },
+  "apply": {
+   "th": "ยื่นมหาลัย",
+   "color": "#2f6fde"
+  },
+  "exam": {
+   "th": "สอบ",
+   "color": "#b7791f"
+  },
+  "school": {
+   "th": "โรงเรียนประจำ",
+   "color": "#1f9a6b"
+  },
+  "fund": {
+   "th": "ทุน",
+   "color": "#8a4fd1"
+  },
+  "guide": {
+   "th": "คู่มือ",
+   "color": "#0e8aa8"
+  }
+ },
+ "grades": {
+  "low": "G6–8 / Y7–9",
+  "mid": "G9–10 / Y10–11",
+  "up": "G11–12 / Y12–13"
+ },
+ "curricula": [
+  "IGCSE",
+  "IB",
+  "A-Level",
+  "AP / US"
+ ],
+ "countryPalette": {
+  "uk": [
+   "#1d3f78",
+   "#e0475b"
+  ],
+  "us": [
+   "#24406b",
+   "#e05a4f"
+  ],
+  "sg": [
+   "#8e1f33",
+   "#ffd1d8"
+  ],
+  "nz": [
+   "#0e4a5a",
+   "#8fd3e0"
+  ],
+  "au": [
+   "#1f6b47",
+   "#f2b632"
+  ],
+  "cn": [
+   "#a8231c",
+   "#f5c542"
+  ],
+  "glo": [
+   "#244e7a",
+   "#8fd3ff"
+  ]
+ },
+ "eventFilters": {
+  "all": "ทั้งหมด",
+  "uk": "UK",
+  "us": "US",
+  "sg": "Singapore",
+  "ib": "IB"
+ },
+ "stamps": [
+  {
+   "label": "UK",
+   "color": "#c0392b"
+  },
+  {
+   "label": "NZ",
+   "color": "#1f6f9e"
+  },
+  {
+   "label": "USA",
+   "color": "#2c4fa3"
+  },
+  {
+   "label": "CN",
+   "color": "#b7341c"
+  },
+  {
+   "label": "AU",
+   "color": "#1f8a5b"
+  },
+  {
+   "label": "SG",
+   "color": "#cf2f4a"
+  },
+  {
+   "label": "UK",
+   "color": "#7a3fb0"
+  },
+  {
+   "label": "NZ",
+   "color": "#0f7a8a"
+  }
+ ]
+}
