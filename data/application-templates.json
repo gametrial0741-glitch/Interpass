@@ -1,71 +1,71 @@
 {
- "ucas": {
-  "name": "UCAS (UK)",
-  "steps": [
-   "ลงทะเบียน UCAS Hub",
-   "เลือก 5 คอร์ส",
-   "เขียน personal statement",
-   "ครูเขียน reference",
-   "ใส่ predicted grades",
-   "คะแนนภาษาอังกฤษ (ถ้าต้องใช้)",
-   "ส่งใบสมัคร"
-  ]
- },
- "common": {
-  "name": "Common App (US)",
-  "steps": [
-   "สร้างบัญชี Common App",
-   "Common App essay",
-   "Supplemental essays",
-   "Counselor recommendation",
-   "Teacher recommendations",
-   "ตัดสินใจเรื่องส่งคะแนน SAT/ACT",
-   "เอกสารการเงินสำหรับนักเรียนต่างชาติ",
-   "ส่งใบสมัคร"
-  ]
- },
- "sg": {
-  "name": "NUS / NTU (Singapore)",
-  "steps": [
-   "สร้างบัญชีในพอร์ทัลมหาลัย",
-   "กรอกใบสมัครออนไลน์",
-   "อัปโหลดผลการเรียนและ predicted grades",
-   "คะแนนภาษาอังกฤษ",
-   "เรียงความหรือแบบทดสอบ (ถ้าคณะกำหนด)",
-   "ส่งใบสมัครและจ่ายค่าสมัคร"
-  ]
- },
- "au": {
-  "name": "มหาลัยออสเตรเลีย",
-  "steps": [
-   "ยื่นใบสมัครกับมหาลัยหรือตัวแทน",
-   "คะแนนภาษาอังกฤษ",
-   "รับ offer และตอบรับ",
-   "รับ CoE",
-   "เตรียมเอกสาร Genuine Student",
-   "ยื่นวีซ่า subclass 500"
-  ]
- },
- "nz": {
-  "name": "โรงเรียนหรือมหาลัยนิวซีแลนด์",
-  "steps": [
-   "ยื่นใบสมัคร",
-   "ผลการเรียนย้อนหลัง",
-   "คะแนนภาษาอังกฤษ (ถ้ากำหนด)",
-   "สัมภาษณ์ (ถ้ามี)",
-   "รับ offer of place",
-   "ยื่นวีซ่านักเรียน"
-  ]
- },
- "csc": {
-  "name": "ทุน CSC (China)",
-  "steps": [
-   "ติดต่อมหาลัยและขอ pre-admission",
-   "ลงทะเบียนพอร์ทัล Campus China",
-   "แผนการเรียน (study plan)",
-   "จดหมายแนะนำ",
-   "ใบตรวจสุขภาพ (ถ้ามหาลัยกำหนด)",
-   "ส่งใบสมัครให้มหาลัย"
-  ]
- }
+  "ucas": {
+    "name": "UCAS (UK)",
+    "steps": [
+      "Register on UCAS Hub",
+      "Choose up to 5 courses",
+      "Write the personal statement",
+      "Teacher writes the reference",
+      "Add predicted grades",
+      "English test score (if required)",
+      "Submit the application"
+    ]
+  },
+  "common": {
+    "name": "Common App (US)",
+    "steps": [
+      "Create a Common App account",
+      "Common App essay",
+      "Supplemental essays",
+      "Counselor recommendation",
+      "Teacher recommendations",
+      "Decide whether to send SAT/ACT scores",
+      "Financial documents for international students",
+      "Submit the application"
+    ]
+  },
+  "sg": {
+    "name": "NUS / NTU (Singapore)",
+    "steps": [
+      "Create a university portal account",
+      "Complete the online form",
+      "Upload transcripts and predicted grades",
+      "English test score",
+      "Essay or test (if the course requires it)",
+      "Submit and pay the application fee"
+    ]
+  },
+  "au": {
+    "name": "Australian university",
+    "steps": [
+      "Apply to the university or via an agent",
+      "English test score",
+      "Receive and accept your offer",
+      "Receive your CoE",
+      "Prepare Genuine Student documents",
+      "Apply for the subclass 500 visa"
+    ]
+  },
+  "nz": {
+    "name": "New Zealand school or university",
+    "steps": [
+      "Submit the application",
+      "Past school reports",
+      "English test score (if required)",
+      "Interview (if any)",
+      "Receive your offer of place",
+      "Apply for a student visa"
+    ]
+  },
+  "csc": {
+    "name": "CSC scholarship (China)",
+    "steps": [
+      "Contact the university for pre-admission",
+      "Register on Campus China",
+      "Study plan",
+      "Recommendation letters",
+      "Medical form (if the university requires it)",
+      "Submit to the university"
+    ]
+  }
 }

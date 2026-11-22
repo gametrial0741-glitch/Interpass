@@ -1,19 +1,24 @@
 "use client";
-// Per-user state (stamps, follows, saved posts, quiz answers).
+// Per-user state (stamps, follows, saved posts, quiz answers, read log).
 // MVP-0: localStorage. Next step: Supabase tables Stamp/Follow/Saved keyed by userId (brief §5),
 // with this hook as the only call site to change.
 import { useCallback, useSyncExternalStore } from "react";
 
 export interface UserState {
-  stamps: string[];          // Stamp.source, e.g. "post:3", "newsquiz:2026-w46" — unique per user
+  stamps: string[];          // Stamp.source: "post:3", "newsquiz:2026-w46", "mission:2026-11-16" — unique per user
   follows: number[];         // event ids
   saved: number[];           // post ids
   newsQuiz: Record<string, (number | null)[]>;
+  readLog: Record<string, string>; // postId -> date first read (for weekly missions)
 }
-const KEY = "ip-state-v1";
-const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {} };
+const KEY = "ip-state-en-v1";
+const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {} };
 let cache: UserState | null = null;
 const subs = new Set<() => void>();
+
+/** Set when a stamp was just earned in this page session, so the passport can animate it once. */
+let freshStamp = false;
+export const takeFreshStamp = () => { const f = freshStamp; freshStamp = false; return f; };
 
 function load(): UserState {
   if (cache) return cache;
@@ -31,17 +36,23 @@ const subscribe = (f: () => void) => {
   window.addEventListener("storage", onStorage);
   return () => { subs.delete(f); window.removeEventListener("storage", onStorage); };
 };
-
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter((y) => y !== x) : [...xs, x]);
+
+/** Adds a stamp; returns true if it is new. */
+export function addStamp(source: string, extra?: Partial<UserState>) {
+  const s = load();
+  if (s.stamps.includes(source)) { if (extra) save({ ...s, ...extra }); return false; }
+  freshStamp = true;
+  save({ ...s, ...extra, stamps: [...s.stamps, source] });
+  return true;
+}
 
 export function useUserState() {
   const state = useSyncExternalStore(subscribe, load, () => EMPTY);
-  /** Returns true if this is a new stamp. */
-  const addStamp = useCallback((source: string) => {
+  const markRead = useCallback((postId: number, today: string) => {
     const s = load();
-    if (s.stamps.includes(source)) return false;
-    save({ ...s, stamps: [...s.stamps, source] });
-    return true;
+    const readLog = s.readLog[postId] ? s.readLog : { ...s.readLog, [postId]: today };
+    return addStamp(`post:${postId}`, { readLog });
   }, []);
   const toggleFollow = useCallback((id: number) => { const s = load(); save({ ...s, follows: toggle(s.follows, id) }); }, []);
   const toggleSaved = useCallback((id: number) => { const s = load(); save({ ...s, saved: toggle(s.saved, id) }); }, []);
@@ -50,7 +61,7 @@ export function useUserState() {
     save({ ...s, newsQuiz: { ...s.newsQuiz, [quizId]: a } });
     return a;
   }, []);
-  return { state, addStamp, toggleFollow, toggleSaved, answerQuiz };
+  return { state, addStamp, markRead, toggleFollow, toggleSaved, answerQuiz };
 }
 
 /** Today in Asia/Bangkok, recomputed on the client so SSG/ISR pages never show stale countdowns. */
@@ -60,4 +71,21 @@ export function useToday(serverToday: string) {
     () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date()),
     () => serverToday,
   );
+}
+
+export const reducedMotion = () => {
+  try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; }
+};
+/** Paper confetti (brief §14). No-op when the user prefers reduced motion. */
+export function burst(host: HTMLElement | null, n: number) {
+  if (!host || reducedMotion()) return;
+  const cols = ["#e8562c", "#082449", "#f2b632", "#1f9a6b", "#2f6fde"];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("i");
+    el.className = "conf";
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 130;
+    el.style.cssText = `background:${cols[i % 5]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 50}px;--rr:${Math.random() * 540 - 270}deg`;
+    host.appendChild(el);
+    setTimeout(() => el.remove(), 1300);
+  }
 }

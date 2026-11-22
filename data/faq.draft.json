@@ -1,22 +1,27 @@
 [
- {
-  "q": "ควรเริ่มเตรียมยื่นมหาลัย UK ตอนไหน",
-  "a": "เริ่มคิดเรื่องคณะและวิชาที่ต้องใช้ตั้งแต่ Year 11–12 (G10–11) เพราะต้องเลือกวิชา IB หรือ A-Level ให้ตรงกับคณะ ช่วงปิดเทอมฤดูร้อนก่อนปีสุดท้ายเหมาะกับการเขียน personal statement และหาประสบการณ์ที่เกี่ยวข้อง เดดไลน์หลักของ UCAS สำหรับปี 2027 คือ 13 ม.ค. 2027 ส่วนแพทย์ ทันตแพทย์ สัตวแพทย์ และ Oxford/Cambridge ปิดเร็วกว่า คือ 15 ต.ค. ของปีก่อนหน้า"
- },
- {
-  "q": "ตอนยื่นวีซ่า UK ต้องมีเงินในบัญชีเท่าไร",
-  "a": "สำหรับใบสมัครตั้งแต่ 30 พ.ย. 2026 ต้องมีค่าครองชีพ £1,570 ต่อเดือนถ้าเรียนในลอนดอน หรือ £1,203 ต่อเดือนนอกลอนดอน คิดสูงสุด 9 เดือน บวกค่าเรียนปีแรกที่ยังไม่ได้จ่าย และต้องอยู่ในบัญชีต่อเนื่องอย่างน้อย 28 วันก่อนยื่น นักเรียนอายุต่ำกว่า 18 ปีที่ไปเรียนโรงเรียนประจำใช้วีซ่าคนละประเภท (Child Student) เกณฑ์ต่างออกไป ควรถามที่ปรึกษาก่อนเตรียมเอกสาร"
- },
- {
-  "q": "เลือกโรงเรียนประจำ UK หรือนิวซีแลนด์ดี",
-  "a": "ขึ้นกับตัวเด็กและเป้าหมาย โรงเรียนประจำ UK หลายแห่งมีข้อสอบเข้า เช่น UKiset และสัมภาษณ์ ส่วนนิวซีแลนด์ นักเรียนต่างชาติจำนวนมากพักแบบโฮมสเตย์หรือหอพักของโรงเรียน ควรเทียบค่าใช้จ่ายรวมทั้งปี (ค่าเรียน ที่พัก ผู้ดูแล ตั๋วเครื่องบิน) และระบบดูแลนักเรียนต่างชาติของแต่ละที่ ลองใช้ฟีเจอร์เปรียบเทียบโรงเรียนในหน้า \"ค่าย·โรงเรียน·ทุน\""
- },
- {
-  "q": "IB หรือ A-Level ได้เปรียบกว่าในการเข้ามหาลัย",
-  "a": "มหาลัยใน UK, สิงคโปร์ และอีกหลายประเทศรับทั้งสองหลักสูตร สิ่งที่สำคัญกว่าคือวิชาที่เรียนตรงกับข้อกำหนดของคณะ และผลที่ได้ถึง offer IB เหมาะกับคนที่ชอบเรียนหลายด้าน ส่วน A-Level เหมาะกับคนที่รู้ทิศทางแล้วและอยากเรียนลึก"
- },
- {
-  "q": "ลูกอายุเท่าไรถึงพร้อมไปเรียนต่างประเทศ",
-  "a": "ไม่มีอายุที่ถูกต้องสำหรับทุกคน ให้ดูความพร้อมด้านภาษา การดูแลตัวเอง และอารมณ์ หลายครอบครัวเริ่มช่วงเข้า Year 9 หรือ Sixth Form นักเรียนอายุต่ำกว่า 18 ปีมักต้องมีผู้ดูแล (guardian) ในประเทศนั้น ถ้ายังไม่แน่ใจ ลองให้ลูกไปค่ายซัมเมอร์ 2–3 สัปดาห์ก่อนเพื่อดูการปรับตัว"
- }
+  {
+    "q": "When should we start preparing for UK university applications?",
+    "a": "Start thinking about courses and the subjects they require in Year 11–12 (G10–11), because IB or A-Level choices need to match the course. The summer before the final year is a good time to write the personal statement and get relevant experience. The main UCAS deadline for 2027 entry is 13 January 2027; medicine, dentistry, veterinary science and Oxford/Cambridge close earlier, on 15 October of the previous year.",
+    "status": "draft-needs-counsellor-review"
+  },
+  {
+    "q": "How much money do we need in the bank for a UK student visa?",
+    "a": "For applications from 30 November 2026, living costs are £1,570 a month in London or £1,203 a month outside London, for up to nine months, plus any unpaid first-year tuition. The money must be held for at least 28 consecutive days before applying. Under-18s going to boarding school use a different visa (Child Student) with different rules, so ask a counsellor before preparing documents.",
+    "status": "draft-needs-counsellor-review"
+  },
+  {
+    "q": "Should we choose a UK or New Zealand boarding school?",
+    "a": "It depends on your child and their goals. Many UK boarding schools have entrance tests such as UKiset plus an interview. In New Zealand, many international students live in a homestay or the school’s boarding house. Compare the full yearly cost (fees, accommodation, guardian, flights) and each school’s support for international students. Try the school comparison tool under “Camps · Schools · Scholarships”.",
+    "status": "draft-needs-counsellor-review"
+  },
+  {
+    "q": "Is IB or A-Level better for university entry?",
+    "a": "Universities in the UK, Singapore and many other countries accept both. What matters more is that the subjects meet the course requirements and the results meet the offer. IB suits students who enjoy a broad range of subjects; A-Level suits students who already know their direction and want to go deep.",
+    "status": "draft-needs-counsellor-review"
+  },
+  {
+    "q": "At what age is a child ready to study abroad?",
+    "a": "There is no right age for everyone. Look at language, independence and emotional readiness. Many families start at Year 9 or Sixth Form. Under-18s usually need a guardian in that country. If you’re unsure, try a 2–3 week summer camp first to see how your child adapts.",
+    "status": "draft-needs-counsellor-review"
+  }
 ]

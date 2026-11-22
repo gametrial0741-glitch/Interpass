@@ -20,5 +20,5 @@ const SCENE: Record<string,(a:string)=>string>={
 };
 export function artSvg(p: Pick<Post, "id" | "k" | "c">, uid = ""): string {
   const [bg, ac] = PAL[p.k], id = "g" + p.id + uid;
-  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="ภาพประกอบหมวด${CATS[p.c].th} ${CTRY[p.k]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#0b1626"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>${BACK[p.k]}<rect y="156" width="320" height="24" fill="#000" opacity=".18"/>${SCENE[p.c](ac)}</svg>`;
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${CATS[p.c].label}, ${CTRY[p.k]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#0b1626"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>${BACK[p.k]}<rect y="156" width="320" height="24" fill="#000" opacity=".18"/>${SCENE[p.c](ac)}</svg>`;
 }

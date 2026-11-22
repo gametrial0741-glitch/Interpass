@@ -1,38 +1,43 @@
 # InterPass
 
-ข่าวและเครื่องมือเรียนต่อต่างประเทศ สำหรับนักเรียนโรงเรียนนานาชาติไทย ผู้ปกครอง และครู — ดู `PROJECT_BRIEF.md`
+Study-abroad news and tools for Thai international-school students, parents and teachers. Spec: `PROJECT_BRIEF.md` (handoff of 20 Nov 2026).
 
-## โครงสร้าง
+## Layout
 
-| โฟลเดอร์ | คืออะไร |
+| Folder | What |
 |---|---|
-| `prototype/index.html` | ต้นแบบไฟล์เดียว (reference ด้าน UI และพฤติกรรม) |
-| `data/*.json` | ข้อมูลที่ดึงออกมาจากต้นแบบ (ข่าว 12, ปฏิทิน 14, อภิธานศัพท์ 28 ฯลฯ) — `*.SAMPLE.json` เป็นข้อมูลสมมติ |
-| `web/` | เว็บจริง: Next.js 15 (App Router) + TypeScript + Tailwind v4 |
+| `prototype/index.html` | Single-file prototype — UI and behaviour reference |
+| `data/*.json` | Content. `hub.json`, `editorial.json` and `events.json` (`id`, `opens`) were extracted from the prototype; `schools.SAMPLE.json` is fake data |
+| `assets/` | Logos and favicon |
+| `web/` | The site: Next.js 15 (App Router) + TypeScript + Tailwind v4 |
 
-## รันเครื่อง
+## Run
 
 ```bash
-cd web && npm install && npm run dev   # http://localhost:3000 → /th
+cd web && npm install && npm run dev   # http://localhost:3000
 ```
 
-## สถานะ (MVP ขั้นแรก)
+Set `NEXT_PUBLIC_SITE_URL` in production so the sitemap, robots.txt and canonical URLs use the real domain.
 
-ทำแล้ว
-- Route จริง `/th`, `/en`, `/[lang]/country/[uk|us|sg|nz|au|cn]`, `/[lang]/news/[slug]`, `/[lang]/me` — SSG + ISR 1 ชม. สำหรับ SEO
-- หน้าข่าวแบบเว็บข่าวใหญ่: แถบนับถอยหลัง, แถบประเทศ, สลับ EN/ไทย, กรองระดับชั้น, ข่าวเด่น/รอง/แถว 4, แยกหมวด, ลำดับข่าวตาม brief
-- คอลัมน์ข้าง: เรื่องเด่นสัปดาห์นี้ (บรรณาธิการคัด), เดดไลน์ถัดไป, พาสปอร์ตแสตมป์, ควิซข่าวประจำสัปดาห์
-- หน้าอ่านข่าว: ภาพประกอบ, lede, ฟังข่าว (Web Speech), สรุป 30 วินาที, สรุป 3 ข้อ, อภิธานศัพท์ (โหมดไทย ครั้งแรก เช็กขอบคำ), คำถามครู, ที่มา, บันทึก, ได้แสตมป์เมื่ออ่าน, JSON-LD `NewsArticle`, hreflang
-- ปฏิทินกรอง + ติดตาม, หน้า "ของฉัน"
-- นับถอยหลังคิดตามเวลาไทย (Asia/Bangkok) และคำนวณใหม่ฝั่ง client จึงไม่ค้างจาก build
+## Status
 
-ยังเป็น local / ยังไม่ทำ
-- แสตมป์ ติดตาม บันทึก เก็บใน `localStorage` ผ่าน `web/src/lib/store.ts` จุดเดียว — เปลี่ยนเป็น Supabase เมื่อมีล็อกอิน
-- ยังไม่มีล็อกอิน (LINE/Google/อีเมล), แจ้งเตือน LINE, ฟอร์มนัดปรึกษา/สอบถามค่าย (ต้องมีบัญชี Supabase + LINE OA ก่อน)
-- หน้า เครื่องมือ / ผู้ปกครอง / ค่าย·โรงเรียน·ทุน / รุ่นพี่ เป็นหน้าว่างรอ Phase 2–3 (UI อยู่ในต้นแบบแล้ว)
-- ชื่อรายการปฏิทินและควิซยังมีแต่ภาษาไทย
+Done (English-only site, brief §15):
+- Routes: `/`, `/country/[uk|us|sg|nz|au|cn]`, `/news/[slug]`, `/explore`, `/me`, `/editorial-policy`, `/install`, `/book`; SSG + 1-hour ISR
+- News home: countdown ticker, country tabs, year-group filter, lead/side/row/category layout and ordering per brief, story/source stats, country "at a glance" box
+- Sidebar: editor's picks, next deadline, passport stamps (Full Passport badge), weekly missions + bonus stamp, weekly news quiz
+- Story page: byline + fact-checked date, over-2-months warning, glossary, Listen (Web Speech), 30-second summary, corrections, share (LINE/Facebook/copy), sources, save, stamp on read, `img`/`imgAlt`/`imgCredit` support, NewsArticle JSON-LD
+- Calendar with follow and application-window % bar; summer camps from `data/camps.json` with country/age/budget filters
+- Motion from brief §14 (stamp drop, confetti, quiz pop/shake, row-in, scroll reveal, entry stamp), all off under `prefers-reduced-motion`
+- New logo and navy/orange tokens; indexable (`robots.txt`, `sitemap.xml`), web app manifest
 
-## จุดที่ต้องเปลี่ยนเมื่อต่อ backend
+Not yet (needs a backend or a decision):
+- Sign-in with Google/email, and storing stamps/follows/saved per account — state is in `localStorage` behind `web/src/lib/store.ts`
+- Forms that send data (booking, camp advice, ask a counsellor) — `/book` is a holding page; no form collects contact details until it can deliver them and say who receives them (PDPA, brief §13.1)
+- Operator statement on the editorial policy page (brief §13.1)
+- Tools, Parents, Alumni stories, boarding schools (phase 2–3; working UI is in the prototype)
+- Full PWA (offline), email deadline reminders (phase 2)
 
-- `web/src/lib/content.ts` — แหล่งข้อมูลข่าว/ปฏิทิน (เปลี่ยนเป็น CMS หรือ Supabase)
-- `web/src/lib/store.ts` — state ของผู้ใช้ (เปลี่ยนเป็นตาราง `Stamp`, `Follow`, `Saved` ตาม brief §5)
+## Where to plug in a backend
+
+- `web/src/lib/content.ts` — stories, events, camps (swap for CMS / Supabase)
+- `web/src/lib/store.ts` — per-user state (swap for `Stamp`, `Follow`, `Saved` tables, brief §5)

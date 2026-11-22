@@ -1,36 +1,44 @@
+import Image from "next/image";
 import Link from "next/link";
-import { UI } from "@/lib/i18n";
-import type { Lang } from "@/lib/types";
 
 export type View = "news" | "tools" | "parents" | "explore" | "seniors" | "me";
-const HREF: Record<View, string> = { news: "", tools: "/tools", parents: "/parents", explore: "/explore", seniors: "/seniors", me: "/me" };
+const NAV: [View, string, string][] = [
+  ["news", "/", "News"], ["tools", "/tools", "Tools"], ["parents", "/parents", "Parents"],
+  ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/me", "Me"],
+];
 
-export function SiteNav({ lang, current }: { lang: Lang; current: View }) {
-  const t = UI[lang];
+const Logo = ({ width }: { width?: number }) => (
+  <Image className="logo" src="/logo-white.webp" alt="InterPass International School News" width={760} height={158} priority style={width ? { width } : undefined} />
+);
+
+export function SiteNav({ current }: { current: View }) {
   return (
     <nav>
       <div className="wrap">
-        <Link className="brand" href={`/${lang}`}><i>IP</i>InterPass</Link>
-        {(Object.keys(HREF) as View[]).map((v) => (
-          <Link key={v} className="tab" href={`/${lang}${HREF[v]}`} aria-current={v === current ? "page" : undefined}>{t.nav[v]}</Link>
+        <Link className="brand" href="/" aria-label="InterPass home"><Logo /></Link>
+        {NAV.map(([v, href, label]) => (
+          <Link key={v} className="tab" href={href} aria-current={v === current ? "page" : undefined}>{label}</Link>
         ))}
       </div>
     </nav>
   );
 }
 
-export function SiteFooter({ lang }: { lang: Lang }) {
-  const t = UI[lang];
+export function SiteFooter() {
   return (
     <footer className="band">
       <div className="wrap">
-        <div><b className="brand" style={{ fontSize: 18 }}>InterPass</b> {t.footer}</div>
+        <div><span style={{ display: "block", marginBottom: 10 }}><Logo width={220} /></span>Study abroad news and tools for international-school students, parents and teachers.</div>
         <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
           G6–12 · Y7–13 · IGCSE · IB · A-Level · AP
-          {/* Booking flow needs the leads table + team notification (roadmap MVP). Links to the stub for now. */}
-          <Link className="btn" href={`/${lang}/me#book`}>{t.book}</Link>
+          <div className="flinks"><Link href="/editorial-policy">Editorial policy</Link><Link href="/install">Install as an app</Link></div>
+          <Link className="btn" href="/book">Book a free consultation</Link>
         </div>
       </div>
     </footer>
   );
+}
+
+export function PageShell({ current, children }: { current: View; children: React.ReactNode }) {
+  return (<><SiteNav current={current} /><main className="view on">{children}</main><SiteFooter /></>);
 }

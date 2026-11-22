@@ -1,0 +1,70 @@
+{
+ "uk": [
+  {
+   "label": "Visas",
+   "text": "Student visa · from 30 Nov 2026, applicants must show £1,570/month (London) or £1,203 (outside London), held for 28 days"
+  },
+  {
+   "label": "University applications",
+   "text": "Through UCAS · main deadline 13 Jan 2027 (01:00 on 14 Jan, Thailand time) · medicine and Oxbridge close 15 Oct"
+  },
+  {
+   "label": "Results",
+   "text": "Cambridge AS & A Level June 2027 results on 28 Jul · UK A Level results day 12 Aug"
+  }
+ ],
+ "us": [
+  {
+   "label": "Visas",
+   "text": "F-1 · new rule caps stays at 4 years, with extensions via USCIS ($400) · being challenged in court"
+  },
+  {
+   "label": "University applications",
+   "text": "Mostly through the Common App · deadlines vary by university"
+  },
+  {
+   "label": "Exams",
+   "text": "Next SAT dates: 5 Dec 2026, 6 Mar, 1 May, 5 Jun 2027"
+  }
+ ],
+ "sg": [
+  {
+   "label": "University applications",
+   "text": "Apply directly to each university · NTU accepts international qualifications 15 Oct 2026 – 19 Mar 2027 · NUS 2027 round not yet announced"
+  },
+  {
+   "label": "Medicine",
+   "text": "NTU (MBBS) requires the UCAT taken within 12 months before entry"
+  }
+ ],
+ "nz": [
+  {
+   "label": "Schools",
+   "text": "About 611 schools accept international students · extra government funding for schools from 2027"
+  },
+  {
+   "label": "2026 survey",
+   "text": "90% satisfied overall · only 33% found part-time work easy to get"
+  }
+ ],
+ "au": [
+  {
+   "label": "Visas",
+   "text": "Subclass 500 · A$2,500 application fee · priority processing until an institution reaches 80% of its allocation"
+  },
+  {
+   "label": "Intake",
+   "text": "2027 new-student target: 295,000 (not a cap)"
+  }
+ ],
+ "cn": [
+  {
+   "label": "Scholarships",
+   "text": "Chinese Government Scholarship (CSC) via Campus China · undergraduate applicants must take the CSCA first"
+  },
+  {
+   "label": "Deadlines",
+   "text": "Set by each university; check its admissions page"
+  }
+ ]
+}

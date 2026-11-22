@@ -1,6 +1,6 @@
 [
  {
-  "q": "ยื่นวีซ่านักเรียน UK ตั้งแต่ 30 พ.ย. ถ้าเรียนในลอนดอนต้องแสดงเงินค่าครองชีพเดือนละเท่าไร",
+  "q": "From 30 Nov, how much must a UK Student visa applicant studying in London show for living costs per month?",
   "options": [
    "£1,203",
    "£1,334",
@@ -11,18 +11,18 @@
   "postId": 1
  },
  {
-  "q": "ผล Cambridge AS & A Level รอบ June 2027 ออกวันไหน",
+  "q": "When are Cambridge AS & A Level June 2027 results released?",
   "options": [
-   "12 ก.ค.",
-   "28 ก.ค.",
-   "11 ส.ค.",
-   "19 ส.ค."
+   "12 Jul",
+   "28 Jul",
+   "11 Aug",
+   "19 Aug"
   ],
   "answer": 1,
   "postId": 2
  },
  {
-  "q": "ค่าวีซ่านักเรียนออสเตรเลีย subclass 500 ตอนนี้เท่าไร",
+  "q": "What is the Australian subclass 500 student visa fee now?",
   "options": [
    "A$710",
    "A$1,600",

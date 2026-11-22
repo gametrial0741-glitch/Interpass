@@ -1,13 +1,12 @@
-import type { GlossaryEntry } from "./types";
 export type Seg = string | { term: string };
 
 /**
- * Underline glossary terms: only the first occurrence of each term across all paragraphs,
+ * Mark glossary terms: only the first occurrence of each term across all paragraphs,
  * longest term first, and only on word boundaries (no Latin letter on either side). Brief §3.1.
  */
-export function glossify(paras: string[], gloss: GlossaryEntry[]): Seg[][] {
+export function glossify(paras: string[], gloss: Record<string, string>): Seg[][] {
   const used = new Set<string>();
-  const keys = gloss.map((g) => g.term).sort((a, b) => b.length - a.length);
+  const keys = Object.keys(gloss).sort((a, b) => b.length - a.length);
   const isLatin = (c: string | undefined) => !!c && /[A-Za-z]/.test(c);
   return paras.map((text) => {
     const hits: { i: number; term: string }[] = [];

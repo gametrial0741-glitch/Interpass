@@ -6,31 +6,31 @@
   "nz": "New Zealand",
   "au": "Australia",
   "cn": "China",
-  "glo": "ทั่วโลก"
+  "glo": "Global"
  },
  "categories": {
   "visa": {
-   "th": "วีซ่า",
+   "label": "Visas",
    "color": "#c93c22"
   },
   "apply": {
-   "th": "ยื่นมหาลัย",
+   "label": "Applications",
    "color": "#2f6fde"
   },
   "exam": {
-   "th": "สอบ",
+   "label": "Exams",
    "color": "#b7791f"
   },
   "school": {
-   "th": "โรงเรียนประจำ",
+   "label": "Boarding schools",
    "color": "#1f9a6b"
   },
   "fund": {
-   "th": "ทุน",
+   "label": "Scholarships",
    "color": "#8a4fd1"
   },
   "guide": {
-   "th": "คู่มือ",
+   "label": "Guides",
    "color": "#0e8aa8"
   }
  },
@@ -76,7 +76,7 @@
   ]
  },
  "eventFilters": {
-  "all": "ทั้งหมด",
+  "all": "All",
   "uk": "UK",
   "us": "US",
   "sg": "Singapore",

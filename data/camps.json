@@ -1,0 +1,269 @@
+[
+  {
+    "n": "King’s Pre-University Summer School",
+    "org": "King’s College London",
+    "k": "uk",
+    "city": "London",
+    "a": [
+      16,
+      17
+    ],
+    "when": "5–30 Jul 2027 · 4 sessions",
+    "len": "1 week per session",
+    "fee": "£3,195 tuition only · £3,965 with accommodation (2026 prices)",
+    "p": 178000,
+    "th": "Academic",
+    "fmt": "On campus",
+    "st": "2027 applications open early Nov 2026",
+    "note": "Requires English at B2 or above",
+    "url": "https://www.kcl.ac.uk/summer/summer-on-campus/pre-university-summer-school.aspx"
+  },
+  {
+    "n": "Warwick Pre-University Summer School",
+    "org": "University of Warwick",
+    "k": "uk",
+    "city": "Coventry",
+    "a": [
+      16,
+      17
+    ],
+    "when": "14–24 Jul 2026",
+    "len": "10 days",
+    "fee": "See official page",
+    "p": null,
+    "th": "Academic",
+    "fmt": "On campus",
+    "st": "2026 details (closed 31 May) · 2027 details published from Sep 2026",
+    "url": "https://warwick.ac.uk/study/summer-with-warwick/pre-university-summer-school/"
+  },
+  {
+    "n": "The Bartlett Summer Schools (Architecture)",
+    "org": "UCL",
+    "k": "uk",
+    "city": "London",
+    "a": [
+      0,
+      18
+    ],
+    "when": "Jul–Aug 2026",
+    "len": "Varies by age group",
+    "fee": "£2,500",
+    "p": 112500,
+    "th": "Architecture & design",
+    "fmt": "On campus",
+    "st": "2026 sold out",
+    "note": "Places go fast; apply as soon as it opens",
+    "url": "https://www.ucl.ac.uk/bartlett/architecture/programmes/short-courses/summer-school"
+  },
+  {
+    "n": "UCL Pre-University Online Course",
+    "org": "UCL",
+    "k": "uk",
+    "city": "Online",
+    "a": null,
+    "ag": "High school students",
+    "when": "20–31 Jul 2026",
+    "len": "2 weeks",
+    "fee": "See official page",
+    "p": null,
+    "th": "University prep",
+    "fmt": "Online",
+    "st": "2026 details (closed 15 Jun)",
+    "url": "https://www.ucl.ac.uk/languages-international-education/short-summer-courses/pre-university-online-course"
+  },
+  {
+    "n": "Royal Russell Summer School",
+    "org": "Royal Russell School",
+    "k": "uk",
+    "city": "Croydon, near London",
+    "a": [
+      10,
+      17
+    ],
+    "when": "9–23 Aug 2026",
+    "len": "2 weeks",
+    "fee": "See official page",
+    "p": null,
+    "th": "English + activities",
+    "fmt": "Boarding school",
+    "st": "2026 details",
+    "url": "https://www.royalrussell.co.uk/community/summer-school/"
+  },
+  {
+    "n": "Harvard Pre-College Program",
+    "org": "Harvard Summer School",
+    "k": "us",
+    "city": "Cambridge, Massachusetts",
+    "a": [
+      16,
+      18
+    ],
+    "when": "3 sessions, 21 Jun–31 Jul 2026",
+    "len": "2 weeks",
+    "fee": "$6,100 + $75 application fee, incl. housing, meals and insurance (2026)",
+    "p": 204000,
+    "th": "Academic",
+    "fmt": "On campus",
+    "st": "2027 dates to be announced",
+    "url": "https://summer.harvard.edu/high-school-programs/pre-college-program/"
+  },
+  {
+    "n": "Yale Young Global Scholars",
+    "org": "Yale University",
+    "k": "us",
+    "city": "New Haven",
+    "a": [
+      16,
+      18
+    ],
+    "when": "Jun–Jul",
+    "len": "2 weeks",
+    "fee": "See official page (some full scholarships)",
+    "p": null,
+    "th": "Academic",
+    "fmt": "On campus",
+    "st": "2027 applications open from Sep 2026",
+    "url": "https://globalscholars.yale.edu/"
+  },
+  {
+    "n": "Stanford Pre-Collegiate Summer Institutes",
+    "org": "Stanford Pre-Collegiate Studies",
+    "k": "us",
+    "city": "Online",
+    "a": [
+      13,
+      18
+    ],
+    "ag": "Grades 8–11",
+    "when": "15–26 Jun and 6–17 Jul 2026",
+    "len": "2 weeks",
+    "fee": "$3,200 (2026)",
+    "p": 107000,
+    "th": "Academic",
+    "fmt": "Online",
+    "st": "2026 details (closed 13 Mar)",
+    "url": "https://summerinstitutes.spcs.stanford.edu/"
+  },
+  {
+    "n": "NUS College Summer School",
+    "org": "National University of Singapore",
+    "k": "sg",
+    "city": "Singapore",
+    "a": [
+      16,
+      18
+    ],
+    "when": "21–27 Jun 2026",
+    "len": "1 week",
+    "fee": "SGD 3,978.50 for ASEAN students (incl. Thai) · SGD 5,450 other international",
+    "p": 103000,
+    "th": "Academic",
+    "fmt": "On campus",
+    "st": "2026 details",
+    "url": "https://nuscollege.nus.edu.sg/admissions/summer-school/"
+  },
+  {
+    "n": "NUS Science Summer Camp",
+    "org": "NUS Faculty of Science",
+    "k": "sg",
+    "city": "Singapore",
+    "a": null,
+    "ag": "High school students",
+    "when": "See official page",
+    "len": "5 nights",
+    "fee": "S$2,950 incl. accommodation, meals, field trips and airport transfers (2026)",
+    "p": 76000,
+    "th": "STEM",
+    "fmt": "On campus",
+    "st": "2026 pre-registration 9 Dec 2025 – 31 Mar 2026",
+    "url": "https://www.science.nus.edu.sg/sdl/science-summer-camp-2026"
+  },
+  {
+    "n": "Young Learner English + Activities",
+    "org": "New Zealand Language Centres (NZLC)",
+    "k": "nz",
+    "city": "Auckland",
+    "a": [
+      13,
+      17
+    ],
+    "when": "5 Jan–5 Feb 2027 and 5 Jul–13 Aug 2027",
+    "len": "5–6 week window (ask about minimum weeks)",
+    "fee": "See official page",
+    "p": null,
+    "th": "English + activities",
+    "fmt": "Language school",
+    "st": "2027 dates published",
+    "url": "https://nzlc.ac.nz/english-activities-programme/"
+  },
+  {
+    "n": "UQ Western Civilisation Winter School",
+    "org": "The University of Queensland",
+    "k": "au",
+    "city": "Brisbane",
+    "a": [
+      16,
+      18
+    ],
+    "ag": "Year 11–12",
+    "when": "29 Jun–1 Jul 2026",
+    "len": "3 days, 2 nights",
+    "fee": "Free, incl. accommodation and meals",
+    "p": 0,
+    "th": "Humanities",
+    "fmt": "On campus",
+    "st": "2026 details",
+    "note": "Ask whether overseas students can apply",
+    "url": "https://study.uq.edu.au/events/voyages-underworld-uq-centre-western-civilisation-winter-school"
+  },
+  {
+    "n": "Chinese Language Summer Camp",
+    "org": "Tianjin University",
+    "k": "cn",
+    "city": "Tianjin",
+    "a": null,
+    "ag": "Overseas teenagers",
+    "when": "6–19 Jul 2026",
+    "len": "2 weeks",
+    "fee": "Tuition RMB 3,000 for 2 weeks (2026)",
+    "p": 15000,
+    "th": "Chinese language",
+    "fmt": "On campus",
+    "st": "2026 details (closed 14 Jun)",
+    "url": "https://sie.tju.edu.cn/en/xwxm/SHORTTERMPROGRAM/202603/t20260323_324576.html"
+  },
+  {
+    "n": "Chinese Culture Experience Camp",
+    "org": "Beijing Language and Culture University",
+    "k": "cn",
+    "city": "Beijing (Shanghai add-on)",
+    "a": null,
+    "ag": "International students",
+    "when": "Summer (closes 14 Jun)",
+    "len": "Beijing 15 days · with Shanghai 28 days",
+    "fee": "See official page",
+    "p": null,
+    "th": "Chinese language & culture",
+    "fmt": "On campus",
+    "st": "Check the latest round on the official page",
+    "url": "https://admission.blcu.edu.cn/en/SpecialPrograms/list.htm"
+  },
+  {
+    "n": "International Summer Camp",
+    "org": "Central China Normal University",
+    "k": "cn",
+    "city": "Beijing and Hubei",
+    "a": [
+      15,
+      18
+    ],
+    "when": "15–28 Jul 2026",
+    "len": "2 weeks",
+    "fee": "See official page",
+    "p": null,
+    "th": "Chinese culture",
+    "fmt": "On campus",
+    "st": "2026 details",
+    "url": "https://is.ccnu.edu.cn/info/1009/1648.htm"
+  }
+]

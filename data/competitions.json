@@ -1,14 +1,14 @@
 [
- {
-  "n": "John Locke Institute Global Essay Prize",
-  "d": "การประกวดเรียงความเชิงวิชาการ รับนักเรียนทั่วโลกอายุไม่เกิน 18 ปี สมัครฟรี",
-  "w": "รอบก่อน ๆ ปิดรับช่วง พ.ค.–มิ.ย.",
-  "u": "https://johnlockeinstitute.com/essay-competition"
- },
- {
-  "n": "Immerse Education Essay Competition",
-  "d": "ประกวดเรียงความออนไลน์ เปิดให้นักเรียนมัธยมทั่วโลก สมัครฟรี",
-  "w": "ปิดรับช่วงกลาง ม.ค.",
-  "u": "https://www.immerse.education/knowledge-base/15-essay-contests-for-high-school-students"
- }
+  {
+    "n": "John Locke Institute Global Essay Prize",
+    "d": "Academic essay competition for students worldwide aged 18 and under. Free to enter.",
+    "w": "Past rounds closed in May–June",
+    "u": "https://johnlockeinstitute.com/essay-competition"
+  },
+  {
+    "n": "Immerse Education Essay Competition",
+    "d": "Online essay competition open to high school students worldwide. Free to enter.",
+    "w": "Closes mid-January",
+    "u": "https://www.immerse.education/knowledge-base/15-essay-contests-for-high-school-students"
+  }
 ]

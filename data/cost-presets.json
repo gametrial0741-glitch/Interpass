@@ -1,63 +1,63 @@
 {
- "uk": {
-  "currency": "GBP",
-  "rate": 45,
-  "living": {
-   "ในลอนดอน": 1570,
-   "นอกลอนดอน": 1203
+  "uk": {
+    "currency": "GBP",
+    "thbRateApprox": 45,
+    "livingPerMonth": {
+      "London": 1570,
+      "Outside London": 1203
+    },
+    "tuitionSample": 30000,
+    "visaFee": 0,
+    "note": "UK living costs use the visa minimum per month; the visa counts up to nine months"
   },
-  "tuition": 30000,
-  "visaFee": 0,
-  "note": "ค่าครองชีพ UK ใช้เกณฑ์วีซ่าขั้นต่ำ (เดือนละ) ระบบนับสูงสุด 9 เดือนตอนยื่นวีซ่า"
- },
- "us": {
-  "currency": "USD",
-  "rate": 33.5,
-  "living": {
-   "ค่าครองชีพ": 1800
+  "us": {
+    "currency": "USD",
+    "thbRateApprox": 33.5,
+    "livingPerMonth": {
+      "Living costs": 1800
+    },
+    "tuitionSample": 45000,
+    "visaFee": 0,
+    "note": ""
   },
-  "tuition": 45000,
-  "visaFee": 0,
-  "note": ""
- },
- "au": {
-  "currency": "AUD",
-  "rate": 23.1,
-  "living": {
-   "ค่าครองชีพ": 2200
+  "au": {
+    "currency": "AUD",
+    "thbRateApprox": 23.1,
+    "livingPerMonth": {
+      "Living costs": 2200
+    },
+    "tuitionSample": 40000,
+    "visaFee": 2500,
+    "note": "Subclass 500 visa fee = A$2,500"
   },
-  "tuition": 40000,
-  "visaFee": 2500,
-  "note": "ค่าวีซ่า subclass 500 = A$2,500"
- },
- "nz": {
-  "currency": "NZD",
-  "rate": 19.5,
-  "living": {
-   "ค่าครองชีพ": 2000
+  "nz": {
+    "currency": "NZD",
+    "thbRateApprox": 19.5,
+    "livingPerMonth": {
+      "Living costs": 2000
+    },
+    "tuitionSample": 35000,
+    "visaFee": 0,
+    "note": ""
   },
-  "tuition": 35000,
-  "visaFee": 0,
-  "note": ""
- },
- "sg": {
-  "currency": "SGD",
-  "rate": 25.8,
-  "living": {
-   "ค่าครองชีพ": 1800
+  "sg": {
+    "currency": "SGD",
+    "thbRateApprox": 25.8,
+    "livingPerMonth": {
+      "Living costs": 1800
+    },
+    "tuitionSample": 38000,
+    "visaFee": 0,
+    "note": ""
   },
-  "tuition": 38000,
-  "visaFee": 0,
-  "note": ""
- },
- "cn": {
-  "currency": "CNY",
-  "rate": 5,
-  "living": {
-   "ค่าครองชีพ": 4000
-  },
-  "tuition": 30000,
-  "visaFee": 0,
-  "note": ""
- }
+  "cn": {
+    "currency": "CNY",
+    "thbRateApprox": 5,
+    "livingPerMonth": {
+      "Living costs": 4000
+    },
+    "tuitionSample": 30000,
+    "visaFee": 0,
+    "note": ""
+  }
 }

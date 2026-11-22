@@ -1,32 +1,31 @@
 "use client";
-import { daysBetween, fmtDate } from "@/lib/dates";
-import { UI } from "@/lib/i18n";
+import { dayCount, daysBetween, fmtParts } from "@/lib/dates";
 import { useToday } from "@/lib/store";
-import type { CalEvent, Lang } from "@/lib/types";
+import type { CalEvent } from "@/lib/types";
 
 const upcoming = (events: CalEvent[], today: string) => events.filter((e) => daysBetween(today, e.date) >= 0);
 
-export function Ticker({ events, lang, serverToday }: { events: CalEvent[]; lang: Lang; serverToday: string }) {
-  const today = useToday(serverToday), t = UI[lang];
+export function Ticker({ events, serverToday }: { events: CalEvent[]; serverToday: string }) {
+  const today = useToday(serverToday);
   return (
     <div className="ticker"><div className="wrap">
-      <span className="live">{t.countdown}</span>
+      <span className="live">Countdown</span>
       {upcoming(events, today).slice(0, 5).map((e) => (
-        <span className="tk" key={e.id}><b>{t.inDays(daysBetween(today, e.date))}</b> {e.title}</span>
+        <span className="tk" key={e.id}><b>{dayCount(daysBetween(today, e.date))}</b> {e.title}</span>
       ))}
     </div></div>
   );
 }
 
-export function NextDeadline({ events, lang, serverToday }: { events: CalEvent[]; lang: Lang; serverToday: string }) {
-  const today = useToday(serverToday), t = UI[lang];
+export function NextDeadline({ events, serverToday }: { events: CalEvent[]; serverToday: string }) {
+  const today = useToday(serverToday);
   const up = upcoming(events, today)[0];
   if (!up) return null;
-  const [d, m] = fmtDate(up.date, lang);
+  const [d, m] = fmtParts(up.date), n = daysBetween(today, up.date);
   return (
     <div className="next">
-      <b>{daysBetween(today, up.date)} {lang === "th" ? "วัน" : "days"}</b>
-      <div><small>{t.nextDeadline} · {d} {m}</small>{up.title}</div>
+      <b key={n}>{n} {n === 1 ? "day" : "days"}</b>
+      <div><small>Next deadline · {d} {m}</small>{up.title}</div>
     </div>
   );
 }

@@ -1,114 +1,30 @@
-[
- {
-  "term": "Admit Until Date",
-  "def": "วันสุดท้ายที่นักเรียน F-1 อยู่ในสหรัฐฯ ได้ตามกฎใหม่ คือวันจบหลักสูตรหรือ 4 ปีหลังเข้าประเทศ แล้วแต่อะไรถึงก่อน"
- },
- {
-  "term": "USCIS",
-  "def": "หน่วยงานตรวจคนเข้าเมืองและสัญชาติของสหรัฐฯ ผู้พิจารณาคำขอขยายสถานะ"
- },
- {
-  "term": "OPT",
-  "def": "Optional Practical Training สิทธิ์ทำงานในสหรัฐฯ หลังเรียนจบสำหรับนักเรียน F-1"
- },
- {
-  "term": "CSCA",
-  "def": "China Scholastic Competency Assessment ข้อสอบวัดความพร้อมทางวิชาการสำหรับผู้สมัครทุนปริญญาตรีในจีน"
- },
- {
-  "term": "ELICOS",
-  "def": "หลักสูตรภาษาอังกฤษแบบเข้มข้นสำหรับนักเรียนต่างชาติในออสเตรเลีย"
- },
- {
-  "term": "UCAT",
-  "def": "ข้อสอบวัดความถนัดสำหรับผู้สมัครเรียนแพทย์และทันตแพทย์"
- },
- {
-  "term": "CoE",
-  "def": "Confirmation of Enrolment เอกสารยืนยันการลงทะเบียนเรียน ใช้ยื่นวีซ่าออสเตรเลีย"
- },
- {
-  "term": "OSHC",
-  "def": "ประกันสุขภาพภาคบังคับสำหรับนักเรียนต่างชาติในออสเตรเลีย"
- },
- {
-  "term": "Priority 1",
-  "def": "ลำดับการพิจารณาวีซ่าแบบเร่งด่วนของออสเตรเลีย"
- },
- {
-  "term": "Bluebook",
-  "def": "แอปของ College Board ที่ใช้สอบ SAT แบบดิจิทัล"
- },
- {
-  "term": "HL",
-  "def": "Higher Level วิชาระดับสูงของ IB เรียนลึกและใช้เวลามากกว่า"
- },
- {
-  "term": "SL",
-  "def": "Standard Level วิชาระดับมาตรฐานของ IB"
- },
- {
-  "term": "Campus China",
-  "def": "ระบบออนไลน์ทางการสำหรับสมัครทุนรัฐบาลจีน"
- },
- {
-  "term": "UCAS",
-  "def": "ระบบกลางสำหรับสมัครเรียนปริญญาตรีในสหราชอาณาจักร สมัครได้สูงสุด 5 คอร์สในใบสมัครเดียว"
- },
- {
-  "term": "Immigration Health Surcharge",
-  "def": "ค่าธรรมเนียมใช้บริการสาธารณสุข (NHS) ที่จ่ายพร้อมการยื่นวีซ่า UK"
- },
- {
-  "term": "F-1",
-  "def": "วีซ่านักเรียนของสหรัฐฯ สำหรับเรียนเต็มเวลาในสถาบันการศึกษา"
- },
- {
-  "term": "duration of status",
-  "def": "ระบบเดิมของสหรัฐฯ ที่ให้นักเรียนอยู่ได้ตราบที่ยังมีสถานะนักเรียน โดยไม่กำหนดวันสิ้นสุดตายตัว"
- },
- {
-  "term": "grace period",
-  "def": "ช่วงเวลาที่อยู่ต่อได้หลังเรียนจบหรือสถานะสิ้นสุด เพื่อเตรียมเดินทางกลับหรือเปลี่ยนสถานะ"
- },
- {
-  "term": "National Planning Level",
-  "def": "เป้าจำนวนนักศึกษาต่างชาติใหม่ที่รัฐบาลออสเตรเลียตั้งไว้ในแต่ละปี"
- },
- {
-  "term": "subclass 500",
-  "def": "ประเภทวีซ่านักเรียนของออสเตรเลีย"
- },
- {
-  "term": "TOK",
-  "def": "Theory of Knowledge วิชาแกนของ IB ที่ฝึกตั้งคำถามว่าเรารู้สิ่งต่าง ๆ ได้อย่างไร"
- },
- {
-  "term": "CAS",
-  "def": "Creativity, Activity, Service กิจกรรมนอกห้องเรียนที่นักเรียน IB ต้องทำให้ครบ"
- },
- {
-  "term": "Extended Essay",
-  "def": "งานวิจัยเขียนเรียงความยาวไม่เกิน 4,000 คำ หนึ่งในวิชาแกนของ IB"
- },
- {
-  "term": "pre-admission",
-  "def": "เอกสารที่มหาลัยออกให้ว่าพร้อมรับเข้าเรียน ใช้ประกอบการสมัครทุน"
- },
- {
-  "term": "reference",
-  "def": "จดหมายรับรองจากครู แนบไปกับใบสมัคร UCAS"
- },
- {
-  "term": "past papers",
-  "def": "ข้อสอบจริงของปีก่อน ๆ ใช้ฝึกทำก่อนสอบ"
- },
- {
-  "term": "Enquiries about Results",
-  "def": "บริการขอให้ตรวจทานคะแนนสอบอีกครั้งหลังประกาศผล"
- },
- {
-  "term": "predicted grades",
-  "def": "เกรดที่ครูคาดว่านักเรียนจะได้ ใช้ยื่นมหาลัยก่อนผลสอบจริงออก"
- }
-]
+{
+ "Admit Until Date": "The last day an F-1 student may stay in the US under the new rule: the programme end date or 4 years after entry, whichever comes first",
+ "USCIS": "US Citizenship and Immigration Services, which decides requests to extend status",
+ "OPT": "Optional Practical Training: permission for F-1 students to work in the US after graduating",
+ "CSCA": "China Scholastic Competency Assessment: an academic readiness test for undergraduate scholarship applicants in China",
+ "ELICOS": "Intensive English courses for overseas students in Australia",
+ "UCAT": "An aptitude test for medicine and dentistry applicants",
+ "CoE": "Confirmation of Enrolment: proof of enrolment used for an Australian visa application",
+ "OSHC": "Compulsory health insurance for overseas students in Australia",
+ "Priority 1": "Australia’s fastest visa processing priority",
+ "Bluebook": "The College Board app used for the digital SAT",
+ "HL": "Higher Level: IB subjects studied in more depth and for more hours",
+ "SL": "Standard Level: IB subjects at the standard level",
+ "Campus China": "The official online system for Chinese Government Scholarship applications",
+ "UCAS": "The UK’s central system for undergraduate applications; up to 5 courses on one application",
+ "Immigration Health Surcharge": "A fee for using the NHS, paid with a UK visa application",
+ "F-1": "The US student visa for full-time study",
+ "duration of status": "The old US system letting students stay as long as they kept student status, with no fixed end date",
+ "grace period": "Time you may stay after your course or status ends, to prepare to leave or change status",
+ "National Planning Level": "Australia’s yearly target for new international student numbers",
+ "subclass 500": "Australia’s student visa",
+ "TOK": "Theory of Knowledge: the IB core course on how we know what we know",
+ "CAS": "Creativity, Activity, Service: the out-of-class activities IB students must complete",
+ "Extended Essay": "An independent research essay of up to 4,000 words, part of the IB core",
+ "pre-admission": "A university letter confirming it is ready to admit you, used in scholarship applications",
+ "reference": "A teacher’s letter of support sent with a UCAS application",
+ "past papers": "Real exams from previous years, used for practice",
+ "Enquiries about Results": "A service to have exam marks checked again after results are released",
+ "predicted grades": "The grades teachers expect a student to get, used for university applications before final results"
+}
