@@ -1,0 +1,41 @@
+{
+ "_note": "Search terms for the daily news run (brief §6, §13.2). Always add the country and the year (e.g. 2027). Use media sites only to find stories; confirm every fact on an official source.",
+ "core": [
+  "student visa", "Student Route", "F-1 visa", "subclass 500", "Student's Pass",
+  "UCAS deadline", "Common App", "NUS NTU admissions", "IB exam schedule", "Cambridge timetable",
+  "A-Level results day", "SAT dates", "boarding school", "ENZ schools", "summer school 2027", "CSC scholarship"
+ ],
+ "topUniversities": {
+  "_why": "Thai international-school students (IGCSE / IB / A-Level / AP) aiming for top universities abroad",
+  "ukSelective": [
+   "Oxford admissions", "Cambridge admissions", "Oxbridge interview", "Oxford admissions test",
+   "ESAT", "TMUA", "LNAT", "UCAT", "BMAT replacement",
+   "Imperial College admissions", "LSE admissions", "UCL admissions",
+   "UCAS personal statement changes", "UCAS reference", "UCAS 15 October deadline",
+   "international student fee levy", "international tuition fees UK"
+  ],
+  "usSelective": [
+   "Ivy League admissions", "early decision results", "early action deadline", "regular decision deadline",
+   "test-optional policy", "SAT required again", "Common App essay prompts",
+   "need-blind international students", "financial aid international students", "CSS Profile",
+   "college admissions statistics international", "US Embassy Bangkok student visa",
+   "student visa interview social media vetting"
+  ],
+  "asiaPacific": [
+   "NUS early admissions", "NTU admissions international qualifications", "NUS interview",
+   "University of Melbourne admissions IB", "ANU admissions", "University of Sydney admissions",
+   "Tsinghua international undergraduate admissions", "Peking University international undergraduate"
+  ],
+  "qualifications": [
+   "IB predicted grades", "IB results statistics", "IB curriculum changes", "IB Extended Essay",
+   "A Level grade boundaries", "Cambridge International results", "Pearson Edexcel International A Level",
+   "AP exam schedule", "AP scores universities", "IGCSE subject choices university"
+  ],
+  "profileBuilding": [
+   "summer research programme high school", "pre-college programme 2027",
+   "International Mathematical Olympiad", "International Physics Olympiad", "essay competition high school 2027",
+   "supercurricular", "MOOC university application"
+  ]
+ },
+ "thaiAngle": ["Thailand", "Thai students", "international school Thailand", "Bangkok"]
+}

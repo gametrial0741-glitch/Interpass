@@ -145,6 +145,13 @@ interface Lead { id; type: 'camp_inquiry'|'booking'|'question'|'story'; payload;
   - สอบ: IBO, Cambridge International, Pearson Edexcel
 - **สื่อเฉพาะทาง (ใช้หาข่าว):** The PIE News, ICEF Monitor, Times Higher Education
 - **Keyword สำหรับค้นข่าว:** student visa, Student Route, F-1, subclass 500, Student's Pass, UCAS deadline, Common App, NUS NTU admissions, IB exam schedule, Cambridge timetable, A-Level results day, SAT dates, boarding school, ENZ schools, summer school 2027, CSC scholarship (ใส่ชื่อประเทศและปีเสมอ)
+- **Keyword สำหรับเด็กอินเตอร์ที่เล็งมหาลัยท็อป** (เพิ่ม 4 ธ.ค. 2026, รายการเต็มอยู่ใน `data/news-keywords.json`):
+  - UK: Oxford/Cambridge admissions, Oxbridge interview, ESAT, TMUA, LNAT, UCAT, Imperial/LSE/UCL admissions, UCAS personal statement changes, UCAS 15 October deadline, international student fee levy
+  - US: Ivy League admissions, early decision results, regular decision deadline, test-optional policy, SAT required again, Common App essay prompts, need-blind / financial aid for international students, CSS Profile, US Embassy Bangkok student visa
+  - เอเชียแปซิฟิก: NUS/NTU admissions, University of Melbourne/ANU/Sydney admissions IB, Tsinghua/Peking international undergraduate
+  - วุฒิการศึกษา: IB predicted grades, IB results statistics, A Level grade boundaries, AP exam schedule, IGCSE subject choices
+  - เสริมโปรไฟล์: summer research programme, pre-college 2027, Olympiads, essay competitions
+  - มุมไทย: เติม Thailand / Thai students / international school Thailand เพื่อหาข่าวที่กระทบนักเรียนไทยโดยตรง
 - **บทเรียนจากต้นแบบ:** ข่าวทุนจีนรอบแรกใช้แหล่งผิด เป็นทุนแลกเปลี่ยนของนักศึกษามหาลัย ไม่ใช่ทุนสำหรับเด็ก ม.ปลาย จึงต้องเช็กว่าข่าวตรงกลุ่มผู้อ่านจริง
 - **ข้อมูลที่ต้องตรวจซ้ำก่อนเปิดตัว** (ตัวเลขเปลี่ยนบ่อย): เกณฑ์เงินวีซ่า UK, ค่าวีซ่าออสเตรเลีย, ผลคดีกฎ F-1, วันรับสมัคร NUS ปี 2027, ตารางสอบ Cambridge รอบ June 2027 สำหรับโซนของไทย, อัตราแลกเปลี่ยน
 
@@ -257,7 +264,7 @@ interface Lead { id; type: 'camp_inquiry'|'booking'|'question'|'story'; payload;
 4. **รายสัปดาห์:** ตรวจข่าวที่มีตัวเลขเปลี่ยนบ่อยซ้ำ (วีซ่า ค่าธรรมเนียม เดดไลน์) และทำควิซข่าวประจำสัปดาห์ 3 ข้อ
 
 **Prompt สำหรับ AI หาข้อมูล (ใช้ทุกวัน):**
-> ค้นข่าวการศึกษาต่อต่างประเทศที่เผยแพร่ใน 7 วันล่าสุด สำหรับนักเรียนมัธยมโรงเรียนนานาชาติไทย (IGCSE/IB/A-Level/AP) ใน UK, US, Singapore, New Zealand, Australia, China เรื่องวีซ่า การสมัครมหาลัย สอบ โรงเรียนประจำ ค่ายซัมเมอร์ หรือทุน ใช้เฉพาะแหล่งทางการ หรือสื่อเฉพาะทางที่ยืนยันกับแหล่งทางการได้ เลือก 1 เรื่องที่กระทบมากที่สุด แล้วเขียนตามโครงนี้ทั้งไทยและอังกฤษ: พาดหัว, lede, สรุป 3 ข้อ, เนื้อข่าว 3–4 ย่อหน้า, เกี่ยวกับนักเรียนไทยอย่างไร, สิ่งที่ควรทำ 3 ข้อ, คำถามสำหรับครู 2 ข้อ และลิงก์ต้นทางของทุกตัวเลข เขียนใหม่ด้วยภาษาของตัวเอง ห้ามลอกประโยค และบอกตรง ๆ ว่าข้อมูลไหนยังยืนยันไม่ได้
+> ค้นข่าวการศึกษาต่อต่างประเทศที่เผยแพร่ใน 7 วันล่าสุด สำหรับนักเรียนมัธยมโรงเรียนนานาชาติไทย (IGCSE/IB/A-Level/AP) ใน UK, US, Singapore, New Zealand, Australia, China เรื่องวีซ่า การสมัครมหาลัย (รวมมหาลัยท็อป เช่น Oxbridge, Ivy League, NUS และข้อสอบเข้าเฉพาะทาง) สอบ โรงเรียนประจำ ค่ายซัมเมอร์ หรือทุน โดยใช้ keyword ใน `data/news-keywords.json` ใช้เฉพาะแหล่งทางการ หรือสื่อเฉพาะทางที่ยืนยันกับแหล่งทางการได้ เลือก 1 เรื่องที่กระทบมากที่สุด แล้วเขียนตามโครงนี้ทั้งไทยและอังกฤษ: พาดหัว, lede, สรุป 3 ข้อ, เนื้อข่าว 3–4 ย่อหน้า, เกี่ยวกับนักเรียนไทยอย่างไร, สิ่งที่ควรทำ 3 ข้อ, คำถามสำหรับครู 2 ข้อ และลิงก์ต้นทางของทุกตัวเลข เขียนใหม่ด้วยภาษาของตัวเอง ห้ามลอกประโยค และบอกตรง ๆ ว่าข้อมูลไหนยังยืนยันไม่ได้
 
 ### 13.3 ค่ายซัมเมอร์
 - ใช้เฉพาะข้อมูลจากเว็บทางการของโรงเรียนหรือมหาวิทยาลัย (หรือผู้จัดเอง) ทุกรายการมีลิงก์ "หน้าทางการ"

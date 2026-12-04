@@ -13,6 +13,14 @@
   "f": 1,
   "src": [
    {
+    "name": "GOV.UK – Statement of changes HC 584 (3 Sep 2026)",
+    "url": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026-accessible"
+   },
+   {
+    "name": "GOV.UK – Student visa: money you need",
+    "url": "https://www.gov.uk/student-visa/money"
+   },
+   {
     "name": "University of Bath",
     "url": "https://www.bath.ac.uk/announcements/upcoming-changes-affecting-student-visa-applications/"
    },
@@ -148,6 +156,14 @@
   ],
   "d": "2026-09-14",
   "src": [
+   {
+    "name": "Federal Register – Final rule (17 Jul 2026)",
+    "url": "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant"
+   },
+   {
+    "name": "Study in the States (DHS) – Quick facts",
+    "url": "https://studyinthestates.dhs.gov/final-rule-establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-quick"
+   },
    {
     "name": "Poets&Quants / Inside Higher Ed",
     "url": "https://poetsandquants.com/2026/09/14/5-things-to-know-about-new-international-student-visa-limits/?pq-category=mba-news"
@@ -350,7 +366,7 @@
  {
   "id": 6,
   "slug": "nine-in-ten-international-students-rate-new-zealand",
-  "status": "published",
+  "status": "review",
   "c": "school",
   "k": "nz",
   "g": [
@@ -363,6 +379,10 @@
    {
     "name": "The PIE News",
     "url": "https://thepienews.com/?p=278881"
+   },
+   {
+    "name": "Education New Zealand – 2025 survey release",
+    "url": "https://www.enz.govt.nz/news-and-research/ed-news/rise-in-international-students-rating-new-zealand-experience-positively"
    }
   ],
   "th": {
@@ -819,6 +839,81 @@
    "q": [
     "Does breadth or depth better prepare people for work?",
     "Should students choose a pathway at 15–16?"
+   ]
+  }
+ },
+ {
+  "id": 13,
+  "slug": "nus-opens-2027-applications-for-international-qualifications",
+  "status": "draft",
+  "c": "apply",
+  "k": "sg",
+  "g": [
+   "up"
+  ],
+  "d": "2026-12-04",
+  "src": [
+   {
+    "name": "NUS Office of Admissions – Important dates",
+    "url": "https://www.nus.edu.sg/oam/admissions/important-dates"
+   },
+   {
+    "name": "NUS Office of Admissions – Admissions",
+    "url": "https://www.nus.edu.sg/oam/admissions/admissions"
+   },
+   {
+    "name": "NUS – Scholarship dates",
+    "url": "https://www.nus.edu.sg/oam/scholarships/important-dates-and-application"
+   }
+  ],
+  "en": {
+   "t": "NUS opens 2027 applications for international qualifications on 16 December",
+   "s": "The National University of Singapore will accept AY2027/2028 undergraduate applications from students with international qualifications from 16 December 2026 to 17 February 2027.",
+   "pts": [
+    "Window: 16 Dec 2026 – 17 Feb 2027 for international qualifications",
+    "Application fee: S$20 for international applicants",
+    "Outcomes released through the Applicant Portal by July 2027"
+   ],
+   "body": [
+    "NUS lists 16 December 2026 to 17 February 2027 as the application period for applicants with international qualifications. Last year’s round ran from 3 December to 23 February, so this year’s window opens later and closes earlier.",
+    "Applications are made online through the NUS Applicant Portal. International applicants with international qualifications pay a S$20 fee, and successful applicants are offered a place in only one programme, so the order of choices matters.",
+    "NUS says admission outcomes will be released through the Applicant Portal by July 2027. Scholarship applications follow their own dates, listed on the NUS scholarships page.",
+    "IB Diploma students should check the IB-specific dates on the NUS page: the general window applies to international qualifications other than the IB."
+   ],
+   "why": "Many Thai international-school students apply to NUS alongside UCAS (13 January) and NTU (closes 19 March). The NUS window is short, so it helps to have predicted grades, English results and the order of course choices ready before mid-December.",
+   "todo": [
+    "Check the NUS important-dates page for your qualification (IB has separate dates)",
+    "Prepare predicted grades, transcripts and English results",
+    "Decide the order of your course choices before you apply"
+   ],
+   "q": [
+    "How should you rank course choices when a university offers only one place?",
+    "Why might a university set different dates for different qualifications?"
+   ]
+  },
+  "th": {
+   "t": "NUS เปิดรับสมัครปี 2027 สำหรับวุฒินานาชาติ 16 ธ.ค.",
+   "s": "มหาวิทยาลัยแห่งชาติสิงคโปร์ (NUS) เปิดรับใบสมัครปริญญาตรีปีการศึกษา 2027/2028 สำหรับผู้ถือวุฒินานาชาติ ตั้งแต่ 16 ธ.ค. 2026 ถึง 17 ก.พ. 2027",
+   "pts": [
+    "ช่วงสมัคร 16 ธ.ค. 2026 – 17 ก.พ. 2027 สำหรับวุฒินานาชาติ",
+    "ค่าสมัคร S$20 สำหรับผู้สมัครต่างชาติ",
+    "ประกาศผลผ่าน Applicant Portal ภายในเดือน ก.ค. 2027"
+   ],
+   "body": [
+    "NUS ระบุช่วงรับสมัครวุฒินานาชาติไว้ที่ 16 ธ.ค. 2026 ถึง 17 ก.พ. 2027 ปีที่แล้วเปิด 3 ธ.ค. ปิด 23 ก.พ. ปีนี้จึงเปิดช้ากว่าและปิดเร็วกว่า",
+    "สมัครออนไลน์ผ่าน NUS Applicant Portal ผู้สมัครต่างชาติที่ใช้วุฒินานาชาติจ่ายค่าสมัคร S$20 และจะได้รับข้อเสนอเพียงหลักสูตรเดียว การเรียงลำดับหลักสูตรจึงสำคัญ",
+    "NUS จะประกาศผลผ่าน Applicant Portal ภายในเดือน ก.ค. 2027 ส่วนทุนการศึกษามีกำหนดการแยก ดูได้ที่หน้าทุนของ NUS",
+    "นักเรียน IB Diploma ควรเช็กวันที่เฉพาะของ IB ในหน้า NUS เพราะช่วงเวลาทั่วไปใช้กับวุฒินานาชาติอื่นที่ไม่ใช่ IB"
+   ],
+   "why": "นักเรียนอินเตอร์ไทยหลายคนสมัคร NUS ควบคู่กับ UCAS (13 ม.ค.) และ NTU (ปิด 19 มี.ค.) ช่วงสมัคร NUS สั้น จึงควรเตรียม predicted grades ผลภาษาอังกฤษ และลำดับหลักสูตรให้พร้อมก่อนกลางเดือน ธ.ค.",
+   "todo": [
+    "เช็กหน้า important dates ของ NUS ตามวุฒิของตัวเอง (IB มีวันที่แยก)",
+    "เตรียม predicted grades ใบแสดงผลการเรียน และผลภาษาอังกฤษ",
+    "ตัดสินใจลำดับหลักสูตรก่อนสมัคร"
+   ],
+   "q": [
+    "ถ้ามหาลัยให้ข้อเสนอได้หลักสูตรเดียว ควรเรียงลำดับตัวเลือกอย่างไร",
+    "ทำไมมหาลัยถึงกำหนดวันต่างกันตามวุฒิการศึกษา"
    ]
   }
  }
