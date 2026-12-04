@@ -8,15 +8,16 @@ import { PageShell } from "@/components/SiteNav";
 import { CATS, CTRY, checkedDate, correctionFor, getGlossary, getPost, getPosts } from "@/lib/content";
 import { fmtDate, todayBangkok } from "@/lib/dates";
 import { glossify } from "@/lib/glossary";
+import { SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
-export const dynamicParams = false;
-export const generateStaticParams = () => getPosts().map((p) => ({ slug: p.slug }));
+export const dynamicParams = true; // stories published from /admin appear without a rebuild
+export const generateStaticParams = async () => (await getPosts()).map((p) => ({ slug: p.slug }));
 
 type P = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
-  const p = getPost(slug);
+  const p = await getPost(slug);
   if (!p) return {};
   return {
     title: p.en.t, description: p.en.s, alternates: { canonical: `/news/${slug}` },
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function ArticlePage({ params }: P) {
   const { slug } = await params;
-  const p = getPost(slug);
+  const p = await getPost(slug);
   if (!p) notFound();
   const x = p.en, cat = CATS[p.c].label, country = CTRY[p.k], fix = correctionFor(p.id), checked = checkedDate(p);
   const gl = getGlossary();
@@ -37,7 +38,7 @@ export default async function ArticlePage({ params }: P) {
     datePublished: p.d, dateModified: checked, inLanguage: "en",
     author: { "@type": "Organization", name: "InterPass editorial team" },
     publisher: { "@type": "Organization", name: "InterPass" }, citation: p.src.map((s) => s.url),
-    ...(p.img ? { image: p.img } : {}),
+    ...(p.img ? { image: new URL(p.img, SITE_URL).href } : {}),
   };
 
   return (

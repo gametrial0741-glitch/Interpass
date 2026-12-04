@@ -8,7 +8,7 @@ export interface Post {
   id: number; slug: string; status: "draft" | "review" | "published";
   c: Category; k: Country; g: Grade[]; d: string; f?: 1;
   src: { name: string; url: string }[];
-  img?: string; imgAlt?: string; imgCredit?: string; // real photo; falls back to the SVG illustration
+  img?: string; imgAlt?: string; imgCredit?: string; imgLicense?: string; // real photo; falls back to the SVG illustration
   checked?: string;                                  // per-story fact-check date; falls back to editorial.json
   en: PostBody;
   th: PostBody; // kept for a possible Thai edition, never shown (brief §15)

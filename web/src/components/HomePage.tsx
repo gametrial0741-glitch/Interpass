@@ -6,18 +6,19 @@ import { NewsHome, type Tile } from "./NewsHome";
 import { NewsQuiz } from "./NewsQuiz";
 import { Passport } from "./Passport";
 import { PageShell } from "./SiteNav";
-import { CATS, CTRY, EDITOR_PICKS, EVENT_FILTERS, GRADES, LAST_CHECKED, STAMPS, getEvents, getHub, getNewsQuiz, getPostById, getPosts, sortPosts, sourceStats } from "@/lib/content";
+import { CATS, CTRY, EDITOR_PICKS, EVENT_FILTERS, GRADES, LAST_CHECKED, STAMPS, getEvents, getHub, getNewsQuiz, getPosts, sortPosts, sourceStats } from "@/lib/content";
 import { fmtDate, todayBangkok } from "@/lib/dates";
 import type { Category, Country } from "@/lib/types";
 
 /** Server component: filters/sorts and passes slim tiles to the client. */
-export function HomePage({ country }: { country: Country | "all" }) {
+export async function HomePage({ country }: { country: Country | "all" }) {
   const serverToday = todayBangkok(), events = getEvents(), quiz = getNewsQuiz();
-  const posts = sortPosts(getPosts().filter((p) => country === "all" || p.k === "glo" || p.k === country));
+  const all = await getPosts();
+  const posts = sortPosts(all.filter((p) => country === "all" || p.k === "glo" || p.k === country));
   const tiles: Tile[] = posts.map(({ id, slug, c, k, g, d, img, imgAlt, en }) => ({ id, slug, c, k, g, d, img, imgAlt, t: en.t, s: en.s }));
   const categories = Object.fromEntries((Object.keys(CATS) as Category[]).map((c) => [c, CATS[c].label])) as Record<Category, string>;
-  const slugs = Object.fromEntries(getPosts().map((p) => [p.id, p.slug]));
-  const st = sourceStats();
+  const slugs = Object.fromEntries(all.map((p) => [p.id, p.slug]));
+  const st = sourceStats(all);
   const stats = `${st.stories} stories from ${st.sources} sources · every story fact-checked · updated ${fmtDate(st.updated)}`;
   const hubRows = country !== "all" ? getHub(country) : undefined;
   const hub = hubRows && (
@@ -33,7 +34,7 @@ export function HomePage({ country }: { country: Country | "all" }) {
       <NewsHome country={country} tiles={tiles} serverToday={serverToday} stats={stats} countries={CTRY} categories={categories} grades={GRADES} hub={hub}>
         <div className="widget">
           <h3>Top stories this week</h3>
-          <ol className="picks">{EDITOR_PICKS.map((id) => getPostById(id)).filter((p) => !!p).map((p) => (
+          <ol className="picks">{EDITOR_PICKS.map((id) => all.find((p) => p.id === id)).filter((p) => !!p).map((p) => (
             <li key={p.id}><Link href={`/news/${p.slug}`}>{p.en.t}</Link></li>
           ))}</ol>
           <span className="note">Picked by our editors</span>

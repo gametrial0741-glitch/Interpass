@@ -1,6 +1,6 @@
 // Ported verbatim from prototype/index.html (illustrations). Replace with licensed photos later (see brief §4).
 import type { Post } from "./types";
-import { CATS, CTRY } from "./content";
+import { CATS, CTRY } from "./taxonomy";
 export const PAL: Record<string,[string,string]>={uk:['#1d3f78','#e0475b'],us:['#24406b','#e05a4f'],sg:['#8e1f33','#ffd1d8'],nz:['#0e4a5a','#8fd3e0'],au:['#1f6b47','#f2b632'],cn:['#a8231c','#f5c542'],glo:['#244e7a','#8fd3ff']};
 const BACK: Record<string,string>={
  uk:'<g fill="#fff" opacity=".16"><rect x="246" y="44" width="24" height="110"/><path d="M242 46 258 16 274 46z"/><rect x="200" y="104" width="40" height="50"/><rect x="278" y="96" width="34" height="58"/></g><circle cx="258" cy="66" r="8" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>',

@@ -41,3 +41,21 @@ Not yet (needs a backend or a decision):
 
 - `web/src/lib/content.ts` — stories, events, camps (swap for CMS / Supabase)
 - `web/src/lib/store.ts` — per-user state (swap for `Stamp`, `Follow`, `Saved` tables, brief §5)
+
+## Admin (`/admin`)
+
+Post list with an **Edit** button per story: change status (draft / review / published), text, sources, and the photo (upload, or pick a file already in the Drive images folder). A photo can't be saved without alt text, credit and licence.
+
+- Login: shared password in `ADMIN_PASSWORD` (see `web/.env.example`). Without it the admin is switched off.
+- Storage, chosen automatically:
+  - **Google Drive** when `DRIVE_POSTS_FILE_ID`, `DRIVE_IMAGES_FOLDER_ID` and Google credentials are set: `posts.json` and photos live in Drive. Use this on Vercel (its disk is read-only).
+  - **Repo files** otherwise: `data/posts.json` and `data/uploads/`. Commit these after editing.
+- Photos are always served from our domain at `/api/img/<id>`; in Drive mode only image files inside the images folder are served.
+- Saving clears the page cache, so published changes appear on the live site within seconds, with no rebuild.
+
+### Connecting Google Drive
+1. Upload `data/posts.json` to a Drive folder, and create a sub-folder for photos. Copy both IDs from their links.
+2. Credentials, pick one:
+   - **Personal Google account:** create an OAuth client (Google Cloud Console → APIs & Services → enable *Google Drive API* → Credentials → OAuth client ID, type *Web*), then get a refresh token for scope `https://www.googleapis.com/auth/drive` (e.g. with OAuth Playground using your own client). Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`.
+   - **Google Workspace:** create a service account, put the files in a **Shared Drive** and add the service account as Content manager. Set `GOOGLE_SERVICE_ACCOUNT_JSON`. (Service accounts can't upload into a personal My Drive folder.)
+3. Set the variables in Vercel (or `web/.env.local`) and redeploy. The admin header shows "Saving to Google Drive" when it's connected.

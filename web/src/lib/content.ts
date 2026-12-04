@@ -1,27 +1,25 @@
+import "server-only";
 // Content access layer. Today this reads the JSON files in ../data;
 // swap these functions for CMS / Supabase queries without touching the UI.
-import postsJson from "../../../data/posts.json";
+import { unstable_cache } from "next/cache";
 import eventsJson from "../../../data/events.json";
 import glossaryJson from "../../../data/glossary.json";
-import taxonomy from "../../../data/taxonomy.json";
 import newsQuizJson from "../../../data/quiz-news-week46.json";
 import hubJson from "../../../data/hub.json";
 import editorial from "../../../data/editorial.json";
 import campsJson from "../../../data/camps.json";
-import type { CalEvent, Camp, Category, Country, Grade, HubRow, NewsQuizItem, Post } from "./types";
+import { loadAllPosts } from "./posts-store";
+import type { CalEvent, Camp, Country, HubRow, NewsQuizItem, Post } from "./types";
 
-export const CTRY = taxonomy.countries as Record<Country, string>;
-export const CATS = taxonomy.categories as Record<Category, { label: string; color: string }>;
-export const GRADES = taxonomy.grades as Record<Grade, string>;
-export const EVENT_FILTERS = taxonomy.eventFilters as Record<string, string>;
-export const STAMPS = taxonomy.stamps as { label: string; color: string }[];
-export const COUNTRY_KEYS: Country[] = (Object.keys(CTRY) as Country[]).filter((k) => k !== "glo");
+export { CATS, COUNTRY_KEYS, CTRY, EVENT_FILTERS, GRADES, STAMPS } from "./taxonomy";
 
-const posts = (postsJson as Post[]).filter((p) => p.status === "published");
+/** Cache tag cleared by the admin when a post is saved. */
+export const POSTS_TAG = "posts";
+const published = unstable_cache(async () => (await loadAllPosts()).filter((p) => p.status === "published"), ["published-posts"], { tags: [POSTS_TAG], revalidate: 3600 });
 
-export const getPosts = (): Post[] => posts;
-export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
-export const getPostById = (id: number) => posts.find((p) => p.id === id);
+export const getPosts = (): Promise<Post[]> => published();
+export const getPost = async (slug: string) => (await published()).find((p) => p.slug === slug);
+export const getPostById = async (id: number) => (await published()).find((p) => p.id === id);
 export const getEvents = (): CalEvent[] => [...(eventsJson as CalEvent[])].sort((a, b) => a.date.localeCompare(b.date));
 export const getGlossary = (): Record<string, string> => glossaryJson;
 export const getNewsQuiz = (): { id: string; items: NewsQuizItem[] } => ({ id: "2026-w46", items: newsQuizJson as NewsQuizItem[] });
@@ -35,7 +33,7 @@ export const correctionFor = (id: number): string | undefined => (editorial.corr
 export const LAST_CHECKED = editorial.checked;
 
 /** "12 stories from N sources" — distinct outlets, counting "A / B" as A. */
-export function sourceStats() {
+export function sourceStats(posts: Post[]) {
   const outlets = new Set(posts.flatMap((p) => p.src.filter((s) => s.url).map((s) => s.name.split(" / ")[0])));
   const updated = posts.map((p) => p.d).sort().at(-1)!;
   return { stories: posts.length, sources: outlets.size, updated };

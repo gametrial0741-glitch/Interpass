@@ -1,0 +1,66 @@
+// Where posts and images live. Server-only.
+//  • Drive mode (DRIVE_POSTS_FILE_ID etc. set): posts.json and images are in Google Drive.
+//  • Repo mode (default): ../data/posts.json and ../data/uploads/ on disk. Good for local
+//    editing; on a read-only host (Vercel) saving needs Drive mode.
+import "server-only";
+import { randomBytes } from "node:crypto";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import repoPosts from "../../../data/posts.json";
+import * as drive from "./gdrive";
+import type { Post } from "./types";
+
+const DATA = path.join(process.cwd(), "..", "data");
+const POSTS_FILE = path.join(DATA, "posts.json");
+export const UPLOAD_DIR = path.join(DATA, "uploads");
+
+export const storageMode = () => (drive.driveConfigured() ? "drive" : "repo") as "drive" | "repo";
+
+export async function loadAllPosts(): Promise<Post[]> {
+  if (storageMode() === "drive") return JSON.parse(await drive.readText(process.env.DRIVE_POSTS_FILE_ID!));
+  try {
+    return JSON.parse(await fs.readFile(POSTS_FILE, "utf8"));
+  } catch {
+    return repoPosts as Post[]; // bundled copy when ../data isn't on disk (e.g. serverless)
+  }
+}
+
+async function saveAllPosts(posts: Post[]): Promise<void> {
+  const text = JSON.stringify(posts, null, 1) + "\n";
+  if (storageMode() === "drive") return drive.writeText(process.env.DRIVE_POSTS_FILE_ID!, text);
+  await fs.writeFile(POSTS_FILE, text, "utf8");
+}
+
+/** Re-reads the latest file, replaces one post by id, writes it back. */
+export async function savePost(post: Post): Promise<void> {
+  const all = await loadAllPosts();
+  const i = all.findIndex((p) => p.id === post.id);
+  if (i < 0) throw new Error(`Post ${post.id} not found`);
+  all[i] = post;
+  await saveAllPosts(all);
+}
+
+export const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif" };
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+
+/** Stores an image and returns the site path it is served from. */
+export async function putImage(file: File, slug: string): Promise<string> {
+  const ext = IMAGE_TYPES[file.type];
+  if (!ext) throw new Error("Use a JPG, PNG, WebP, AVIF or GIF image.");
+  if (file.size > MAX_IMAGE_BYTES) throw new Error("Image is larger than 8 MB.");
+  const bytes = Buffer.from(await file.arrayBuffer());
+  const name = `${slug.slice(0, 60)}-${randomBytes(4).toString("hex")}.${ext}`;
+  if (storageMode() === "drive") {
+    const id = await drive.createFile(process.env.DRIVE_IMAGES_FOLDER_ID!, name, file.type, bytes);
+    return `/api/img/${id}`;
+  }
+  await fs.mkdir(UPLOAD_DIR, { recursive: true });
+  await fs.writeFile(path.join(UPLOAD_DIR, name), bytes);
+  return `/api/img/${name}`;
+}
+
+/** A Drive link pasted by the editor → site path. The file must be in the images folder (checked when served). */
+export function imageFromDriveLink(link: string): string | null {
+  const id = drive.driveIdFrom(link);
+  return id ? `/api/img/${id}` : null;
+}
