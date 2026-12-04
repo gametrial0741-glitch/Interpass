@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CATS, CTRY } from "@/lib/content";
 import { fmtDate } from "@/lib/dates";
+import { oauthReady } from "@/lib/gdrive";
 import { loadAllPosts, storageMode } from "@/lib/posts-store";
 import type { Post } from "@/lib/types";
 import { logout } from "./actions";
@@ -27,6 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
       <header className="adm-top">
         <h1>Posts</h1>
         <span className={`adm-pill ${mode}`}>{mode === "drive" ? "Saving to Google Drive" : "Saving to repo files (data/posts.json)"}</span>
+        <Link href="/admin/posts/new" className="adm-btn">+ New post</Link>
         <Link href="/" className="adm-link">View site ↗</Link>
         <form action={logout}><button className="adm-link">Log out</button></form>
       </header>
@@ -38,6 +40,21 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
           </Link>
         ))}
       </div>
+
+      {mode === "repo" && (
+        <div className="adm-card adm-connect">
+          {oauthReady() ? (
+            <>
+              <p><b>Google Drive isn’t connected.</b> Connect once to keep stories and photos in your Drive.</p>
+              {/* plain <a>, not Link: the route redirects to Google */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/admin/google/start" className="adm-btn">Connect Google Drive</a>
+            </>
+          ) : (
+            <p><b>Google Drive isn’t set up.</b> Add <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> to the server settings (steps in README), then a Connect button appears here.</p>
+          )}
+        </div>
+      )}
 
       {error && <p className="adm-err" role="alert">Couldn’t load posts: {error}</p>}
 

@@ -4,7 +4,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ADMIN_COOKIE, adminToken, isAdminCookie, same } from "@/lib/admin-auth";
 import { POSTS_TAG } from "@/lib/content";
-import { imageFromDriveLink, loadAllPosts, putImage, savePost } from "@/lib/posts-store";
+import { todayBangkok } from "@/lib/dates";
+import { createPost, imageFromDriveLink, loadAllPosts, putImage, savePost } from "@/lib/posts-store";
 import type { Category, Country, Grade, Post } from "@/lib/types";
 
 export type FormState = { ok?: boolean; msg?: string };
@@ -58,7 +59,15 @@ export async function savePostAction(_: FormState, fd: FormData): Promise<FormSt
       t: str(fd, "t"), s: str(fd, "s"), pts: lines(fd, "pts"), body: paras(fd, "body"),
       why: str(fd, "why"), todo: lines(fd, "todo"), q: lines(fd, "q"),
     };
-    if (!en.t || !en.s || en.body.length === 0) return { msg: "Title, summary and body are required." };
+    if (!en.t) return { msg: "Headline is required." };
+    if (status !== "draft" && (!en.s || en.body.length === 0)) return { msg: "Summary and body are required before review or publishing." };
+
+    // URL can change only while the story has never left draft, so shared links never break.
+    let slug = old.slug;
+    if (old.status === "draft" && fd.has("slug")) {
+      slug = str(fd, "slug");
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 80) return { msg: "URL may use only a–z, 0–9 and single hyphens." };
+    }
 
     // Image: keep / upload / Drive link / remove. Validate before uploading so a failed save leaves no orphan file.
     let img = old.img;
@@ -81,7 +90,7 @@ export async function savePostAction(_: FormState, fd: FormData): Promise<FormSt
     }
 
     const post: Post = {
-      ...old, status, d, c: str(fd, "c") as Category, k: str(fd, "k") as Country,
+      ...old, slug, status, d, c: str(fd, "c") as Category, k: str(fd, "k") as Country,
       g, src, en,
     };
     if (fd.get("f")) post.f = 1; else delete post.f;
@@ -96,4 +105,25 @@ export async function savePostAction(_: FormState, fd: FormData): Promise<FormSt
   } catch (e) {
     return { msg: e instanceof Error ? e.message : "Save failed." };
   }
+}
+
+const EMPTY = { s: "", pts: [], body: [], why: "", todo: [], q: [] };
+
+export async function createPostAction(_: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const t = str(fd, "t");
+  const g = fd.getAll("g").map(String) as Grade[];
+  if (!t) return { msg: "Write a headline." };
+  if (g.length === 0) return { msg: "Pick at least one year group." };
+  let id: number;
+  try {
+    const post = await createPost({
+      status: "draft", c: str(fd, "c") as Category, k: str(fd, "k") as Country, g, d: todayBangkok(), src: [],
+      en: { t, ...EMPTY }, th: { t: "", ...EMPTY },
+    }, t);
+    id = post.id;
+  } catch (e) {
+    return { msg: e instanceof Error ? e.message : "Couldn’t create the post." };
+  }
+  redirect(`/admin/posts/${id}`);
 }

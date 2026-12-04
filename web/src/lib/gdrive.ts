@@ -48,8 +48,8 @@ async function token(): Promise<string> {
   return j.access_token;
 }
 
-async function call(url: string, init: RequestInit = {}): Promise<Response> {
-  const r = await fetch(url, { ...init, cache: "no-store", headers: { ...init.headers, Authorization: `Bearer ${await token()}` } });
+async function call(url: string, init: RequestInit = {}, tok?: string): Promise<Response> {
+  const r = await fetch(url, { ...init, cache: "no-store", headers: { ...init.headers, Authorization: `Bearer ${tok ?? (await token())}` } });
   if (!r.ok) throw new Error(`Google Drive ${init.method ?? "GET"} failed (${r.status}): ${await r.text()}`);
   return r;
 }
@@ -73,13 +73,13 @@ export async function media(fileId: string): Promise<Response> {
 }
 
 /** Multipart upload of a new file into a folder. Returns the new file id. */
-export async function createFile(folderId: string, name: string, mime: string, bytes: Buffer): Promise<string> {
+export async function createFile(folderId: string, name: string, mime: string, bytes: Buffer, tok?: string): Promise<string> {
   const boundary = `ip${Date.now().toString(36)}`;
   const head = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: [folderId] })}\r\n--${boundary}\r\nContent-Type: ${mime}\r\n\r\n`;
   const body = Buffer.concat([Buffer.from(head), bytes, Buffer.from(`\r\n--${boundary}--`)]);
   const r = await call(`${UPLOAD}/files?uploadType=multipart&supportsAllDrives=true&fields=id`, {
     method: "POST", headers: { "Content-Type": `multipart/related; boundary=${boundary}` }, body,
-  });
+  }, tok);
   return ((await r.json()) as { id: string }).id;
 }
 
@@ -88,4 +88,31 @@ export function driveIdFrom(input: string): string | null {
   const s = input.trim();
   const m = s.match(/\/d\/([\w-]{10,})/) ?? s.match(/[?&]id=([\w-]{10,})/) ?? s.match(/^([\w-]{10,})$/);
   return m ? m[1] : null;
+}
+
+export async function createFolder(name: string, parent: string | undefined, tok: string): Promise<string> {
+  const r = await call(`${API}/files?supportsAllDrives=true&fields=id`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, mimeType: "application/vnd.google-apps.folder", ...(parent ? { parents: [parent] } : {}) }),
+  }, tok);
+  return ((await r.json()) as { id: string }).id;
+}
+
+// ---- One-time OAuth connect (personal Gmail) ----
+export const oauthReady = () => Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+
+export function consentUrl(redirectUri: string, state: string): string {
+  return "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+    client_id: process.env.GOOGLE_CLIENT_ID!, redirect_uri: redirectUri, response_type: "code", scope: SCOPE,
+    access_type: "offline", prompt: "consent", include_granted_scopes: "true", state,
+  });
+}
+
+export async function exchangeCode(code: string, redirectUri: string): Promise<{ access_token: string; refresh_token?: string }> {
+  const r = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST", cache: "no-store",
+    body: new URLSearchParams({ grant_type: "authorization_code", code, redirect_uri: redirectUri, client_id: process.env.GOOGLE_CLIENT_ID!, client_secret: process.env.GOOGLE_CLIENT_SECRET! }),
+  });
+  if (!r.ok) throw new Error(`Google sign-in failed (${r.status}): ${await r.text()}`);
+  return r.json();
 }

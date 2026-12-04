@@ -88,16 +88,18 @@ export function EditForm({ post, drive, countries, cats, grades }: Props) {
           <label><input type="checkbox" name="f" defaultChecked={post.f === 1} /> Featured</label>
         </fieldset>
         <label>Headline<input name="t" defaultValue={x.t} required /></label>
-        <label>Summary<textarea name="s" rows={2} defaultValue={x.s} required /></label>
+        <label>Summary<textarea name="s" rows={2} defaultValue={x.s} /></label>
         <label>Key points <small>one per line</small><textarea name="pts" rows={3} defaultValue={x.pts.join("\n")} /></label>
-        <label>Body <small>blank line between paragraphs</small><textarea name="body" rows={10} defaultValue={x.body.join("\n\n")} required /></label>
+        <label>Body <small>blank line between paragraphs</small><textarea name="body" rows={10} defaultValue={x.body.join("\n\n")} /></label>
         <label>Why it matters<textarea name="why" rows={3} defaultValue={x.why} /></label>
         <label>What to do <small>one per line</small><textarea name="todo" rows={3} defaultValue={x.todo.join("\n")} /></label>
         <label>Discussion questions <small>one per line</small><textarea name="q" rows={2} defaultValue={x.q.join("\n")} /></label>
         <label>Sources <small>one per line: Name | https://link (official source first)</small>
           <textarea name="src" rows={3} defaultValue={post.src.map((s) => `${s.name} | ${s.url}`).join("\n")} />
         </label>
-        <p className="adm-soft">URL: /news/{post.slug} (fixed so shared links keep working)</p>
+        {post.status === "draft"
+          ? <label>URL <small>/news/… can change only while the story is a draft</small><input name="slug" defaultValue={post.slug} pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>
+          : <p className="adm-soft">URL: /news/{post.slug} (fixed so shared links keep working)</p>}
       </section>
 
       <div className="adm-save">

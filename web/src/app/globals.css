@@ -293,3 +293,4 @@ main{overflow-x:clip}
 .adm-login{max-width:380px;padding-top:12vh}.adm-login .adm-card{margin-top:18px}
 .adm input[type=radio],.adm input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--coral)}
 .adm fieldset label{justify-content:flex-start;text-align:left}
+.adm-connect{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.adm-connect p{margin:0;flex:1 1 320px}

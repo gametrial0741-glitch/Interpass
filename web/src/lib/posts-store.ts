@@ -31,11 +31,30 @@ async function saveAllPosts(posts: Post[]): Promise<void> {
   await fs.writeFile(POSTS_FILE, text, "utf8");
 }
 
+/** URL-safe slug from a headline (first ~7 words, like the existing ones). */
+export function slugify(title: string): string {
+  return title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+    .split(" ").slice(0, 7).join("-").slice(0, 70) || "story";
+}
+
+/** Adds a new post with the next id and a unique slug. Returns the saved post. */
+export async function createPost(draft: Omit<Post, "id" | "slug">, title: string): Promise<Post> {
+  const all = await loadAllPosts();
+  const base = slugify(title);
+  let slug = base;
+  for (let n = 2; all.some((p) => p.slug === slug); n++) slug = `${base}-${n}`;
+  const post = { ...draft, id: Math.max(0, ...all.map((p) => p.id)) + 1, slug } as Post;
+  all.push(post);
+  await saveAllPosts(all);
+  return post;
+}
+
 /** Re-reads the latest file, replaces one post by id, writes it back. */
 export async function savePost(post: Post): Promise<void> {
   const all = await loadAllPosts();
   const i = all.findIndex((p) => p.id === post.id);
   if (i < 0) throw new Error(`Post ${post.id} not found`);
+  if (all.some((p) => p.slug === post.slug && p.id !== post.id)) throw new Error(`Another story already uses the URL /news/${post.slug}`);
   all[i] = post;
   await saveAllPosts(all);
 }

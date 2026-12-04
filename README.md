@@ -44,7 +44,7 @@ Not yet (needs a backend or a decision):
 
 ## Admin (`/admin`)
 
-Post list with an **Edit** button per story: change status (draft / review / published), text, sources, and the photo (upload, or pick a file already in the Drive images folder). A photo can't be saved without alt text, credit and licence.
+Post list with **+ New post** (creates a draft; its URL can be changed until it leaves draft) and an **Edit** button per story: change status (draft / review / published), text, sources, and the photo (upload, or pick a file already in the Drive images folder). A photo can't be saved without alt text, credit and licence.
 
 - Login: shared password in `ADMIN_PASSWORD` (see `web/.env.example`). Without it the admin is switched off.
 - Storage, chosen automatically:
@@ -53,9 +53,21 @@ Post list with an **Edit** button per story: change status (draft / review / pub
 - Photos are always served from our domain at `/api/img/<id>`; in Drive mode only image files inside the images folder are served.
 - Saving clears the page cache, so published changes appear on the live site within seconds, with no rebuild.
 
-### Connecting Google Drive
-1. Upload `data/posts.json` to a Drive folder, and create a sub-folder for photos. Copy both IDs from their links.
-2. Credentials, pick one:
-   - **Personal Google account:** create an OAuth client (Google Cloud Console → APIs & Services → enable *Google Drive API* → Credentials → OAuth client ID, type *Web*), then get a refresh token for scope `https://www.googleapis.com/auth/drive` (e.g. with OAuth Playground using your own client). Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`.
-   - **Google Workspace:** create a service account, put the files in a **Shared Drive** and add the service account as Content manager. Set `GOOGLE_SERVICE_ACCOUNT_JSON`. (Service accounts can't upload into a personal My Drive folder.)
-3. Set the variables in Vercel (or `web/.env.local`) and redeploy. The admin header shows "Saving to Google Drive" when it's connected.
+### Connecting Google Drive (personal Gmail)
+One-time setup in Google Cloud (about 10 minutes):
+1. Go to console.cloud.google.com → create a project (e.g. "InterPass").
+2. **APIs & Services → Library** → enable **Google Drive API**.
+3. **OAuth consent screen** (Google Auth Platform): User type **External**, app name "InterPass admin", your Gmail as support and developer contact. Add the scope `.../auth/drive`.
+4. Under **Audience**, press **Publish app** (status *In production*). In *Testing* mode Google expires the refresh token after 7 days, and the site would stop saving. The app stays "unverified"; that's fine for your own account: on the sign-in screen choose *Advanced → Go to InterPass admin*.
+5. **Credentials → Create credentials → OAuth client ID**, type **Web application**. Under *Authorized redirect URIs* add `https://<your-domain>/admin/google/callback` (and `http://localhost:3000/admin/google/callback` for local testing).
+6. Put the client ID and secret in the site settings as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and redeploy.
+
+Then in the site:
+7. Open `/admin` → **Connect Google Drive** → sign in with the Gmail account → allow.
+8. The site creates an **InterPass** folder in that Drive with `posts.json` (copied from the current stories) and a **photos** folder, and shows three values: `GOOGLE_REFRESH_TOKEN`, `DRIVE_POSTS_FILE_ID`, `DRIVE_IMAGES_FOLDER_ID`. Add them to the site settings and redeploy. The admin header then shows "Saving to Google Drive".
+
+Notes:
+- To add photos by hand, drop them into the **photos** folder, then in Edit choose "Use a file already in the Drive images folder" and paste the file's link. Files outside that folder are never served.
+- The refresh token gives full access to that Drive: keep it only in the host's secret settings. To revoke it, go to myaccount.google.com/permissions.
+- Photos uploaded while in repo mode (`data/uploads/`) are not moved to Drive automatically; re-upload them.
+- (Google Workspace alternative: a service account plus a Shared Drive, via `GOOGLE_SERVICE_ACCOUNT_JSON`.)
