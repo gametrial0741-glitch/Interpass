@@ -10,9 +10,18 @@ export interface UserState {
   saved: number[];           // post ids
   newsQuiz: Record<string, (number | null)[]>;
   readLog: Record<string, string>; // postId -> date first read (for weekly missions)
+  tools: ToolsState;
+}
+/** Saved inputs for /tools, so a student finds their work where they left it. */
+export interface TrackedApp { id: string; tpl: string; name: string; due: string; done: number[] }
+export interface ToolsState {
+  apps?: TrackedApp[];
+  daily?: Record<string, number>;   // date -> chosen option
+  plan?: { subs: string[]; date: string; hrs: number };
+  grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 const KEY = "ip-state-en-v1";
-const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {} };
+const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {}, tools: {} };
 let cache: UserState | null = null;
 const subs = new Set<() => void>();
 
@@ -61,7 +70,10 @@ export function useUserState() {
     save({ ...s, newsQuiz: { ...s.newsQuiz, [quizId]: a } });
     return a;
   }, []);
-  return { state, addStamp, markRead, toggleFollow, toggleSaved, answerQuiz };
+  const setTool = useCallback(<K extends keyof ToolsState>(k: K, v: ToolsState[K]) => {
+    const s = load(); save({ ...s, tools: { ...s.tools, [k]: v } });
+  }, []);
+  return { state, addStamp, markRead, toggleFollow, toggleSaved, answerQuiz, setTool };
 }
 
 /** Today in Asia/Bangkok, recomputed on the client so SSG/ISR pages never show stale countdowns. */

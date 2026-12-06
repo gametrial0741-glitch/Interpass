@@ -3,7 +3,6 @@ import { PageShell, type View } from "@/components/SiteNav";
 
 // Placeholder views until their roadmap phase (brief §10). The working UI for each lives in prototype/index.html.
 const SECTIONS = {
-  tools: { phase: 2, title: "Study abroad tools", text: "Track applications, check grades against offers, plan revision and practise one question a day." },
   parents: { phase: 2, title: "For parents", text: "Work out costs in Thai baht, check your child’s English scores and ask a counsellor directly." },
   seniors: { phase: 3, title: "Alumni stories", text: "Thai students studying abroad share how they adjusted, sat exams and applied to university. Every story is reviewed before publishing." },
 } as const;

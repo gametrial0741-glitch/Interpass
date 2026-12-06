@@ -98,7 +98,7 @@ textarea{min-height:110px;resize:vertical}
 .brk{display:grid;gap:8px}
 .brk div{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
 .brk b{font-weight:600;white-space:nowrap;text-align:right}
-.week{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.week{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .week b{font-family:var(--font-mitr),"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:500}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:13px;background:var(--sky)}
 .opts{display:grid;gap:8px}
@@ -294,3 +294,16 @@ main{overflow-x:clip}
 .adm input[type=radio],.adm input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;flex:none;accent-color:var(--coral)}
 .adm fieldset label{justify-content:flex-start;text-align:left}
 .adm-connect{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.adm-connect p{margin:0;flex:1 1 320px}
+/* tools */
+.pill.pok{background:light-dark(#dff3ea,#173b2b)}.pill.pno{background:light-dark(#fde4dc,#45231a)}
+.tcard{border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.tcard h3{font-size:20px}.tcard h3 small{font-size:14px;color:var(--soft);font-weight:400;margin-left:6px}
+.tsit{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.tunis{margin:0;padding-left:18px;font-size:15px;display:grid;gap:4px}
+.tz{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.tz .big{font-size:clamp(32px,5vw,44px)}
+.tzrow{display:grid;gap:2px;padding:10px 0 4px;border-top:1px solid var(--line);font-size:15px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.srcs{font-size:13px;color:var(--soft);margin:0}.srcs a{color:var(--coralink)}
+.tjump{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.tz{grid-template-columns:1fr}.tz .arrow{display:none}}

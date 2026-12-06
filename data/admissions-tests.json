@@ -1,0 +1,109 @@
+{
+ "checked": "2026-12-06",
+ "entry": "2027 entry (applying now)",
+ "tests": [
+  {
+   "id": "tmua",
+   "name": "TMUA",
+   "full": "Test of Mathematics for University Admission",
+   "areas": ["maths", "cs", "econ"],
+   "what": "Maths reasoning for maths, computer science and economics courses. Run by UAT-UK.",
+   "sittings": [
+    { "label": "October sitting", "window": ["2026-10-12", "2026-10-16"], "booking": "2026-09-28T18:00", "results": "2026-11-16", "note": "Oxford and Cambridge applicants must sit in October" },
+    { "label": "January sitting", "window": ["2027-01-04", "2027-01-08"], "booking": "2026-12-21T18:00", "results": "2027-02-08", "note": "Bursary requests close 14 Dec; access arrangements close 7 Dec" }
+   ],
+   "unis": [
+    { "uni": "Cambridge", "courses": "Computer Science, Economics", "sitting": "October only" },
+    { "uni": "Oxford", "courses": "Mathematics, Computer Science and their joint courses (the MAT has been replaced by the TMUA)", "sitting": "October only" },
+    { "uni": "Imperial", "courses": "Mathematics, Computing and some Business School degrees", "sitting": "Check the course page" },
+    { "uni": "LSE", "courses": "BSc Economics and BSc Econometrics and Mathematical Economics (required)", "sitting": "October or January" },
+    { "uni": "Warwick", "courses": "Requirements under review: check each course page", "sitting": "Check the course page" }
+   ],
+   "src": [
+    { "name": "UAT-UK: deadlines", "url": "https://esat-tmua.ac.uk/deadlines/" },
+    { "name": "UAT-UK: TMUA", "url": "https://esat-tmua.ac.uk/about-the-tests/tmua-test/" },
+    { "name": "LSE: TMUA", "url": "https://www.lse.ac.uk/study-at-lse/Undergraduate/Prospective-Students/How-to-Apply/Test-of-Mathematics-for-University-Admission-TMUA" },
+    { "name": "Oxford: Mathematics admissions test", "url": "https://www.maths.ox.ac.uk/study-here/undergraduate-study/maths-admissions-test" },
+    { "name": "Warwick: admissions tests", "url": "https://warwick.ac.uk/study/undergraduate/applying/admissions-tests/" }
+   ]
+  },
+  {
+   "id": "esat",
+   "name": "ESAT",
+   "full": "Engineering and Science Admissions Test",
+   "areas": ["eng", "sci"],
+   "what": "Maths and science modules for engineering, physics and natural sciences. Run by UAT-UK.",
+   "sittings": [
+    { "label": "October sitting", "window": ["2026-10-12", "2026-10-16"], "booking": "2026-09-28T18:00", "results": "2026-11-16", "note": "Oxford and Cambridge applicants must sit in October" },
+    { "label": "January sitting", "window": ["2027-01-04", "2027-01-08"], "booking": "2026-12-21T18:00", "results": "2027-02-08", "note": "Bursary requests close 14 Dec; access arrangements close 7 Dec" }
+   ],
+   "unis": [
+    { "uni": "Cambridge", "courses": "Engineering, Natural Sciences, Chemical Engineering and Biotechnology, Veterinary Medicine", "sitting": "October only" },
+    { "uni": "Oxford", "courses": "Physics (and Physics and Philosophy)", "sitting": "October only" },
+    { "uni": "Imperial", "courses": "Most engineering degrees (Aeronautics, Chemical, Civil, Design, Electrical, Mechanical), Physics and some Life Sciences", "sitting": "Check the course page" }
+   ],
+   "src": [
+    { "name": "UAT-UK: deadlines", "url": "https://esat-tmua.ac.uk/deadlines/" },
+    { "name": "Cambridge: admission tests", "url": "https://www.undergraduate.study.cam.ac.uk/apply/how/admission-tests" },
+    { "name": "Imperial: admissions tests", "url": "https://www.imperial.ac.uk/study/apply/undergraduate/process/admissions-tests/" },
+    { "name": "Oxford: admissions tests", "url": "https://www.ox.ac.uk/admissions/undergraduate/applying-to-oxford/guide/admissions-tests" }
+   ]
+  },
+  {
+   "id": "tara",
+   "name": "TARA",
+   "full": "Test of Academic Reasoning for Admissions",
+   "areas": ["cs", "eng", "econ", "hum"],
+   "what": "Critical thinking, problem solving and a short essay. Run by UAT-UK.",
+   "sittings": [
+    { "label": "October sitting", "window": ["2026-10-12", "2026-10-16"], "booking": "2026-09-28T18:00", "results": "2026-11-16", "note": "Oxford applicants must sit in October" },
+    { "label": "January sitting", "window": ["2027-01-04", "2027-01-08"], "booking": "2026-12-21T18:00", "results": "2027-02-08", "note": "" }
+   ],
+   "unis": [
+    { "uni": "Oxford", "courses": "Some courses, e.g. Economics and Management", "sitting": "October only" },
+    { "uni": "UCL", "courses": "Computer Science; Mechanical Engineering (required for 2027 entry)", "sitting": "October or January" }
+   ],
+   "src": [
+    { "name": "UAT-UK: TARA", "url": "https://esat-tmua.ac.uk/about-the-tests/tara/" },
+    { "name": "UCL: TARA for Computer Science", "url": "https://www.ucl.ac.uk/engineering/computer-science/study/undergraduate/tara-admissions-test-computer-science-courses" }
+   ]
+  },
+  {
+   "id": "lnat",
+   "name": "LNAT",
+   "full": "Law National Aptitude Test",
+   "areas": ["law"],
+   "what": "Reading, reasoning and an essay for law degrees. One sitting per application year.",
+   "sittings": [
+    { "label": "KCL, LSE, UCL", "window": ["2026-09-01", "2026-12-31"], "booking": null, "results": null, "note": "Sit the test by 31 Dec 2026" },
+    { "label": "Bristol, Durham", "window": ["2026-09-01", "2027-01-13"], "booking": "2027-01-13T23:59", "results": null, "note": "Register and sit by 13 Jan 2027" },
+    { "label": "Most other LNAT universities", "window": ["2026-09-01", "2027-01-25"], "booking": "2027-01-20T23:59", "results": null, "note": "Book by 20 Jan, sit by 25 Jan 2027" }
+   ],
+   "unis": [
+    { "uni": "KCL, LSE, UCL", "courses": "Law", "sitting": "By 31 Dec 2026" },
+    { "uni": "Bristol, Durham", "courses": "Law", "sitting": "By 13 Jan 2027" },
+    { "uni": "Oxford", "courses": "Law with Foundation Year: sit by 13 Jan 2027", "sitting": "By 13 Jan 2027" }
+   ],
+   "src": [
+    { "name": "LNAT: dates and deadlines", "url": "https://lnat.ac.uk/registration/dates-and-deadlines/" }
+   ]
+  },
+  {
+   "id": "ucat",
+   "name": "UCAT",
+   "full": "University Clinical Aptitude Test",
+   "areas": ["med"],
+   "what": "For medicine and dentistry in the UK (and some in Australia and New Zealand). Sat in the summer before you apply.",
+   "sittings": [
+    { "label": "2026 test (2027 entry)", "window": ["2026-07-13", "2026-09-24"], "booking": "2026-09-16T23:59", "results": null, "note": "Closed. The UCAS deadline for medicine was 15 Oct 2026" },
+    { "label": "2027 test (2028 entry)", "window": null, "booking": null, "results": null, "note": "Dates published by February 2027; registration details in March 2027" }
+   ],
+   "unis": [
+    { "uni": "Most UK medical schools", "courses": "Medicine and Dentistry", "sitting": "Summer of Year 12 / DP1" }
+   ],
+   "src": [
+    { "name": "UCAT: test dates", "url": "https://www.ucat.ac.uk/about-ucat/ucat-test-dates/" }
+   ]
+  }
+ ]
+}
