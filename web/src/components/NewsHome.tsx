@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Art } from "./Art";
 import { ago, daysBetween } from "@/lib/dates";
-import { useToday, useUserState } from "@/lib/store";
+import { activeProfile, useToday, useUserState } from "@/lib/store";
 import type { Category, Country, Grade, Post } from "@/lib/types";
 
 export type Tile = Pick<Post, "id" | "slug" | "c" | "k" | "g" | "d" | "img" | "imgAlt"> & { t: string; s: string };
@@ -33,6 +33,15 @@ export function NewsHome({ country, tiles, serverToday, stats, countries, catego
     </Link>
   );
 
+  // "For <child>": stories matching the active profile's countries and year group, unread first.
+  const prof = activeProfile(state);
+  const band: Grade | null = prof?.year ? (/G(6|7|8) /.test(prof.year) ? "low" : /G(9|10) /.test(prof.year) ? "mid" : "up") : null;
+  const forYou = prof && country === "all" ? tiles
+    .map((p) => ({ p, score: (prof.countries.includes(p.k) ? 2 : p.k === "glo" ? 1 : 0) + (band && p.g.includes(band) ? 1 : 0), read: state.stamps.includes(`post:${p.id}`) }))
+    .filter((x) => x.score >= (prof.countries.length ? 2 : 1))
+    .sort((a, b) => Number(a.read) - Number(b.read) || b.score - a.score || b.p.d.localeCompare(a.p.d))
+    .slice(0, 4).map((x) => x.p) : [];
+
   const [L, ...more] = xs;
   const S = more.slice(0, 2), R = more.slice(2, 6), rest = more.slice(6);
   const groups = (Object.keys(categories) as Category[]).map((c) => [c, rest.filter((p) => p.c === c)] as const).filter(([, ps]) => ps.length);
@@ -53,6 +62,15 @@ export function NewsHome({ country, tiles, serverToday, stats, countries, catego
       <section className="band"><div className="wrap">
         <div className="dateline"><h1>{country === "all" ? "Study abroad news today" : `Studying in ${countries[country]}`}</h1><span className="note">{stats}</span></div>
         {hub}
+        {prof && country === "all" && (
+          <div className="foryou">
+            <div className="sec" style={{ marginBottom: 12 }}>
+              <h2><span className="pav" aria-hidden="true">{prof.name.slice(0, 1).toUpperCase()}</span>For {prof.name}</h2>
+              <span className="note">{[prof.countries.map((k) => countries[k as Country]).join(", "), prof.year].filter(Boolean).join(" · ") || "Add countries and year group to the profile"} · <Link href="/profile">Edit profile</Link></span>
+            </div>
+            {forYou.length ? <div className="row4">{forYou.map((p) => tile(p))}</div> : <p className="note">No stories match this profile yet. New stories for {prof.countries.map((k) => countries[k as Country]).join(", ") || "these countries"} will show here.</p>}
+          </div>
+        )}
         {!L ? <div className="empty">No stories in this section for the selected year group yet. Try “Home” or “All year groups”.</div> : (
           <>
             <div className="top">{tile(L, "lead")}<div className="side">{S.map((p) => tile(p))}</div></div>

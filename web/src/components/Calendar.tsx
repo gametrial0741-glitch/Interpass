@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { daysBetween, daysLeft, fmtParts } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
+import { CalButton } from "./CalButton";
+import { DeadlineRing } from "./DeadlineRing";
 import type { CalEvent } from "@/lib/types";
 
 /** Share of the application window already gone (brief §12, events with `opens`). */
@@ -33,12 +35,13 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
               {pc != null && <><div className="win" role="progressbar" aria-valuenow={pc} aria-valuemin={0} aria-valuemax={100} aria-label="Application window used"><i style={{ width: `${pc}%` }} /></div><p>Application window {pc}% gone</p></>}
             </div>
             <div className="act">
-              <span className="left">{daysLeft(daysBetween(today, e.date))}</span>
+              <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}><DeadlineRing days={daysBetween(today, e.date)} size={44} /><span className="left">{daysLeft(daysBetween(today, e.date))}</span></span>
               <button className="follow" aria-pressed={on} onClick={() => toggleFollow(e.id)}>{on ? "Following" : "Follow"}</button>
             </div>
           </div>
         );
       }) : <div className="empty" style={{ marginTop: 12 }}>You aren’t following any dates yet. Tap “Follow” on a date to keep it here.</div>}
+      {state.follows.length > 0 && <div style={{ marginTop: 14 }}><CalButton items={events.filter((e) => state.follows.includes(e.id) && daysBetween(today, e.date) >= 0).map((e) => ({ uid: `event-${e.id}`, date: e.date, title: e.title, desc: e.note }))} name="InterPass: dates I follow" label="Add followed dates to my calendar" /></div>}
       <p className="note" style={{ marginTop: 14 }}>Times in brackets are Thailand time. Always double-check with the official website or your school counsellor before applying.</p>
     </div></section>
   );

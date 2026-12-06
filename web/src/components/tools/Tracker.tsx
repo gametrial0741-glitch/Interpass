@@ -2,7 +2,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { daysBetween, fmtDate } from "@/lib/dates";
-import { burst, useToday, useUserState } from "@/lib/store";
+import { googleCalUrl } from "@/lib/ics";
+import { activeProfile, burst, useToday, useUserState } from "@/lib/store";
+import { CalButton } from "../CalButton";
+import { DeadlineRing } from "../DeadlineRing";
 
 type Templates = Record<string, { name: string; steps: string[] }>;
 
@@ -10,6 +13,8 @@ export function Tracker({ templates, serverToday }: { templates: Templates; serv
   const today = useToday(serverToday);
   const { state, setTool } = useUserState();
   const apps = state.tools.apps ?? [];
+  const who = activeProfile(state)?.name;
+  const cal = (a: { id: string; name: string; due: string; tpl: string }) => ({ uid: `app-${a.id}`, date: a.due, title: `${who ? who + ": " : ""}${a.name} deadline`, desc: `${templates[a.tpl]?.name ?? ""} application. Check the exact time on the official site.` });
   const [tpl, setTpl] = useState(Object.keys(templates)[0]);
   const [name, setName] = useState("");
   const [due, setDue] = useState("2027-01-13");
@@ -44,7 +49,7 @@ export function Tracker({ templates, serverToday }: { templates: Templates; serv
         return (
           <div className="app" key={a.id} style={{ position: "relative" }}>
             <div className="apphead">
-              <h3>{a.name}</h3>
+              <span className="row" style={{ gap: 12, flexWrap: "nowrap" }}><DeadlineRing days={n} /><h3>{a.name}</h3></span>
               <span className="left">{n < 0 ? "Deadline passed" : n === 0 ? "Today" : n === 1 ? "1 day left" : `${n} days left`} · {fmtDate(a.due)}</span>
             </div>
             <div className="row" style={{ justifyContent: "space-between" }}>
@@ -58,12 +63,16 @@ export function Tracker({ templates, serverToday }: { templates: Templates; serv
               </label>
             ))}
             <div className="row" style={{ justifyContent: "space-between" }}>
-              <Link className="mini" style={{ display: "inline-flex", alignItems: "center" }} href="/book">Ask a counsellor to review</Link>
+              <span className="row" style={{ gap: 4 }}>
+                <Link className="mini" style={{ display: "inline-flex", alignItems: "center" }} href="/book">Ask a counsellor to review</Link>
+                <a className="mini" style={{ display: "inline-flex", alignItems: "center" }} href={googleCalUrl(cal(a))} target="_blank" rel="noopener noreferrer">Google Calendar</a>
+              </span>
               <button className="mini" onClick={() => remove(a.id)} aria-label={`Delete ${a.name}`}>Delete</button>
             </div>
           </div>
         );
       })}
+      {apps.length > 0 && <div><CalButton items={apps.map(cal)} name={`InterPass deadlines${who ? " · " + who : ""}`} label="Add all deadlines to my calendar" /></div>}
       <div className="form">
         <label>Application system
           <select value={tpl} onChange={(e) => setTpl(e.target.value)}>

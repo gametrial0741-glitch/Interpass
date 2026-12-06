@@ -1,9 +1,9 @@
 "use client";
-import Link from "next/link";
 import { daysBetween } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
 import { TOOLS } from "@/lib/tools-meta";
 import { ToolIcon } from "./ToolIcon";
+import { TLink } from "../TLink";
 
 /** Tool cards with a live line from the active child's saved data. */
 export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; testDeadline: string }) {
@@ -21,13 +21,13 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   return (
     <div className="thub">
       {TOOLS.map((x) => (
-        <Link key={x.slug} href={`/tools/${x.slug}`} className="tool">
-          <ToolIcon d={x.icon} />
-          <h2>{x.title}</h2>
+        <TLink key={x.slug} href={`/tools/${x.slug}`} className="tool" style={{ viewTransitionName: `tc-${x.slug}` }}>
+          <ToolIcon d={x.icon} name={`ti-${x.slug}`} />
+          <h2 style={{ viewTransitionName: `tt-${x.slug}`, width: "fit-content" }}>{x.title}</h2>
           <p>{x.short}</p>
           {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
           <span className="tgo" aria-hidden="true">Open →</span>
-        </Link>
+        </TLink>
       ))}
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { CountUp } from "@/lib/motion";
 import { activeProfile, useUserState, type ToolsState } from "@/lib/store";
 
 type G = NonNullable<ToolsState["grade"]>;
@@ -55,7 +56,7 @@ export function GradeCheck({ tariff }: { tariff: Record<string, number> }) {
             Need {x.need} · {x.have ? `you have ${x.have}` : "no grade"} {x.ok ? "✓" : "✗"}
           </span>
         ))}</div>
-        <p className="note" style={{ margin: 0 }}>UCAS tariff: {pts} points (the offer is worth {needPts}). Universities that make grade offers check each grade, not the total, and many name a subject, e.g. “A* in Maths”.</p>
+        <p className="note" style={{ margin: 0 }}>UCAS tariff: <CountUp value={pts} /> points (the offer is worth {needPts}). Universities that make grade offers check each grade, not the total, and many name a subject, e.g. “A* in Maths”.</p>
       </>}
     </>;
   } else {
@@ -71,7 +72,7 @@ export function GradeCheck({ tariff }: { tariff: Record<string, number> }) {
         <label>HL grades needed<input value={g.hlNeed} maxLength={12} onChange={(e) => set({ hlNeed: e.target.value })} placeholder="e.g. 6,6,5" /></label>
       </div>
       <div className="row" style={{ alignItems: "baseline", gap: 16 }}>
-        <span className="big">{tot}<small style={{ fontSize: 20 }}>/45</small></span>
+        <span className="big"><CountUp value={tot} /><small style={{ fontSize: 20 }}>/45</small></span>
         <span role="status">
           <span className={totOk ? "ok" : "no"}>{totOk ? `Total meets ${g.target}` : `${g.target - tot} short of ${g.target}`}</span><br />
           {h.need.length > 0 && <span className={h.ok ? "ok" : "no"}>{h.ok ? `HL meets ${h.need.join(",")}` : `HL below ${h.need.join(",")}`}</span>}

@@ -8,6 +8,7 @@ import { Planner } from "@/components/tools/Planner";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
 import { ThaiTime, type Preset } from "@/components/tools/ThaiTime";
 import { ToolIcon } from "@/components/tools/ToolIcon";
+import { TLink, ViewReady } from "@/components/TLink";
 import { Tracker } from "@/components/tools/Tracker";
 import { todayBangkok } from "@/lib/dates";
 import { TOOLS, toolBySlug } from "@/lib/tools-meta";
@@ -47,9 +48,10 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
   }[t.slug];
   return (
     <PageShell current="tools">
-      <header className="vhead band"><div className="wrap">
-        <Link href="/tools" className="crumb">← All tools</Link>
-        <h1 className="thead"><ToolIcon d={t.icon} />{t.title}</h1>
+      <header className="vhead band" style={{ viewTransitionName: `tc-${t.slug}` }}><div className="wrap">
+        <ViewReady />
+        <TLink href="/tools" className="crumb">← All tools</TLink>
+        <h1 className="thead"><ToolIcon d={t.icon} name={`ti-${t.slug}`} /><span style={{ viewTransitionName: `tt-${t.slug}` }}>{t.title}</span></h1>
         <p>{t.intro}</p>
       </div></header>
       <section className="band"><div className={`wrap toolpage${t.wide ? "" : " narrow"}`}>

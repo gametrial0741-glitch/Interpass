@@ -1,5 +1,6 @@
 "use client";
 import { CTRY } from "@/lib/taxonomy";
+import { CountUp } from "@/lib/motion";
 import { activeProfile, useUserState } from "@/lib/store";
 
 export interface CostCountry {
@@ -32,7 +33,7 @@ export function CostCalc({ countries, checked, rateSource }: { countries: Record
         {Object.keys(countries).map((k) => <button key={k} className="chip" aria-pressed={v.k === k} onClick={() => setTool("cost", fresh(k))}>{CTRY[k as keyof typeof CTRY] ?? k}</button>)}
       </div>
       <div className="row" style={{ alignItems: "baseline", gap: 14 }} role="status">
-        <span className="big">{baht(perYear)}</span><span className="note">a year, estimated<br />{oneOff ? `+ ${baht(oneOff * v.rate)} one-off visa fees` : "visa fee: check with the embassy"}</span>
+        <span className="big"><CountUp value={perYear} format={baht} /></span><span className="note">a year, estimated<br />{oneOff ? `+ ${baht(oneOff * v.rate)} one-off visa fees` : "visa fee: check with the embassy"}</span>
       </div>
       <div className="brk">{parts.map(([n, x]) => <div key={n}><span>{n}</span><span className="bar"><i style={{ width: `${(x / mx) * 100}%` }} /></span><b>{baht(x)}</b></div>)}</div>
       <div className="form">

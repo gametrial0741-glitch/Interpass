@@ -1,5 +1,6 @@
 import { ProfileBar } from "@/components/profile/ProfileBar";
 import { PageShell } from "@/components/SiteNav";
+import { ViewReady } from "@/components/TLink";
 import { ToolsHub } from "@/components/tools/ToolsHub";
 import { todayBangkok } from "@/lib/dates";
 import adm from "../../../../data/admissions-tests.json";
@@ -20,6 +21,7 @@ export default function Page() {
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>
         <ProfileBar />
+        <ViewReady />
         <ToolsHub serverToday={todayBangkok()} testDeadline={jan.booking!.slice(0, 10)} />
       </div></section>
     </PageShell>

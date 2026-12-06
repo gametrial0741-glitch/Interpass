@@ -343,3 +343,28 @@ nav :focus-visible,footer :focus-visible,.ticker :focus-visible,.hero :focus-vis
 .pill.pno{background:light-dark(#fde7e5,#45231a)}
 .card,.panel,.widget,.tool{box-shadow:0 1px 2px #0824490d}
 .vhead .tjump .chip{background:var(--card)}
+/* deadline ring */
+.dring{position:relative;display:inline-grid;place-items:center;flex:none}
+.dring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.dring circle{fill:none;stroke-width:4.5}
+.dring .rbg{stroke:var(--line)}
+.dring .rfg{stroke:var(--coral);stroke-linecap:round;stroke-dashoffset:var(--off);animation:ringIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.dring b{font-family:var(--font-mitr),var(--font-plex),sans-serif;font-weight:500;font-size:15px;line-height:1;color:var(--ink)}
+.dring.urgent .rfg{stroke:var(--warn)}.dring.urgent b{color:var(--warn)}
+.dring.urgent{animation:ringPulse 1.8s ease-in-out 1.1s infinite}
+.dring.past .rfg{stroke:var(--soft)}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+@keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* calendar export */
+.calbtn{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.calbtn button{display:inline-flex;gap:8px;align-items:center}
+/* for-you strip */
+.foryou{border:1px solid var(--line);background:var(--tint);border-radius:20px;padding:clamp(16px,2.5vw,24px);margin-bottom:28px}
+.foryou h2{display:flex;gap:10px;align-items:center;font-size:clamp(22px,3vw,28px)}
+.foryou .story{background:var(--card);border-radius:14px;padding:10px}
+/* page morph between tools hub and tool pages */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.dring.urgent{animation:none}}
+@media(max-width:700px){.foryou .row4{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;overscroll-behavior-x:contain}.foryou .story{scroll-snap-align:start}.foryou .sec{flex-wrap:wrap}}
