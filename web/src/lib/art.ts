@@ -20,5 +20,13 @@ const SCENE: Record<string,(a:string)=>string>={
 };
 export function artSvg(p: Pick<Post, "id" | "k" | "c">, uid = ""): string {
   const [bg, ac] = PAL[p.k], id = "g" + p.id + uid;
-  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${CATS[p.c].label}, ${CTRY[p.k]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${bg}"/><stop offset="1" stop-color="#0b1626"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>${BACK[p.k]}<rect y="156" width="320" height="24" fill="#000" opacity=".18"/>${SCENE[p.c](ac)}</svg>`;
+  // Light theme: pale tint of the country colour, with the skyline drawn in dark blue.
+  const back = BACK[p.k].replace(/"#fff"/g, '"#0a2a5c"');
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: ${CATS[p.c].label}, ${CTRY[p.k]}"><defs><linearGradient id="${id}" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${mix(bg, 0.9)}"/><stop offset="1" stop-color="${mix(bg, 0.78)}"/></linearGradient></defs><rect width="320" height="180" fill="url(#${id})"/>${back}<rect y="156" width="320" height="24" fill="#0a2a5c" opacity=".07"/>${SCENE[p.c](ac)}</svg>`;
+}
+
+/** Mixes a #rrggbb colour with white (t = share of white). */
+function mix(hex: string, t: number) {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (255 - v) * t));
+  return "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
 }
