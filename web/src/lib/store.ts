@@ -18,6 +18,8 @@ export interface ToolsState {
   apps?: TrackedApp[];
   daily?: Record<string, number>;   // date -> chosen option
   plan?: { subs: string[]; date: string; hrs: number };
+  cost?: { k: string; area: string; tu: number; lv: number; mo: number; rate: number };
+  eng?: { o: number; b: number; extra: { name: string; o: number; b: number }[] };
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 const KEY = "ip-state-en-v1";

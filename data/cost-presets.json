@@ -1,63 +1,88 @@
 {
+ "checked": "2026-12-06",
+ "rateSource": { "name": "EXIM Thailand exchange rates", "url": "https://www.exim.go.th/en/exchange_rate/exchange.aspx" },
+ "countries": {
   "uk": {
-    "currency": "GBP",
-    "thbRateApprox": 45,
-    "livingPerMonth": {
-      "London": 1570,
-      "Outside London": 1203
-    },
-    "tuitionSample": 30000,
-    "visaFee": 0,
-    "note": "UK living costs use the visa minimum per month; the visa counts up to nine months"
+   "cur": "GBP", "sym": "£", "rate": 44.3, "rateNote": "EXIM selling rate, 4 Dec 2026",
+   "living": { "London": 1570, "Outside London": 1203 }, "months": 9,
+   "livingNote": "Visa minimum per month from 30 Nov 2026; the visa counts up to 9 months. Real costs for a full year are higher.",
+   "tuition": 30000,
+   "oneOff": [{ "name": "Student visa fee (outside the UK)", "amt": 558 }],
+   "yearly": [{ "name": "Immigration health surcharge", "amt": 776 }],
+   "visaFunds": true,
+   "src": [
+    { "name": "GOV.UK: Student visa, money", "url": "https://www.gov.uk/student-visa/money" },
+    { "name": "GOV.UK: Home Office fees, 8 April 2026", "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-april-2026" },
+    { "name": "GOV.UK: Healthcare surcharge", "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay" }
+   ]
   },
   "us": {
-    "currency": "USD",
-    "thbRateApprox": 33.5,
-    "livingPerMonth": {
-      "Living costs": 1800
-    },
-    "tuitionSample": 45000,
-    "visaFee": 0,
-    "note": ""
+   "cur": "USD", "sym": "$", "rate": 34.1, "rateNote": "EXIM selling rate, 4 Dec 2026",
+   "living": { "Example": 1800 }, "months": 12,
+   "livingNote": "There is no government minimum. Use the cost of attendance on the university’s I-20.",
+   "tuition": 45000,
+   "oneOff": [{ "name": "Visa application fee (F-1)", "amt": 185 }, { "name": "SEVIS I-901 fee", "amt": 350 }],
+   "yearly": [],
+   "src": [
+    { "name": "US State Department: Student visa", "url": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html" },
+    { "name": "ICE: I-901 SEVIS fee", "url": "https://www.ice.gov/sevis/i901" }
+   ]
   },
   "au": {
-    "currency": "AUD",
-    "thbRateApprox": 23.1,
-    "livingPerMonth": {
-      "Living costs": 2200
-    },
-    "tuitionSample": 40000,
-    "visaFee": 2500,
-    "note": "Subclass 500 visa fee = A$2,500"
+   "cur": "AUD", "sym": "A$", "rate": 22.6, "rateNote": "EXIM selling rate, 4 Dec 2026",
+   "living": { "Visa minimum": 2476 }, "months": 12,
+   "livingNote": "The visa asks for A$29,710 a year for living costs (about A$2,476 a month). Health cover (OSHC) is also required and not included here.",
+   "tuition": 40000,
+   "oneOff": [{ "name": "Student visa (subclass 500)", "amt": 2500 }],
+   "yearly": [],
+   "src": [
+    { "name": "Home Affairs: Student visa 500", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" },
+    { "name": "Study Australia: 2027 settings and visa fee", "url": "https://www.studyaustralia.gov.au/en/tools-and-resources/news/australia-confirms-international-education-settings-for-2027" }
+   ]
   },
   "nz": {
-    "currency": "NZD",
-    "thbRateApprox": 19.5,
-    "livingPerMonth": {
-      "Living costs": 2000
-    },
-    "tuitionSample": 35000,
-    "visaFee": 0,
-    "note": ""
+   "cur": "NZD", "sym": "NZ$", "rate": 19.6, "rateNote": "Estimate: EXIM does not list NZD",
+   "living": { "University": 1667, "School (Years 1–13)": 1417 }, "months": 12,
+   "livingNote": "The visa asks for NZ$20,000 a year at university or NZ$17,000 at school. Immigration NZ says real costs can be higher.",
+   "tuition": 35000,
+   "oneOff": [{ "name": "Fee Paying Student Visa (from)", "amt": 850 }],
+   "yearly": [],
+   "src": [
+    { "name": "Immigration NZ: student fund requirements", "url": "https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/student-fund-requirements/" },
+    { "name": "Immigration NZ: Fee Paying Student Visa", "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/" }
+   ]
   },
   "sg": {
-    "currency": "SGD",
-    "thbRateApprox": 25.8,
-    "livingPerMonth": {
-      "Living costs": 1800
-    },
-    "tuitionSample": 38000,
-    "visaFee": 0,
-    "note": ""
+   "cur": "SGD", "sym": "S$", "rate": 26.5, "rateNote": "EXIM selling rate, 4 Nov 2026",
+   "living": { "Example": 1800 }, "months": 12,
+   "livingNote": "There is no government minimum. Use the university’s own estimate.",
+   "tuition": 38000,
+   "oneOff": [{ "name": "Student’s Pass processing fee", "amt": 45 }, { "name": "Student’s Pass issuance fee", "amt": 60 }],
+   "yearly": [],
+   "src": [
+    { "name": "ICA: Student’s Pass for universities", "url": "https://www.ica.gov.sg/reside/STP/apply/ihl" },
+    { "name": "ICA: issuance of Student’s Pass", "url": "https://www.ica.gov.sg/reside/STP/collect" }
+   ]
   },
   "cn": {
-    "currency": "CNY",
-    "thbRateApprox": 5,
-    "livingPerMonth": {
-      "Living costs": 4000
-    },
-    "tuitionSample": 30000,
-    "visaFee": 0,
-    "note": ""
+   "cur": "CNY", "sym": "¥", "rate": 4.8, "rateNote": "Estimate: EXIM does not list CNY",
+   "living": { "Example": 4000 }, "months": 12,
+   "livingNote": "Example figure only. Ask the university for its estimate.",
+   "tuition": 30000,
+   "oneOff": [],
+   "yearly": [],
+   "src": []
   }
+ },
+ "english": {
+  "checked": "2026-12-06",
+  "rules": [
+   { "name": "UK Student visa (degree level)", "o": 0, "b": 5.5, "text": "CEFR B2 in all four skills. IELTS for UKVI 5.5 in each skill is the usual test route; many universities assess this themselves.", "url": "https://www.gov.uk/student-visa/knowledge-of-english" },
+   { "name": "Australia Student visa", "o": 6.0, "b": 0, "text": "IELTS Academic 6.0 overall (5.5 with 10+ weeks of English or a Foundation course).", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" }
+  ],
+  "examples": [
+   { "name": "Typical UK university (example)", "o": 6.5, "b": 6.0 },
+   { "name": "Competitive UK university (example)", "o": 7.0, "b": 6.5 }
+  ]
+ }
 }
