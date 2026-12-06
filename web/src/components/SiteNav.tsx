@@ -4,7 +4,7 @@ import Link from "next/link";
 export type View = "news" | "tools" | "parents" | "explore" | "seniors" | "me";
 const NAV: [View, string, string][] = [
   ["news", "/", "News"], ["tools", "/tools", "Tools"], ["parents", "/parents", "Parents"],
-  ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/me", "Me"],
+  ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/profile", "Profile"],
 ];
 
 const Logo = ({ width }: { width?: number }) => (

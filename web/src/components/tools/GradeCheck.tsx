@@ -1,5 +1,5 @@
 "use client";
-import { useUserState, type ToolsState } from "@/lib/store";
+import { activeProfile, useUserState, type ToolsState } from "@/lib/store";
 
 type G = NonNullable<ToolsState["grade"]>;
 const DEF: G = { mode: "al", al: ["", "", "", ""], offer: "AAA", hl: [6, 6, 5], sl: [6, 5, 5], core: 1, target: 36, hlNeed: "6,6,5" };
@@ -22,7 +22,8 @@ export function checkHL(hl: number[], spec: string) {
 
 export function GradeCheck({ tariff }: { tariff: Record<string, number> }) {
   const { state, setTool } = useUserState();
-  const g = { ...DEF, ...state.tools.grade };
+  const prof = activeProfile(state);
+  const g = { ...DEF, mode: prof?.curriculum.startsWith("IB") ? "ib" as const : "al" as const, ...state.tools.grade };
   const set = (p: Partial<G>) => setTool("grade", { ...g, ...p });
   const sel = (v: number, on: (n: number) => void, opts: number[], label: string) => (
     <select value={v} onChange={(e) => on(+e.target.value)} aria-label={label}>{opts.map((x) => <option key={x}>{x}</option>)}</select>

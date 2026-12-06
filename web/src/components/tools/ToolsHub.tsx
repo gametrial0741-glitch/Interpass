@@ -1,0 +1,34 @@
+"use client";
+import Link from "next/link";
+import { daysBetween } from "@/lib/dates";
+import { useToday, useUserState } from "@/lib/store";
+import { TOOLS } from "@/lib/tools-meta";
+import { ToolIcon } from "./ToolIcon";
+
+/** Tool cards with a live line from the active child's saved data. */
+export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; testDeadline: string }) {
+  const today = useToday(serverToday);
+  const { state } = useUserState();
+  const t = state.tools;
+  const status: Record<string, string> = {};
+  const apps = (t.apps ?? []).filter((a) => a.due >= today).sort((a, b) => a.due.localeCompare(b.due));
+  status.applications = apps.length ? `${apps.length} on the list · next deadline in ${daysBetween(today, apps[0].due)} days` : "Nothing tracked yet";
+  if (t.grade) status.grades = t.grade.mode === "ib" ? `IB target ${t.grade.target}` : t.grade.offer ? `A-Level offer ${t.grade.offer}` : "";
+  const td = daysBetween(today, testDeadline);
+  status["admissions-tests"] = td >= 0 ? `January test booking closes in ${td} days` : "";
+  if (t.plan?.subs.length) { const w = Math.max(0, Math.ceil(daysBetween(today, t.plan.date) / 7)); status.revision = `${t.plan.subs.length} subjects · ${w} weeks to exams`; }
+  status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
+  return (
+    <div className="thub">
+      {TOOLS.map((x) => (
+        <Link key={x.slug} href={`/tools/${x.slug}`} className="tool">
+          <ToolIcon d={x.icon} />
+          <h2>{x.title}</h2>
+          <p>{x.short}</p>
+          {status[x.slug] && <span className="tstat">{status[x.slug]}</span>}
+          <span className="tgo" aria-hidden="true">Open →</span>
+        </Link>
+      ))}
+    </div>
+  );
+}

@@ -12,10 +12,6 @@ export function MeView({ events, posts }: { events: CalEvent[]; posts: { id: num
   return (
     <div className="grid">
       <div className="card">
-        <h3>Profile</h3>
-        <p>Sign-in with Google or email is coming soon. For now, your stamps and lists are kept in this browser only.</p>
-      </div>
-      <div className="card">
         <h3>Collected</h3><span className="big">{state.stamps.length}</span><p>stamps</p>
         {books ? <div>{Array.from({ length: books }, (_, i) => <span key={i} className="badge">Full Passport #{i + 1}</span>)}</div>
           : <p className="note">Collect 8 stamps for the “Full Passport” badge</p>}

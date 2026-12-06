@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
-import { useUserState } from "@/lib/store";
+import { activeProfile, useUserState } from "@/lib/store";
 
 interface Rule { name: string; o: number; b: number; text?: string; url?: string }
 
 export function EnglishCheck({ rules, examples }: { rules: Rule[]; examples: Rule[] }) {
   const { state, setTool } = useUserState();
-  const v = state.tools.eng ?? { o: 6.0, b: 5.5, extra: examples };
+  const ie = activeProfile(state)?.ielts;
+  const v = state.tools.eng ?? { o: ie?.o ?? 6.0, b: ie?.b ?? 5.5, extra: examples };
   const set = (p: Partial<typeof v>) => setTool("eng", { ...v, ...p });
   const [n, setN] = useState(""), [no, setNo] = useState(6.5), [nb, setNb] = useState(6.0);
   const clamp = (x: number) => Math.max(0, Math.min(9, Math.round(x * 2) / 2));

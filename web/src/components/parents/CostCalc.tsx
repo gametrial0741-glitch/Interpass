@@ -1,6 +1,6 @@
 "use client";
 import { CTRY } from "@/lib/taxonomy";
-import { useUserState } from "@/lib/store";
+import { activeProfile, useUserState } from "@/lib/store";
 
 export interface CostCountry {
   cur: string; sym: string; rate: number; rateNote: string; living: Record<string, number>; months: number; livingNote: string;
@@ -13,7 +13,8 @@ const num = (n: number) => Math.round(n).toLocaleString("en-US");
 export function CostCalc({ countries, checked, rateSource }: { countries: Record<string, CostCountry>; checked: string; rateSource: { name: string; url: string } }) {
   const { state, setTool } = useUserState();
   const fresh = (k: string) => { const c = countries[k], area = Object.keys(c.living)[0]; return { k, area, tu: c.tuition, lv: c.living[area], mo: c.months, rate: c.rate }; };
-  const v = state.tools.cost && countries[state.tools.cost.k] ? state.tools.cost : fresh("uk");
+  const first = activeProfile(state)?.countries.find((k) => countries[k]) ?? "uk";
+  const v = state.tools.cost && countries[state.tools.cost.k] ? state.tools.cost : fresh(first);
   const c = countries[v.k];
   const set = (p: Partial<typeof v>) => setTool("cost", { ...v, ...p });
   const field = (label: string, key: "tu" | "lv" | "mo" | "rate", extra: { min?: number; max?: number; step?: number } = {}) => (

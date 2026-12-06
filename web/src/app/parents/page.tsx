@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CostCalc, type CostCountry } from "@/components/parents/CostCalc";
 import { EnglishCheck } from "@/components/parents/EnglishCheck";
 import { ParentDates, type PDate } from "@/components/parents/ParentDates";
+import { ProfileBar } from "@/components/profile/ProfileBar";
 import { PageShell } from "@/components/SiteNav";
 import { getEvents } from "@/lib/content";
 import { todayBangkok } from "@/lib/dates";
@@ -38,7 +39,7 @@ export default function Page() {
         <h1>For parents</h1>
         <p>Work out yearly costs in Thai baht, check your child’s English scores against visa rules, and see the dates that need you.</p>
       </div></header>
-      <section className="band"><div className="wrap two">
+      <section className="band"><div className="wrap" style={{ marginBottom: 20 }}><ProfileBar /></div><div className="wrap two">
         <CostCalc countries={costs.countries as Record<string, CostCountry>} checked={costs.checked} rateSource={costs.rateSource} />
         <EnglishCheck rules={costs.english.rules} examples={costs.english.examples} />
       </div></section>

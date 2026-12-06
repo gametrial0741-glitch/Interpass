@@ -1,0 +1,11 @@
+// The /tools pages (client-safe).
+export interface ToolMeta { slug: string; title: string; short: string; intro: string; wide?: boolean; icon: string }
+export const TOOLS: ToolMeta[] = [
+  { slug: "applications", title: "Application tracker", short: "A checklist and deadline countdown for every application.", intro: "Add each university or scholarship, tick off the steps, and see how many days are left.", icon: "M4 5h16v14H4zM8 9h8M8 13h5" },
+  { slug: "grades", title: "Grades vs offer", short: "Check A-Level or IB grades against an offer.", intro: "A-Level offers are checked grade by grade; IB offers by total and HL grades.", icon: "M5 19V9M12 19V5M19 19v-7" },
+  { slug: "thai-time", title: "Deadline in Thai time", short: "Convert UK, US and other deadlines to Thai time.", intro: "Pick the deadline and its time zone to see the date and time in Thailand.", icon: "M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v4l3 2" },
+  { slug: "admissions-tests", title: "Admissions test finder", short: "ESAT, TMUA, TARA, LNAT and UCAT dates and who asks for them.", intro: "UK admissions tests for 2027 entry, with booking deadlines in Thai time.", wide: true, icon: "M6 4h9l3 3v13H6zM9 11h6M9 15h6" },
+  { slug: "revision", title: "Revision planner", short: "A week-by-week plan that works back from exam day.", intro: "Pick subjects and hours a week. The last 3 weeks are past papers in every subject.", wide: true, icon: "M5 6h14v13H5zM5 10h14M9 4v4M15 4v4" },
+  { slug: "daily-question", title: "Question of the day", short: "One question a day. Answer to earn a stamp.", intro: "A new question every day in Thailand time. Keep a streak going.", icon: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 18h.01" },
+];
+export const toolBySlug = (s: string) => TOOLS.find((t) => t.slug === s);

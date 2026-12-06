@@ -10,7 +10,15 @@ export interface UserState {
   saved: number[];           // post ids
   newsQuiz: Record<string, (number | null)[]>;
   readLog: Record<string, string>; // postId -> date first read (for weekly missions)
-  tools: ToolsState;
+  tools: ToolsState;                 // the active child's tool data
+  profiles: ChildProfile[];
+  active: string;                    // id of the active profile ("" = none yet)
+  toolsBy: Record<string, ToolsState>; // other children's tool data, by profile id
+}
+/** One child. Kept on this device only; a nickname is enough. */
+export interface ChildProfile {
+  id: string; name: string; year: string; curriculum: string; entry: string;
+  countries: string[]; subjects: string[]; course: string; ielts?: { o: number; b: number };
 }
 /** Saved inputs for /tools, so a student finds their work where they left it. */
 export interface TrackedApp { id: string; tpl: string; name: string; due: string; done: number[] }
@@ -23,7 +31,7 @@ export interface ToolsState {
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 const KEY = "ip-state-en-v1";
-const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {}, tools: {} };
+const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {}, tools: {}, profiles: [], active: "", toolsBy: {} };
 let cache: UserState | null = null;
 const subs = new Set<() => void>();
 
@@ -76,6 +84,36 @@ export function useUserState() {
     const s = load(); save({ ...s, tools: { ...s.tools, [k]: v } });
   }, []);
   return { state, addStamp, markRead, toggleFollow, toggleSaved, answerQuiz, setTool };
+}
+
+/** The active child's profile, or null. */
+export function activeProfile(s: UserState) {
+  return s.profiles.find((p) => p.id === s.active) ?? null;
+}
+/** Adds or updates a profile. A new profile becomes active; the first one keeps any tool data already entered. */
+export function saveProfile(p: ChildProfile) {
+  const s = load();
+  if (s.profiles.some((x) => x.id === p.id)) return save({ ...s, profiles: s.profiles.map((x) => (x.id === p.id ? p : x)) });
+  if (!s.profiles.length) return save({ ...s, profiles: [p], active: p.id });
+  save({ ...s, profiles: [...s.profiles, p], active: p.id, tools: {}, toolsBy: { ...s.toolsBy, [s.active]: s.tools } });
+}
+export function switchProfile(id: string) {
+  const s = load();
+  if (id === s.active || !s.profiles.some((p) => p.id === id)) return;
+  const toolsBy = { ...s.toolsBy, [s.active]: s.tools };
+  const tools = toolsBy[id] ?? {};
+  delete toolsBy[id];
+  save({ ...s, active: id, tools, toolsBy });
+}
+export function removeProfile(id: string) {
+  const s = load();
+  const profiles = s.profiles.filter((p) => p.id !== id);
+  const toolsBy = { ...s.toolsBy }; delete toolsBy[id];
+  if (id !== s.active) return save({ ...s, profiles, toolsBy });
+  const next = profiles[0]?.id ?? "";
+  const tools = next ? toolsBy[next] ?? {} : {};
+  if (next) delete toolsBy[next];
+  save({ ...s, profiles, active: next, tools, toolsBy });
 }
 
 /** Today in Asia/Bangkok, recomputed on the client so SSG/ISR pages never show stale countdowns. */

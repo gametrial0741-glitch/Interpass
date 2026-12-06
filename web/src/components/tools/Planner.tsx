@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { fmtDate, weekStart } from "@/lib/dates";
-import { useToday, useUserState } from "@/lib/store";
+import { activeProfile, useToday, useUserState } from "@/lib/store";
 
 const DEF = { subs: [] as string[], date: "2027-04-23", hrs: 9 };
 const PRESETS: [string, string][] = [["2027-04-23", "IB May 2027 (exams begin 23 Apr)"]];
@@ -24,7 +24,8 @@ export function buildPlan(today: string, date: string, subs: string[], hrs: numb
 export function Planner({ subjects, serverToday }: { subjects: string[]; serverToday: string }) {
   const today = useToday(serverToday);
   const { state, setTool } = useUserState();
-  const plan = { ...DEF, ...state.tools.plan };
+  const prof = activeProfile(state);
+  const plan = { ...DEF, subs: (prof?.subjects ?? []).filter((s) => subjects.includes(s)), ...state.tools.plan };
   const set = (p: Partial<typeof DEF>) => setTool("plan", { ...plan, ...p });
   const [all, setAll] = useState(false);
   const weeks = buildPlan(today, plan.date, plan.subs, plan.hrs);

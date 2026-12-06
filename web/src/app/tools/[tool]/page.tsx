@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ProfileBar } from "@/components/profile/ProfileBar";
+import { PageShell } from "@/components/SiteNav";
+import { DailyQuestion, type DailyQ } from "@/components/tools/DailyQuestion";
+import { GradeCheck } from "@/components/tools/GradeCheck";
+import { Planner } from "@/components/tools/Planner";
+import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
+import { ThaiTime, type Preset } from "@/components/tools/ThaiTime";
+import { ToolIcon } from "@/components/tools/ToolIcon";
+import { Tracker } from "@/components/tools/Tracker";
+import { todayBangkok } from "@/lib/dates";
+import { TOOLS, toolBySlug } from "@/lib/tools-meta";
+import templates from "../../../../../data/application-templates.json";
+import adm from "../../../../../data/admissions-tests.json";
+import quiz from "../../../../../data/quiz-daily.json";
+import subjects from "../../../../../data/revision-subjects.json";
+import tariff from "../../../../../data/ucas-tariff-alevel.json";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => TOOLS.map((t) => ({ tool: t.slug }));
+export async function generateMetadata({ params }: { params: Promise<{ tool: string }> }) {
+  const t = toolBySlug((await params).tool);
+  return t ? { title: t.title, description: t.short, alternates: { canonical: `/tools/${t.slug}` } } : {};
+}
+
+const tests = adm.tests as AdmTest[];
+/** Deadlines with a published clock time, for the Thai-time converter. */
+const presets: Preset[] = [
+  { title: "UCAS deadline, 2027 entry", local: "2027-01-13T18:00", tz: "Europe/London", src: "https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546" },
+  ...tests.filter((t) => t.id === "tmua").flatMap((t) => t.sittings.filter((s) => s.booking?.endsWith("18:00")).map((s) => ({
+    title: `ESAT, TMUA, TARA: booking closes for the ${s.label}`, local: s.booking!, tz: "Europe/London", src: t.src[0].url,
+  }))),
+];
+
+export default async function Page({ params }: { params: Promise<{ tool: string }> }) {
+  const t = toolBySlug((await params).tool);
+  if (!t) notFound();
+  const today = todayBangkok();
+  const body = {
+    applications: <Tracker templates={templates} serverToday={today} />,
+    grades: <GradeCheck tariff={tariff as Record<string, number>} />,
+    "thai-time": <ThaiTime presets={presets} serverToday={today} />,
+    "admissions-tests": <TestFinder tests={tests} checked={adm.checked} entry={adm.entry} serverToday={today} />,
+    revision: <Planner subjects={subjects} serverToday={today} />,
+    "daily-question": <DailyQuestion questions={quiz as DailyQ[]} serverToday={today} />,
+  }[t.slug];
+  return (
+    <PageShell current="tools">
+      <header className="vhead band"><div className="wrap">
+        <Link href="/tools" className="crumb">← All tools</Link>
+        <h1 className="thead"><ToolIcon d={t.icon} />{t.title}</h1>
+        <p>{t.intro}</p>
+      </div></header>
+      <section className="band"><div className={`wrap toolpage${t.wide ? "" : " narrow"}`}>
+        <ProfileBar />
+        {body}
+      </div></section>
+      <section className="band alt"><div className="wrap">
+        <h2 style={{ marginBottom: 14 }}>Other tools</h2>
+        <div className="tmore">{TOOLS.filter((x) => x.slug !== t.slug).map((x) => (
+          <Link key={x.slug} href={`/tools/${x.slug}`} className="tool small"><ToolIcon d={x.icon} /><span><b>{x.title}</b><br /><span className="note">{x.short}</span></span></Link>
+        ))}</div>
+      </div></section>
+    </PageShell>
+  );
+}
