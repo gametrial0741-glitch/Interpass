@@ -41,6 +41,7 @@ export interface ToolsState {
   habitLog?: Record<string, string[]>; // habit id -> dates done
   check?: Record<string, { m?: number; e?: number; w?: number }>; // date -> mood 0-4, energy 1-5, water glasses
   money?: Money;
+  reading?: Record<string, "want" | "read">; // reading list book id -> shelf
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 /** Monthly budget for a student abroad. Amounts are in the country's currency. */
