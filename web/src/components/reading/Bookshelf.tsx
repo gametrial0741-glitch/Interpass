@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { activeProfile, useUserState } from "@/lib/store";
 import data from "../../../../data/reading-list.json";
 
@@ -16,6 +16,36 @@ const MATCH: [string, RegExp][] = [
   ["ppe", /ppe|philos|politic/i], ["psych", /psych|neuro/i], ["eng-lit", /english|literat/i],
   ["classics", /classic|ancient/i], ["ling", /linguist|language/i],
 ];
+
+/** Real cover from Open Library (looked up by title and author in the visitor's browser, cached on this device).
+ *  Returns an image URL, or "" while loading or when there is no cover, so the designed cover shows instead. */
+const CK = "ip-covers-v1";
+let coverCache: Record<string, number> | null = null;
+const readCache = () => { if (!coverCache) { try { coverCache = JSON.parse(localStorage.getItem(CK) || "{}"); } catch { coverCache = {}; } } return coverCache!; };
+const coverUrl = (id: number) => `https://covers.openlibrary.org/b/id/${id}-M.jpg`;
+function useCover(b: Book, el: React.RefObject<HTMLElement | null>) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    const c = readCache();
+    if (b.id in c) { if (c[b.id] > 0) setUrl(coverUrl(c[b.id])); return; }
+    const node = el.current; if (!node || typeof IntersectionObserver === "undefined") return;
+    let done = false;
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting || done) return; done = true; io.disconnect();
+      const title = b.title.split(" – ")[0].replace(/’/g, "'"), author = b.author.split(/ & | \(/)[0];
+      try {
+        const r = await fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=1&fields=cover_i`);
+        const id = Number((await r.json()).docs?.[0]?.cover_i) || 0;
+        const c2 = readCache(); c2[b.id] = id;
+        try { localStorage.setItem(CK, JSON.stringify(c2)); } catch { /* private mode */ }
+        if (id > 0) setUrl(coverUrl(id));
+      } catch { /* offline or blocked: keep the designed cover */ }
+    }, { rootMargin: "300px" });
+    io.observe(node);
+    return () => io.disconnect();
+  }, [b, el]);
+  return url;
+}
 
 /** Decorative pattern for a cover, one per subject. */
 function Motif({ m }: { m: string }) {
@@ -37,10 +67,13 @@ function Motif({ m }: { m: string }) {
 }
 
 function BookCard({ b, i, mark, onMark }: { b: Book; i: number; mark?: Mark; onMark: (m?: Mark) => void }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), [shown, setShown] = useState(false), [bad, setBad] = useState(false);
+  const ref = useRef<HTMLLIElement>(null);
+  const cover = useCover(b, ref);
+  const real = !!cover && shown && !bad;
   const sub = SUBJ[b.s], src = SRC[b.src];
   return (
-    <li className={`book lay${i % 3}${open ? " open" : ""}`} style={{ "--hue": sub.hue } as React.CSSProperties}>
+    <li ref={ref} className={`book lay${i % 3}${open ? " open" : ""}${real ? " real" : ""}`} style={{ "--hue": sub.hue } as React.CSSProperties}>
       <div className="bk3d">
         <div className="bpage" id={`bp-${b.id}`}>
           <b className="btitle">{b.title}</b>
@@ -59,6 +92,8 @@ function BookCard({ b, i, mark, onMark }: { b: Book; i: number; mark?: Mark; onM
             <Motif m={sub.motif} />
             <span className="bct">{b.title}</span>
             <span className="bca">{b.author}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element -- outside covers, already sized by Open Library */}
+            {cover && !bad && <img className="bimg" src={cover} alt="" loading="lazy" decoding="async" onLoad={(e) => (e.currentTarget.naturalWidth > 1 ? setShown(true) : setBad(true))} onError={() => setBad(true)} />}
             <span className={`bribbon ${src.uni === "Oxford" ? "ox" : "cam"}`}>{src.uni}</span>
           </span>
           <span className="binside" aria-hidden="true"><span>{sub.name}</span><em>{LEVEL[b.level]}</em></span>

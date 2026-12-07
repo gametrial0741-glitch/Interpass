@@ -30,7 +30,7 @@ export default function Page() {
         <details className="panel">
           <summary><b>Where these lists come from</b> <span className="note">· checked {fmtDate(data.checked)}</span></summary>
           <ul className="rsrc">{Object.values(data.sources).map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></li>)}</ul>
-          <p className="note" style={{ margin: 0 }}>Reviews are our own short summaries. Covers are designed by InterPass, not the publishers’ covers.</p>
+          <p className="note" style={{ margin: 0 }}>Reviews are our own short summaries. Cover images come from <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a> and belong to their publishers; they are shown only to help you find the book. Where Open Library has no cover, you see a cover designed by InterPass.</p>
         </details>
       </div></section>
     </PageShell>

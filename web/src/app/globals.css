@@ -634,3 +634,10 @@ button.mgd:hover{border-color:var(--line)}
 .rtips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .rtips div{border-left:3px solid var(--coral);padding:4px 0 4px 14px}.rtips b{display:block;margin-bottom:2px}.rtips p{margin:0;color:var(--soft);font-size:15px}
 .rsrc{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}.rsrc a{color:var(--coralink)}
+/* real covers (Open Library): photo fills the front, a painted spine crease keeps the book look */
+.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.book.real .bimg{opacity:1}
+.book.real .bfront::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000005c 0 4px,#ffffff40 5px 6px,#0000 12px),linear-gradient(200deg,#ffffff26,#0000 40%);pointer-events:none}
+.book.real .bribbon{z-index:1;box-shadow:0 1px 4px #0005}
+.book.real .bsub,.book.real .bmotif,.book.real .bct,.book.real .bca{visibility:hidden}
+.book.real .bfront::before{display:none}
