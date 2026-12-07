@@ -2,6 +2,7 @@
 import { daysBetween } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
 import { TOOLS } from "@/lib/tools-meta";
+import { weekStats } from "@/lib/week";
 import { ToolIcon } from "./ToolIcon";
 import { TLink } from "../TLink";
 
@@ -17,6 +18,9 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   const td = daysBetween(today, testDeadline);
   status["admissions-tests"] = td >= 0 ? `January test booking closes in ${td} days` : "";
   if (t.plan?.subs.length) { const w = Math.max(0, Math.ceil(daysBetween(today, t.plan.date) / 7)); status.revision = `${t.plan.subs.length} subjects · ${w} weeks to exams`; }
+  const wk = weekStats(t, today);
+  status["my-week"] = wk.of ? `${wk.pct}% of this week done` : "Plan your week";
+  if (t.fly) status["before-you-fly"] = `${t.fly.done.length} steps done${t.fly.date ? ` · flight in ${Math.max(0, daysBetween(today, t.fly.date))} days` : ""}`;
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
     <div className="thub">

@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
 import { fmtDate, weekStart } from "@/lib/dates";
+import Link from "next/link";
 import { activeProfile, useToday, useUserState } from "@/lib/store";
+import { planToTasks, weekDays } from "@/lib/week";
 
 const DEF = { subs: [] as string[], date: "2027-04-23", hrs: 9 };
 const PRESETS: [string, string][] = [["2027-04-23", "IB May 2027 (exams begin 23 Apr)"]];
@@ -30,6 +32,9 @@ export function Planner({ subjects, serverToday }: { subjects: string[]; serverT
   const [all, setAll] = useState(false);
   const weeks = buildPlan(today, plan.date, plan.subs, plan.hrs);
   const shown = all ? weeks : weeks.slice(0, 6);
+  const tasks = state.tools.tasks ?? [];
+  const toAdd = weeks[0] ? planToTasks(weeks[0].items, weekDays(today), today, tasks) : [];
+  const [added, setAdded] = useState(0);
   return (
     <div className="panel" id="planner">
       <div className="sec" style={{ margin: 0 }}>
@@ -57,6 +62,11 @@ export function Planner({ subjects, serverToday }: { subjects: string[]; serverT
           </div>
         )) : <div className="empty">The exam date must be after today.</div>}
       </div>
+      {weeks[0]?.items.length > 0 && <div className="row">
+        {toAdd.length > 0 ? <button className="ghost" onClick={() => { setTool("tasks", [...tasks, ...toAdd]); setAdded(toAdd.length); }}>Add this week’s {toAdd.length} session{toAdd.length > 1 ? "s" : ""} to My week</button>
+          : <span className="note">{added ? `Added ${added} to My week.` : "This week’s sessions are in My week."}</span>}
+        <Link className="mini" href="/tools/my-week">Open My week →</Link>
+      </div>}
       {weeks.length > 6 && <div><button className="ghost" onClick={() => setAll(!all)}>{all ? "Show less" : `Show all ${weeks.length} weeks`}</button></div>}
     </div>
   );

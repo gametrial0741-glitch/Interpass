@@ -1,0 +1,41 @@
+{
+  "checked": "2026-12-07",
+  "note": "A general checklist. Visa rules change: follow the official page for your country and your university's emails.",
+  "phases": [
+    { "id": "m3", "label": "3 months before", "weeks": 12 },
+    { "id": "m1", "label": "1 month before", "weeks": 4 },
+    { "id": "w1", "label": "1 week before", "weeks": 1 },
+    { "id": "land", "label": "After you land", "weeks": 0 }
+  ],
+  "items": [
+    { "id": "passport", "phase": "m3", "text": "Check your passport’s expiry date. If it runs out during the course, renew it before the visa application." },
+    { "id": "offer", "phase": "m3", "text": "Accept your offer and meet its conditions (grades, English test)." },
+    { "id": "visa-uk", "phase": "m3", "only": ["uk"], "text": "Apply for the UK Student visa. The healthcare surcharge is paid as part of the application.", "src": { "name": "GOV.UK: Healthcare surcharge", "url": "https://www.gov.uk/healthcare-immigration-application/how-much-pay" } },
+    { "id": "visa-us", "phase": "m3", "only": ["us"], "text": "Pay the I-901 SEVIS fee and book the F-1 visa interview.", "src": { "name": "ICE: I-901 SEVIS fee", "url": "https://www.ice.gov/sevis/i901" } },
+    { "id": "visa-au", "phase": "m3", "only": ["au"], "text": "Apply for the Student visa (subclass 500).", "src": { "name": "Home Affairs: Student visa 500", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" } },
+    { "id": "visa-nz", "phase": "m3", "only": ["nz"], "text": "Apply for the Fee Paying Student Visa and prepare the funds it asks for.", "src": { "name": "Immigration NZ: Fee Paying Student Visa", "url": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/" } },
+    { "id": "visa-sg", "phase": "m3", "only": ["sg"], "text": "Follow the Student’s Pass application your university starts for you.", "src": { "name": "ICA: Student’s Pass for universities", "url": "https://www.ica.gov.sg/reside/STP/apply/ihl" } },
+    { "id": "visa-cn", "phase": "m3", "only": ["cn"], "text": "Ask the university which visa documents it sends you, then apply at the Chinese visa centre." },
+    { "id": "housing", "phase": "m3", "text": "Apply for university accommodation. Popular halls fill early." },
+    { "id": "funds", "phase": "m3", "text": "Parents: get the bank letters or statements the visa asks for, in English." },
+    { "id": "vacc", "phase": "m3", "text": "Ask your doctor for an English vaccination record if the university asks for one." },
+    { "id": "flights", "phase": "m1", "text": "Book flights once the visa is approved." },
+    { "id": "bank", "phase": "m1", "text": "Tell your Thai bank you’ll be abroad and get a card that works overseas." },
+    { "id": "insure", "phase": "m1", "text": "Check what health insurance you have and what the university requires." },
+    { "id": "meds", "phase": "m1", "text": "Get a doctor’s letter in English for any medicines you bring." },
+    { "id": "copies", "phase": "m1", "text": "Scan your passport, visa, offer and insurance. Keep copies online and on paper." },
+    { "id": "adaptor", "phase": "m1", "buy": true, "text": "Plug adaptors for your new country." },
+    { "id": "clothes", "phase": "m1", "buy": true, "text": "Clothes for the weather when you land. It may be winter there." },
+    { "id": "sim", "phase": "m1", "buy": true, "text": "A local SIM or eSIM, or a roaming package for the first days." },
+    { "id": "hand", "phase": "w1", "text": "Put documents in your hand luggage: passport, visa letter, offer, insurance and the accommodation address." },
+    { "id": "cash", "phase": "w1", "buy": true, "text": "Some local cash for the first days." },
+    { "id": "share", "phase": "w1", "text": "Share your flight and address with family. Save the university’s emergency number." },
+    { "id": "apps", "phase": "w1", "text": "Download maps, transport and university apps." },
+    { "id": "home", "phase": "land", "text": "Message home that you’ve arrived." },
+    { "id": "sp-sg", "phase": "land", "only": ["sg"], "text": "Complete the Student’s Pass formalities with ICA.", "src": { "name": "ICA: issuance of Student’s Pass", "url": "https://www.ica.gov.sg/reside/STP/collect" } },
+    { "id": "enrol", "phase": "land", "text": "Go to orientation and finish enrolment with the international student office." },
+    { "id": "lbank", "phase": "land", "text": "Open a local bank account." },
+    { "id": "doctor", "phase": "land", "text": "Find out how to see a doctor near you, and register with a clinic if that’s how it works there." },
+    { "id": "thai", "phase": "land", "text": "Find the Thai student society." }
+  ]
+}

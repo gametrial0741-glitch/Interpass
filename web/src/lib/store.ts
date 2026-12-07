@@ -22,12 +22,18 @@ export interface ChildProfile {
 }
 /** Saved inputs for /tools, so a student finds their work where they left it. */
 export interface TrackedApp { id: string; tpl: string; name: string; due: string; done: number[] }
+export type Pri = "h" | "m" | "l" | "n";
+/** A to-do on the My week board. kind "rev" counts towards the weekly revision goal; ref = subject or app id. */
+export interface Task { id: string; title: string; date: string; time?: string; pri: Pri; done: boolean; kind: "rev" | "app" | "other"; ref?: string }
 export interface ToolsState {
   apps?: TrackedApp[];
   daily?: Record<string, number>;   // date -> chosen option
   plan?: { subs: string[]; date: string; hrs: number };
   cost?: { k: string; area: string; tu: number; lv: number; mo: number; rate: number };
   eng?: { o: number; b: number; extra: { name: string; o: number; b: number }[] };
+  tasks?: Task[];
+  goal?: number;                    // revision sessions a week
+  fly?: { k: string; date: string; done: string[] }; // before-you-fly checklist
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 const KEY = "ip-state-en-v1";

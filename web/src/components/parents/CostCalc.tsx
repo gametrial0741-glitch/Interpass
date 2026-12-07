@@ -9,6 +9,7 @@ export interface CostCountry {
   src: { name: string; url: string }[];
 }
 const baht = (n: number) => "฿" + Math.round(n).toLocaleString("en-US");
+const SEG = ["#1e56a0", "#f2b632", "#2a9d8f", "#8fb8e8", "#e07a5f", "#6b5ca5"];
 const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 export function CostCalc({ countries, checked, rateSource }: { countries: Record<string, CostCountry>; checked: string; rateSource: { name: string; url: string } }) {
@@ -25,7 +26,7 @@ export function CostCalc({ countries, checked, rateSource }: { countries: Record
   const living = v.lv * v.mo, yearly = c.yearly.reduce((s, x) => s + x.amt, 0), oneOff = c.oneOff.reduce((s, x) => s + x.amt, 0);
   const perYear = (v.tu + living + yearly) * v.rate;
   const parts: [string, number][] = [["Tuition", v.tu * v.rate], ["Living costs", living * v.rate], ...c.yearly.map((x): [string, number] => [x.name, x.amt * v.rate])];
-  const mx = Math.max(1, ...parts.map((p) => p[1]));
+  const sum = Math.max(1, parts.reduce((s, p) => s + p[1], 0));
   return (
     <div className="panel" id="cost">
       <h2>Yearly cost in Thai baht</h2>
@@ -35,7 +36,10 @@ export function CostCalc({ countries, checked, rateSource }: { countries: Record
       <div className="row" style={{ alignItems: "baseline", gap: 14 }} role="status">
         <span className="big"><CountUp value={perYear} format={baht} /></span><span className="note">a year, estimated<br />{oneOff ? `+ ${baht(oneOff * v.rate)} one-off visa fees` : "visa fee: check with the embassy"}</span>
       </div>
-      <div className="brk">{parts.map(([n, x]) => <div key={n}><span>{n}</span><span className="bar"><i style={{ width: `${(x / mx) * 100}%` }} /></span><b>{baht(x)}</b></div>)}</div>
+      <div className="stack tall" role="img" aria-label={parts.map(([n, x]) => `${n} ${Math.round((x / sum) * 100)}%`).join(", ")}>
+        {parts.map(([n, x], i) => <i key={n} style={{ flexGrow: x, background: SEG[i % SEG.length] }} title={`${n}: ${baht(x)}`} />)}
+      </div>
+      <div className="brk">{parts.map(([n, x], i) => <div key={n}><span><i className="sw" style={{ background: SEG[i % SEG.length] }} />{n}</span><span className="pc">{Math.round((x / sum) * 100)}%</span><b>{baht(x)}</b></div>)}</div>
       <div className="form">
         {Object.keys(c.living).length > 1 && <label>Area<select value={v.area} onChange={(e) => set({ area: e.target.value, lv: c.living[e.target.value] })}>{Object.keys(c.living).map((o) => <option key={o}>{o}</option>)}</select></label>}
         {field(`Tuition a year (${c.cur})`, "tu", { step: 500 })}

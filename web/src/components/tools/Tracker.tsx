@@ -72,6 +72,7 @@ export function Tracker({ templates, serverToday }: { templates: Templates; serv
           </div>
         );
       })}
+      {apps.length > 0 && <p className="note" style={{ margin: 0 }}>Tip: <Link href="/tools/my-week">My week</Link> can put each application’s next step on today’s list. Ticking it there ticks it here too.</p>}
       {apps.length > 0 && <div><CalButton items={apps.map(cal)} name={`InterPass deadlines${who ? " · " + who : ""}`} label="Add all deadlines to my calendar" /></div>}
       <div className="form">
         <label>Application system

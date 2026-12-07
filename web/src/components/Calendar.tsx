@@ -4,6 +4,7 @@ import { daysBetween, daysLeft, fmtParts } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
 import { CalButton } from "./CalButton";
 import { DeadlineRing } from "./DeadlineRing";
+import { MonthGrid, monthOf } from "./week/MonthGrid";
 import type { CalEvent } from "@/lib/types";
 
 /** Share of the application window already gone (brief §12, events with `opens`). */
@@ -19,28 +20,53 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
   const today = useToday(serverToday);
   const xs = events.filter((e) => daysBetween(today, e.date) >= 0 && (f === "all" || (f === "mine" ? state.follows.includes(e.id) : e.tag === f)));
   const chips: [string, string][] = [...Object.entries(filters), ["mine", `Following (${state.follows.length})`]];
+  const [view, setView] = useState<"list" | "month">("list");
+  const [month, setMonth] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const m = month ?? monthOf(today);
+  const inFilter = events.filter((e) => f === "all" || (f === "mine" ? state.follows.includes(e.id) : e.tag === f));
+  const dots = inFilter.reduce<Record<string, number>>((o, e) => ({ ...o, [e.date]: (o[e.date] ?? 0) + 1 }), {});
+  const monthXs = inFilter.filter((e) => (picked ? e.date === picked : e.date.startsWith(m))).sort((a, b) => a.date.localeCompare(b.date));
+  const row = (e: CalEvent, i: number) => {
+    const [d, mo, y] = fmtParts(e.date), on = state.follows.includes(e.id), pc = windowGone(e, today), n = daysBetween(today, e.date);
+    return (
+      <div className="ev rin" style={{ "--i": Math.min(i, 10) } as React.CSSProperties} key={`${f}-${view}-${e.id}`}>
+        <div className="d">{d} {mo}<small>{y}</small></div>
+        <div>
+          <h3>{e.title}</h3>{e.note && <p>{e.note}</p>}
+          {pc != null && n >= 0 && <><div className="win" role="progressbar" aria-valuenow={pc} aria-valuemin={0} aria-valuemax={100} aria-label="Application window used"><i style={{ width: `${pc}%` }} /></div><p>Application window {pc}% gone</p></>}
+        </div>
+        <div className="act">
+          <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}><DeadlineRing days={n} size={44} /><span className="left">{n < 0 ? "Passed" : daysLeft(n)}</span></span>
+          <button className="follow" aria-pressed={on} onClick={() => toggleFollow(e.id)}>{on ? "Following" : "Follow"}</button>
+        </div>
+      </div>
+    );
+  };
   return (
     <section className="band alt" id="calendar"><div className="wrap">
       <div className="sec">
         <h2>Exam and deadline calendar</h2>
-        <div className="row">{chips.map(([k, v]) => <button key={k} className="chip" aria-pressed={f === k} onClick={() => setF(k)}>{v}</button>)}</div>
+        <div className="row">{chips.map(([k, v]) => <button key={k} className="chip" aria-pressed={f === k} onClick={() => { setF(k); setPicked(null); }}>{v}</button>)}</div>
       </div>
-      {xs.length ? xs.map((e, i) => {
-        const [d, m, y] = fmtParts(e.date), on = state.follows.includes(e.id), pc = windowGone(e, today);
-        return (
-          <div className="ev rin" style={{ "--i": Math.min(i, 10) } as React.CSSProperties} key={`${f}-${e.id}`}>
-            <div className="d">{d} {m}<small>{y}</small></div>
-            <div>
-              <h3>{e.title}</h3>{e.note && <p>{e.note}</p>}
-              {pc != null && <><div className="win" role="progressbar" aria-valuenow={pc} aria-valuemin={0} aria-valuemax={100} aria-label="Application window used"><i style={{ width: `${pc}%` }} /></div><p>Application window {pc}% gone</p></>}
+      <div className="seg" role="group" aria-label="View">
+        <button aria-pressed={view === "list"} onClick={() => setView("list")}>List</button>
+        <button aria-pressed={view === "month"} onClick={() => setView("month")}>Month</button>
+      </div>
+      {view === "month" ? (
+        <div className="calmonth">
+          <div className="panel"><MonthGrid month={m} onMonth={(x) => { setMonth(x); setPicked(null); }} today={today} dots={dots} picked={picked ?? undefined} onPick={(d) => setPicked(picked === d ? null : d)} label="Exam and deadline dates" /></div>
+          <div>
+            <div className="mwch" style={{ marginBottom: 4 }}>
+              <h3>{picked ? fmtParts(picked).slice(0, 2).join(" ") : "This month’s highlights"}</h3>
+              {picked && <button className="mini" onClick={() => setPicked(null)}>Whole month</button>}
             </div>
-            <div className="act">
-              <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}><DeadlineRing days={daysBetween(today, e.date)} size={44} /><span className="left">{daysLeft(daysBetween(today, e.date))}</span></span>
-              <button className="follow" aria-pressed={on} onClick={() => toggleFollow(e.id)}>{on ? "Following" : "Follow"}</button>
-            </div>
+            {monthXs.length ? monthXs.map(row) : <div className="empty">{picked ? "No dates on this day." : "No dates this month for this filter."}</div>}
           </div>
-        );
-      }) : <div className="empty" style={{ marginTop: 12 }}>You aren’t following any dates yet. Tap “Follow” on a date to keep it here.</div>}
+        </div>
+      ) : <>
+      {xs.length ? xs.map(row) : <div className="empty" style={{ marginTop: 12 }}>{f === "mine" ? "You aren’t following any dates yet. Tap “Follow” on a date to keep it here." : "No upcoming dates for this filter."}</div>}
+      </>}
       {state.follows.length > 0 && <div style={{ marginTop: 14 }}><CalButton items={events.filter((e) => state.follows.includes(e.id) && daysBetween(today, e.date) >= 0).map((e) => ({ uid: `event-${e.id}`, date: e.date, title: e.title, desc: e.note }))} name="InterPass: dates I follow" label="Add followed dates to my calendar" /></div>}
       <p className="note" style={{ marginTop: 14 }}>Times in brackets are Thailand time. Always double-check with the official website or your school counsellor before applying.</p>
     </div></section>

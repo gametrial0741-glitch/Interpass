@@ -5,17 +5,21 @@ import { PageShell } from "@/components/SiteNav";
 import { DailyQuestion, type DailyQ } from "@/components/tools/DailyQuestion";
 import { GradeCheck } from "@/components/tools/GradeCheck";
 import { Planner } from "@/components/tools/Planner";
+import { BeforeFly, type FlyData } from "@/components/tools/BeforeFly";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
 import { ThaiTime, type Preset } from "@/components/tools/ThaiTime";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { TLink, ViewReady } from "@/components/TLink";
 import { Tracker } from "@/components/tools/Tracker";
+import { MyWeek } from "@/components/week/MyWeek";
+import { getEvents } from "@/lib/content";
 import { todayBangkok } from "@/lib/dates";
 import { TOOLS, toolBySlug } from "@/lib/tools-meta";
 import templates from "../../../../../data/application-templates.json";
 import adm from "../../../../../data/admissions-tests.json";
 import quiz from "../../../../../data/quiz-daily.json";
 import subjects from "../../../../../data/revision-subjects.json";
+import fly from "../../../../../data/predeparture.json";
 import tariff from "../../../../../data/ucas-tariff-alevel.json";
 
 export const dynamicParams = false;
@@ -39,6 +43,8 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
   if (!t) notFound();
   const today = todayBangkok();
   const body = {
+    "my-week": <MyWeek serverToday={today} templates={templates} subjects={subjects} events={getEvents()} />,
+    "before-you-fly": <BeforeFly data={fly as FlyData} serverToday={today} />,
     applications: <Tracker templates={templates} serverToday={today} />,
     grades: <GradeCheck tariff={tariff as Record<string, number>} />,
     "thai-time": <ThaiTime presets={presets} serverToday={today} />,
