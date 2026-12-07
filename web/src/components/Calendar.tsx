@@ -26,6 +26,7 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
   const m = month ?? monthOf(today);
   const inFilter = events.filter((e) => f === "all" || (f === "mine" ? state.follows.includes(e.id) : e.tag === f));
   const dots = inFilter.reduce<Record<string, number>>((o, e) => ({ ...o, [e.date]: (o[e.date] ?? 0) + 1 }), {});
+  const titles = inFilter.reduce<Record<string, string[]>>((o, e) => ({ ...o, [e.date]: [...(o[e.date] ?? []), e.title] }), {});
   const monthXs = inFilter.filter((e) => (picked ? e.date === picked : e.date.startsWith(m))).sort((a, b) => a.date.localeCompare(b.date));
   const row = (e: CalEvent, i: number) => {
     const [d, mo, y] = fmtParts(e.date), on = state.follows.includes(e.id), pc = windowGone(e, today), n = daysBetween(today, e.date);
@@ -55,7 +56,7 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
       </div>
       {view === "month" ? (
         <div className="calmonth">
-          <div className="panel"><MonthGrid month={m} onMonth={(x) => { setMonth(x); setPicked(null); }} today={today} dots={dots} picked={picked ?? undefined} onPick={(d) => setPicked(picked === d ? null : d)} label="Exam and deadline dates" /></div>
+          <div className="panel"><MonthGrid month={m} onMonth={(x) => { setMonth(x); setPicked(null); }} today={today} dots={dots} titles={titles} picked={picked ?? undefined} onPick={(d) => setPicked(picked === d ? null : d)} label="Exam and deadline dates" /></div>
           <div>
             <div className="mwch" style={{ marginBottom: 4 }}>
               <h3>{picked ? fmtParts(picked).slice(0, 2).join(" ") : "This month’s highlights"}</h3>

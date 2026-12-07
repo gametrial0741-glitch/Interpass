@@ -9,7 +9,7 @@ export interface CostCountry {
   src: { name: string; url: string }[];
 }
 const baht = (n: number) => "฿" + Math.round(n).toLocaleString("en-US");
-const SEG = ["#1e56a0", "#f2b632", "#2a9d8f", "#8fb8e8", "#e07a5f", "#6b5ca5"];
+const SEG = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
 const num = (n: number) => Math.round(n).toLocaleString("en-US");
 
 export function CostCalc({ countries, checked, rateSource }: { countries: Record<string, CostCountry>; checked: string; rateSource: { name: string; url: string } }) {

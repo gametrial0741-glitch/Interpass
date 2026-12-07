@@ -34,7 +34,21 @@ export interface ToolsState {
   tasks?: Task[];
   goal?: number;                    // revision sessions a week
   fly?: { k: string; date: string; done: string[] }; // before-you-fly checklist
+  labels?: Record<string, string>;  // date -> day label ("Exam day")
+  notes?: Record<string, string>;   // date -> day note
+  reminders?: { id: string; text: string }[]; // stay every day until ticked off
+  habits?: { id: string; name: string; target: number }[]; // target = times a week
+  habitLog?: Record<string, string[]>; // habit id -> dates done
+  check?: Record<string, { m?: number; e?: number; w?: number }>; // date -> mood 0-4, energy 1-5, water glasses
+  money?: Money;
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
+}
+/** Monthly budget for a student abroad. Amounts are in the country's currency. */
+export interface Money {
+  k: string;
+  income: { id: string; name: string; amt: number }[];
+  bills: { id: string; name: string; amt: number; day: number; cat: string; paid: string[] }[]; // paid = months "yyyy-mm"
+  spend: { id: string; amt: number; cat: string; date: string; note?: string }[];
 }
 const KEY = "ip-state-en-v1";
 const EMPTY: UserState = { stamps: [], follows: [], saved: [], newsQuiz: {}, readLog: {}, tools: {}, profiles: [], active: "", toolsBy: {} };
@@ -92,6 +106,10 @@ export function useUserState() {
   return { state, addStamp, markRead, toggleFollow, toggleSaved, answerQuiz, setTool };
 }
 
+/** Update one tool field from its latest saved value (safe inside timeouts). */
+export function updateTool<K extends keyof ToolsState>(k: K, f: (v: ToolsState[K]) => ToolsState[K]) {
+  const s = load(); save({ ...s, tools: { ...s.tools, [k]: f(s.tools[k]) } });
+}
 /** The active child's profile, or null. */
 export function activeProfile(s: UserState) {
   return s.profiles.find((p) => p.id === s.active) ?? null;
@@ -128,6 +146,15 @@ export function useToday(serverToday: string) {
     () => () => {},
     () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date()),
     () => serverToday,
+  );
+}
+
+/** Hour of day in Thailand on the client; -1 during server render. */
+export function useBangkokHour() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => +new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", hourCycle: "h23" }).format(new Date()),
+    () => -1,
   );
 }
 

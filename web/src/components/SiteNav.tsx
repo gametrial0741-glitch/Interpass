@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 
 export type View = "news" | "tools" | "parents" | "explore" | "seniors" | "me";
 const NAV: [View, string, string][] = [
@@ -19,6 +20,7 @@ export function SiteNav({ current }: { current: View }) {
         {NAV.map(([v, href, label]) => (
           <Link key={v} className="tab" href={href} aria-current={v === current ? "page" : undefined}>{label}</Link>
         ))}
+        <ThemeToggle />
       </div>
     </nav>
   );

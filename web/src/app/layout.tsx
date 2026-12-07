@@ -18,7 +18,8 @@ export const viewport: Viewport = { themeColor: "#082449" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mitr.variable} ${plex.variable}`}>
+    <html lang="en" className={`${mitr.variable} ${plex.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('ip-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}" }} /></head>
       <body>{children}<Reveal /></body>
     </html>
   );

@@ -3,18 +3,20 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { daysBetween, fmtDate, weekday } from "@/lib/dates";
 import { CountUp } from "@/lib/motion";
-import { activeProfile, burst, useToday, useUserState, type Pri, type Task } from "@/lib/store";
+import { activeProfile, burst, useBangkokHour, useToday, useUserState, type Task } from "@/lib/store";
 import type { CalEvent } from "@/lib/types";
-import { addDays, byTime, newId, planToTasks, PRI, streak, weekDays, weekStats } from "@/lib/week";
+import { addDays, newId, planToTasks, PRI, weekDays, weekStats } from "@/lib/week";
 import { DeadlineRing } from "../DeadlineRing";
 import { buildPlan } from "../tools/Planner";
+import { Agenda, dayName, KINDS } from "./Agenda";
+import { CheckIn } from "./CheckIn";
+import { Habits, type AutoHabit } from "./Habits";
 import { MonthGrid, monthOf } from "./MonthGrid";
+import { Reminders } from "./Reminders";
 import { Ring } from "./Ring";
 
 type Templates = Record<string, { name: string; steps: string[] }>;
-const LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const KINDS: [Task["kind"], string][] = [["rev", "Revision"], ["app", "Application"], ["other", "Other"]];
-const SEG = ["var(--coral)", "#f2b632", "#2a9d8f", "#8fb8e8", "#e07a5f", "#6b5ca5"];
+const SEG = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
 const short = (d: string) => `${weekday(d)} ${+d.slice(8)}`;
 
 function BooksArt() {
@@ -31,25 +33,28 @@ function BooksArt() {
   );
 }
 
-/** The My week board: this week's progress, a day strip, cards per area, today's agenda, carried-over tasks and the next 7 days. */
+/** The My week board: greeting and week progress, a day strip, cards per area, the day's agenda and notes, and what's next. */
 export function MyWeek({ serverToday, templates, subjects, events, compact }: {
   serverToday: string; templates: Templates; subjects: string[]; events: CalEvent[]; compact?: boolean;
 }) {
   const today = useToday(serverToday);
+  const hour = useBangkokHour();
   const { state, setTool } = useUserState();
   const t = state.tools, prof = activeProfile(state);
-  const tasks = t.tasks ?? [], apps = t.apps ?? [], daily = t.daily ?? {};
+  const tasks = t.tasks ?? [], apps = t.apps ?? [], daily = t.daily ?? {}, labels = t.labels ?? {};
   const [sel, setSel] = useState<string | null>(null);
+  const [copied, setCopied] = useState<string>("");
+  const [month, setMonth] = useState<string | null>(null);
   const day = sel ?? today;
   const st = weekStats(t, today);
   const box = useRef<HTMLDivElement>(null);
 
+  const hello = hour < 0 ? "Hello" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const head = (
     <div className="mwhead">
       <div className="mwtitle">
-        <span className="note">{prof ? `${prof.name}’s week` : "Your week"}</span>
-        <h2>{LONG[new Date(today + "T00:00:00Z").getUTCDay()]}</h2>
-        <span className="note">{fmtDate(today)}</span>
+        <h2>{hello}{prof ? `, ${prof.name}` : ""}</h2>
+        <span className="note">{dayName(today)}, {fmtDate(today)}{labels[today] ? ` · ${labels[today]}` : ""}</span>
       </div>
       <BooksArt />
       <div className="mwpct">
@@ -60,6 +65,7 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
       <span className="saved"><i aria-hidden="true" />Saved on this device</span>
     </div>
   );
+  if (compact) return <div className="mw compact">{head}<div className="row" style={{ justifyContent: "flex-end" }}><Link className="mini" href="/tools/my-week">Open My week →</Link></div></div>;
 
   // ---- tasks
   const save = (xs: Task[]) => setTool("tasks", xs);
@@ -72,22 +78,23 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
     if (!x.done && x.kind === "rev" && st.days.includes(x.date) && st.rev + 1 === st.goal) burst(el ?? box.current, 18);
   };
   const move = (ids: string[], date: string) => save(tasks.map((y) => (ids.includes(y.id) ? { ...y, date } : y)));
-  const remove = (id: string) => save(tasks.filter((y) => y.id !== id));
 
-  // ---- add form
-  const [title, setTitle] = useState(""), [time, setTime] = useState(""), [pri, setPri] = useState<Pri>("m"), [kind, setKind] = useState<Task["kind"]>("other");
-  const add = () => {
-    if (!title.trim()) return;
-    save([...tasks, { id: newId(), title: title.trim().slice(0, 90), date: day, time: time || undefined, pri, done: false, kind, ref: kind === "rev" ? title.trim() : undefined }]);
-    setTitle(""); setTime("");
-  };
-
-  // ---- week strip
+  // ---- week strip + copy last week
   const days = weekDays(day);
   const dayItems = (d: string) => {
     const xs = tasks.filter((y) => y.date === d);
     const q = d <= today ? 1 : 0, qd = q && daily[d] != null ? 1 : 0;
     return { done: xs.filter((y) => y.done).length + qd, of: xs.length + q };
+  };
+  const copyLast = () => {
+    const prev = new Set(days.map((d) => addDays(d, -7)));
+    const add = tasks.filter((y) => prev.has(y.date)).map((y) => ({ ...y, id: newId() + y.id, date: addDays(y.date, 7), done: false }))
+      .filter((y) => !tasks.some((z) => z.date === y.date && z.title === y.title));
+    const lab = { ...labels }; let nl = 0;
+    days.forEach((d) => { const p = labels[addDays(d, -7)]; if (p && !lab[d]) { lab[d] = p; nl++; } });
+    if (add.length) save([...tasks, ...add]);
+    if (nl) setTool("labels", lab);
+    setCopied(add.length || nl ? `Copied ${add.length} task${add.length === 1 ? "" : "s"}${nl ? ` and ${nl} day name${nl > 1 ? "s" : ""}` : ""} from last week.` : "Nothing new to copy from last week.");
   };
 
   // ---- revision
@@ -109,17 +116,16 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
     return [{ id: newId() + a.id, title: `${a.name}: ${templates[a.tpl].steps[i]}`, date: today, pri: n <= 14 ? "h" : n <= 45 ? "m" : "l", done: false, kind: "app", ref: `${a.id}:${i}` } as Task];
   });
 
-  // ---- habits
+  // ---- habits (the first three fill in from the tools)
   const revDays = new Set(tasks.filter((y) => y.kind === "rev" && y.done).map((y) => y.date));
   const readDays = new Set(Object.values(state.readLog));
-  const habits: [string, (d: string) => boolean, string][] = [
-    ["Question of the day", (d) => daily[d] != null, "/tools/daily-question"],
-    ["Revision", (d) => revDays.has(d), "/tools/revision"],
-    ["Read a news story", (d) => readDays.has(d), "/"],
+  const auto: AutoHabit[] = [
+    { name: "Question of the day", has: (d) => daily[d] != null, href: "/tools/daily-question", target: 7 },
+    { name: "Revision", has: (d) => revDays.has(d), href: "/tools/revision", target: Math.min(7, st.goal) },
+    { name: "Read a news story", has: (d) => readDays.has(d), href: "/", target: 3 },
   ];
 
-  // ---- agenda, carried over, next 7 days
-  const agenda = tasks.filter((y) => y.date === day).sort(byTime);
+  // ---- carried over, next 7 days, revision days
   const carried = tasks.filter((y) => y.date < today && !y.done).sort((a, b) => a.date.localeCompare(b.date));
   const end = addDays(today, 7);
   const soon = [
@@ -127,11 +133,8 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
     ...apps.filter((a) => a.due > today && a.due <= end).map((a) => ({ k: "a" + a.id, d: a.due, title: `${a.name} deadline`, tag: "Deadline" })),
     ...events.filter((e) => state.follows.includes(e.id) && e.date > today && e.date <= end).map((e) => ({ k: "e" + e.id, d: e.date, title: e.title, tag: "Followed date" })),
   ].sort((a, b) => a.d.localeCompare(b.d));
-  const [month, setMonth] = useState<string | null>(null);
   const m = month ?? monthOf(today);
   const revThisMonth = [...revDays].filter((d) => d.startsWith(m)).length;
-
-  if (compact) return <div className="mw compact">{head}<div className="row" style={{ justifyContent: "flex-end" }}><Link className="mini" href="/tools/my-week">Open My week →</Link></div></div>;
 
   return (
     <div className="mw" ref={box}>
@@ -143,14 +146,16 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
           <b>{fmtDate(days[0]).replace(/ \d{4}$/, "")} – {fmtDate(days[6])}</b>
           <button className="mini" onClick={() => setSel(addDays(day, 7))} aria-label="Next week">›</button>
           {day !== today && <button className="chip" onClick={() => setSel(null)}>Today</button>}
+          <button className="ghost sm" style={{ marginLeft: "auto" }} onClick={copyLast}>Copy last week</button>
         </div>
+        {copied && <p className="note" role="status" style={{ margin: 0 }}>{copied}</p>}
         <div className="wdays">{days.map((d) => {
           const x = dayItems(d);
           return (
-            <button key={d} className={`wday${d === today ? " is-today" : ""}`} aria-pressed={d === day} onClick={() => setSel(d)} aria-label={`${LONG[new Date(d + "T00:00:00Z").getUTCDay()]} ${fmtDate(d)}: ${x.done} of ${x.of} done`}>
+            <button key={d} className={`wday${d === today ? " is-today" : ""}`} aria-pressed={d === day} onClick={() => setSel(d)} aria-label={`${dayName(d)} ${fmtDate(d)}${labels[d] ? `, ${labels[d]}` : ""}: ${x.done} of ${x.of} done`}>
               <span>{weekday(d)}</span>
               <Ring value={x.of ? x.done / x.of : 0} label={+d.slice(8)} />
-              <small>{x.of ? `${x.done}/${x.of}` : "–"}</small>
+              <small>{labels[d] ?? (x.of ? `${x.done}/${x.of}` : "–")}</small>
             </button>
           );
         })}</div>
@@ -159,10 +164,11 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
       <div className="mwcards">
         <div className="panel mwcard">
           <div className="mwch"><h3>Revision</h3><b>{Math.min(100, Math.round((st.rev / st.goal) * 100))}%</b></div>
-          <div className="stack" role="img" aria-label={`${st.rev} of ${st.goal} revision sessions done`}>
+          <div className="stack" role="img" aria-label={`${st.rev} of ${st.goal} revision sessions done${bySubj.length ? ": " + bySubj.map(([s, n]) => `${s} ${n}`).join(", ") : ""}`}>
             {bySubj.map(([s, n], i) => <i key={s} style={{ flexGrow: n, background: SEG[i % SEG.length] }} title={`${s}: ${n}`} />)}
             {st.goal > st.rev && <i className="rest" style={{ flexGrow: st.goal - st.rev }} />}
           </div>
+          {bySubj.length > 0 && <div className="legend">{bySubj.map(([s, n], i) => <span key={s}><i style={{ background: SEG[i % SEG.length] }} />{s} {n}</span>)}</div>}
           <p className="mwbig"><b>{st.rev}</b>/{st.goal} <span className="note">sessions this week{st.rev >= st.goal ? " · Goal reached 🎉" : ""}</span></p>
           <div className="row"><span className="note">Weekly goal</span>
             <button className="mini step" onClick={() => setGoal(st.goal - 1)} aria-label="Lower the goal">−</button><b>{st.goal}</b>
@@ -185,57 +191,23 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
           <Link className="mini go" href="/tools/applications">Open tracker →</Link>
         </div>
 
+        <Habits days={st.days} today={today} auto={auto} />
+      </div>
+
+      <div className="mwcards">
+        <CheckIn day={day} today={today} />
+        <Reminders />
         <div className="panel mwcard">
-          <div className="mwch"><h3>Habits</h3><span className="note">{weekday(days[0])}–{weekday(days[6])}</span></div>
-          {habits.map(([name, has, href]) => {
-            const n = streak(has, today);
-            return (
-              <div className="habit" key={name}>
-                <Link href={href}>{name}</Link>
-                <span className="dots" role="img" aria-label={`${name}: ${days.filter(has).length} of 7 days this week`}>{days.map((d) => <i key={d} className={`${has(d) ? "on" : ""}${d === today ? " now" : ""}`} />)}</span>
-                <span className="note">{n > 1 ? `${n}-day streak` : n === 1 ? "1 day" : ""}</span>
-              </div>
-            );
-          })}
-          <p className="note" style={{ margin: 0 }}>News reading is shared by everyone on this device.</p>
+          <div className="mwch"><h3>Carried over</h3>{carried.length > 0 && <button className="mini" onClick={() => move(carried.map((y) => y.id), today)}>Move all to today</button>}</div>
+          {carried.length ? carried.map((x) => (
+            <div className="res" key={x.id}><span><b>{x.title}</b><br /><span className="note">From {short(x.date)} · {PRI[x.pri]}</span></span><button className="mini" onClick={() => move([x.id], today)}>Today</button></div>
+          )) : <p className="note" style={{ margin: 0 }}>Nothing left over from earlier days.</p>}
         </div>
       </div>
 
       <div className="mwmain">
-        <div className="panel mwagenda">
-          <div className="mwch"><h3>{day === today ? "Today’s agenda" : `${LONG[new Date(day + "T00:00:00Z").getUTCDay()]}, ${fmtDate(day)}`}</h3><span className="note">{agenda.filter((y) => y.done).length}/{agenda.length} done</span></div>
-          <div className="addtask">
-            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={kind === "rev" ? "e.g. Chemistry · organic past paper" : "Add a task"} maxLength={90} aria-label="Task" onKeyDown={(e) => e.key === "Enter" && add()} />
-            <input type="time" value={time} onChange={(e) => setTime(e.target.value)} aria-label="Time (optional)" />
-          </div>
-          <div className="row" role="group" aria-label="Type">{KINDS.map(([k, n]) => <button key={k} className="chip sm" aria-pressed={kind === k} onClick={() => setKind(k)}>{n}</button>)}</div>
-          <div className="row" role="group" aria-label="Priority">{(Object.keys(PRI) as Pri[]).map((k) => <button key={k} className={`chip sm pri-${k}`} aria-pressed={pri === k} onClick={() => setPri(k)}><i aria-hidden="true" />{PRI[k]}</button>)}</div>
-          <button className="pri" onClick={add} disabled={!title.trim()}>Add task</button>
-          <div>
-            {agenda.length ? agenda.map((x) => (
-              <div className={`task${x.done ? " done" : ""}`} key={x.id}>
-                <button className="tick" aria-pressed={x.done} aria-label={`${x.done ? "Untick" : "Tick"} ${x.title}`} onClick={(e) => toggle(x, e.currentTarget.closest(".task"))}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>
-                </button>
-                <span className="ttime">{x.time ?? ""}</span>
-                <span className="ttitle">{x.title}<small><i className={`pdot pri-${x.pri}`} />{PRI[x.pri]} · {KINDS.find((k) => k[0] === x.kind)![1]}</small></span>
-                <span className="tact">
-                  {!x.done && <button className="mini" onClick={() => move([x.id], addDays(x.date, 1))}>Tomorrow</button>}
-                  <button className="mini" onClick={() => remove(x.id)} aria-label={`Delete ${x.title}`}>Delete</button>
-                </span>
-              </div>
-            )) : <div className="empty">Nothing planned yet. Add a task above.</div>}
-          </div>
-          <p className="note" style={{ margin: 0 }}>Tap a circle to tick. Unfinished tasks move to “Carried over” the next day.</p>
-        </div>
-
+        <Agenda day={day} today={today} onTick={toggle} />
         <div className="mwside">
-          <div className="panel mwcard">
-            <div className="mwch"><h3>Carried over</h3>{carried.length > 0 && <button className="mini" onClick={() => move(carried.map((y) => y.id), today)}>Move all to today</button>}</div>
-            {carried.length ? carried.map((x) => (
-              <div className="res" key={x.id}><span><b>{x.title}</b><br /><span className="note">From {short(x.date)} · {PRI[x.pri]}</span></span><button className="mini" onClick={() => move([x.id], today)}>Today</button></div>
-            )) : <p className="note" style={{ margin: 0 }}>Nothing left over from earlier days.</p>}
-          </div>
           <div className="panel mwcard">
             <div className="mwch"><h3>Next 7 days</h3><span className="note">{soon.length}</span></div>
             {soon.length ? soon.map((x) => (

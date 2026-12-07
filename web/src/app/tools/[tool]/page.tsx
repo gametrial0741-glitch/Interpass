@@ -6,6 +6,7 @@ import { DailyQuestion, type DailyQ } from "@/components/tools/DailyQuestion";
 import { GradeCheck } from "@/components/tools/GradeCheck";
 import { Planner } from "@/components/tools/Planner";
 import { BeforeFly, type FlyData } from "@/components/tools/BeforeFly";
+import { MoneyAbroad, type Currencies } from "@/components/tools/MoneyAbroad";
 import { TestFinder, type AdmTest } from "@/components/tools/TestFinder";
 import { ThaiTime, type Preset } from "@/components/tools/ThaiTime";
 import { ToolIcon } from "@/components/tools/ToolIcon";
@@ -20,6 +21,7 @@ import adm from "../../../../../data/admissions-tests.json";
 import quiz from "../../../../../data/quiz-daily.json";
 import subjects from "../../../../../data/revision-subjects.json";
 import fly from "../../../../../data/predeparture.json";
+import cost from "../../../../../data/cost-presets.json";
 import tariff from "../../../../../data/ucas-tariff-alevel.json";
 
 export const dynamicParams = false;
@@ -44,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
   const today = todayBangkok();
   const body = {
     "my-week": <MyWeek serverToday={today} templates={templates} subjects={subjects} events={getEvents()} />,
+    money: <MoneyAbroad currencies={Object.fromEntries(Object.entries(cost.countries).map(([k, c]) => [k, { cur: c.cur, sym: c.sym, rate: c.rate }])) as Currencies} serverToday={today} />,
     "before-you-fly": <BeforeFly data={fly as FlyData} serverToday={today} />,
     applications: <Tracker templates={templates} serverToday={today} />,
     grades: <GradeCheck tariff={tariff as Record<string, number>} />,

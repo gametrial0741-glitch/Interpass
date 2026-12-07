@@ -8,6 +8,7 @@ export const TOOLS: ToolMeta[] = [
   { slug: "admissions-tests", title: "Admissions test finder", short: "ESAT, TMUA, TARA, LNAT and UCAT dates and who asks for them.", intro: "UK admissions tests for 2027 entry, with booking deadlines in Thai time.", wide: true, icon: "M6 4h9l3 3v13H6zM9 11h6M9 15h6" },
   { slug: "revision", title: "Revision planner", short: "A week-by-week plan that works back from exam day.", intro: "Pick subjects and hours a week. The last 3 weeks are past papers in every subject.", wide: true, icon: "M5 6h14v13H5zM5 10h14M9 4v4M15 4v4" },
   { slug: "before-you-fly", title: "Before you fly", short: "A pre-departure checklist from 3 months out to the day you land.", intro: "Pick the country and flight date. Each step shows when it should be done.", icon: "M3 11l18-7-7 18-2-8-9-3z" },
+  { slug: "money", title: "Money abroad", short: "A monthly budget for students abroad: bills, spending and what’s left.", intro: "Log money in, monthly bills and day-to-day spending. See what’s left and where it went.", wide: true, icon: "M4 7h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4zM4 7V6a2 2 0 0 1 2-2h11M16 13h.01" },
   { slug: "daily-question", title: "Question of the day", short: "One question a day. Answer to earn a stamp.", intro: "A new question every day in Thailand time. Keep a streak going.", icon: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 18h.01" },
 ];
 export const toolBySlug = (s: string) => TOOLS.find((t) => t.slug === s);
