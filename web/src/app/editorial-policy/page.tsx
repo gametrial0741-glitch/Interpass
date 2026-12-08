@@ -1,11 +1,12 @@
 import { PageShell } from "@/components/SiteNav";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = { title: "Editorial policy", description: "How InterPass sources, checks and corrects its stories." };
 
 export default function Page() {
   return (
     <PageShell current="news">
-      <header className="vhead band"><div className="wrap"><h1>Editorial policy</h1><p>How we find, check and correct the news we publish.</p></div></header>
+      <header className="vhead band"><div className="wrap"><Eyebrow trail="About InterPass" /><h1>Editorial policy</h1><p>How we find, check and correct the news we publish.</p></div></header>
       <section className="band"><div className="wrap prose">
         <ul className="todo">
           <li>Every story links to its source and is fact-checked against official sources before publishing.</li>

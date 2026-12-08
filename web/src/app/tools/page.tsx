@@ -4,6 +4,7 @@ import { ViewReady } from "@/components/TLink";
 import { ToolsHub } from "@/components/tools/ToolsHub";
 import { todayBangkok } from "@/lib/dates";
 import adm from "../../../../data/admissions-tests.json";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = {
   title: "Study abroad tools",
@@ -16,7 +17,7 @@ export default function Page() {
   return (
     <PageShell current="tools">
       <header className="vhead band"><div className="wrap">
-        <h1>Study abroad tools</h1>
+        <Eyebrow trail="Tools" /><h1>Study abroad <em>tools</em></h1>
         <p>Ten free tools for applying and studying abroad. Your work is saved on this device, separately for each child.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>

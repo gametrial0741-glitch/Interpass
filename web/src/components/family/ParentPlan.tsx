@@ -8,6 +8,7 @@ import { cleanSnap, forgetPlan, pack, REACTIONS, receivePlan, setParentName, sit
 import { useToday, type TlEvent, type TlView } from "@/lib/store";
 import { blockColor, evLen, isPast, kindLook, lanes, monthKey, MONTHS } from "@/lib/timeline";
 import { ShareLinks } from "./Family";
+import { Eyebrow } from "../Eyebrow";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const evDate = (e: TlEvent) => `${e.y}-${pad(e.m + 1)}-${pad(e.day ?? 1)}`;
@@ -54,8 +55,9 @@ export function ParentPlan({ serverToday }: { serverToday: string }) {
 function Empty() {
   return (
     <div className="panel ppempty">
+      <Eyebrow trail={["Parent portal", "Plan"]} />
       <span className="qzicon" aria-hidden="true">👪</span>
-      <h2>See your child’s plan</h2>
+      <h2>See your <em>child’s plan</em></h2>
       <ol className="ppsteps">
         <li>Your child opens <b>My page</b> on InterPass and taps <b>Share with parents</b>.</li>
         <li>They send you the link in LINE or by email.</li>
@@ -96,7 +98,7 @@ function PlanView({ e, me, today, fresh }: { e: ParentPlanEntry; me: string; tod
       <header className={`panel pphead${fresh ? " fresh" : ""}`}>
         <span className="avatar big">{s.name.charAt(0).toUpperCase()}</span>
         <div>
-          <h2>{s.name}’s plan</h2>
+          <Eyebrow trail={["Parent portal", "Plan"]} today={today} /><h2><em>{s.name}</em>’s plan</h2>
           <p className="note" style={{ margin: 0 }}>{[s.year, s.cur].filter(Boolean).join(" · ")}{s.year || s.cur ? " · " : ""}shared {fmtDate(s.at)}{fresh ? " · just opened" : ""}</p>
         </div>
         {age > 30 && <p className="ppstale" role="note">This copy is {age} days old. Ask {s.name} to share again to see the latest plan.</p>}

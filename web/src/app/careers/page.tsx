@@ -5,6 +5,7 @@ import { PageShell } from "@/components/SiteNav";
 import { ViewReady } from "@/components/TLink";
 import { CAREERS, CHECKED, NOTE, PAY, RATE_NOTE } from "@/lib/careers";
 import { fmtDate, todayBangkok } from "@/lib/dates";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = {
   title: "Careers",
@@ -16,7 +17,7 @@ export default function Page() {
   return (
     <PageShell current="careers">
       <header className="vhead band"><div className="wrap">
-        <h1>Careers</h1>
+        <Eyebrow trail="Careers" /><h1>Careers</h1>
         <p>{CAREERS.length} careers: what the job is really like, the skills it uses, what it pays around the world, and videos to watch. Tap ☆ on the ones you like to get your own plan of subjects and activities.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>

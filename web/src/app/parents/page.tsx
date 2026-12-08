@@ -10,6 +10,7 @@ import { todayBangkok } from "@/lib/dates";
 import costs from "../../../../data/cost-presets.json";
 import faq from "../../../../data/faq.draft.json";
 import adm from "../../../../data/admissions-tests.json";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = {
   title: "For parents",
@@ -37,7 +38,7 @@ export default function Page() {
   return (
     <PageShell current="parents">
       <header className="vhead band"><div className="wrap">
-        <h1>For parents</h1>
+        <Eyebrow trail="Parent portal" /><h1>For <em>parents</em></h1>
         <p>Work out yearly costs in Thai baht, check your child’s English scores against visa rules, and see the dates that need you.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ marginBottom: 20, display: "grid", gap: 20 }}><ParentPlansCard /><ProfileBar /></div><div className="wrap two">

@@ -4,6 +4,7 @@ import { ProfileBar } from "@/components/profile/ProfileBar";
 import { PageShell } from "@/components/SiteNav";
 import { ViewReady } from "@/components/TLink";
 import { todayBangkok } from "@/lib/dates";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = {
   title: "Career quiz: which careers fit you?",
@@ -16,7 +17,7 @@ export default function Page() {
     <PageShell current="careers">
       <header className="vhead band"><div className="wrap">
         <Link className="crumb" href="/careers">← All careers</Link>
-        <h1>Career quiz</h1>
+        <Eyebrow trail={["Careers", "Quiz"]} /><h1>Career <em>quiz</em></h1>
         <p>Find careers that fit what you enjoy. Then read about them, see what they pay and what to study.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20, maxWidth: 880 }}>

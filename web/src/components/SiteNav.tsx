@@ -8,8 +8,12 @@ const NAV: [View, string, string][] = [
   ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/profile", "Profile"], ["my", "/my", "My page"],
 ];
 
+/** Dark logo on the white theme, white logo on the dark theme. */
 const Logo = ({ width }: { width?: number }) => (
-  <Image className="logo" src="/logo-white.webp" alt="InterPass International School News" width={760} height={158} priority style={width ? { width } : undefined} />
+  <>
+    <Image className="logo lgd" src="/logo.webp" alt="InterPass International School News" width={760} height={158} priority unoptimized style={width ? { width } : undefined} />
+    <Image className="logo lgw" src="/logo-white.webp" alt="" aria-hidden="true" width={760} height={158} unoptimized style={width ? { width } : undefined} />
+  </>
 );
 
 export function SiteNav({ current }: { current: View }) {

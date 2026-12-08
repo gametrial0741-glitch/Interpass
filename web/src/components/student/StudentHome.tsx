@@ -12,6 +12,7 @@ import { CheckIn } from "../week/CheckIn";
 import { Reminders } from "../week/Reminders";
 import { dayName } from "../week/Agenda";
 import reading from "../../../../data/reading-list.json";
+import { Eyebrow } from "../Eyebrow";
 
 const YEARS = ["G6 / Y7", "G7 / Y8", "G8 / Y9", "G9 / Y10", "G10 / Y11", "G11 / Y12", "G12 / Y13"];
 const CURRICULA = ["IGCSE", "IB MYP", "IB Diploma", "A-Level", "AP / US", "Thai curriculum", "Other"];
@@ -137,7 +138,7 @@ export function StudentHome({ serverToday }: { serverToday: string }) {
       <div className="shero">
         <span className="avatar big">{initial(kid.name)}</span>
         <div>
-          <h2>{greet}, {kid.name}</h2>
+          <Eyebrow trail="My page" today={today} /><h2>{greet}, <em>{kid.name}</em></h2>
           <p>{dayName(today)}, {fmtDate(today)} · {open ? `${open} things on today’s list` : "Today’s list is clear. Nice work!"}</p>
         </div>
         <div className="row" style={{ marginLeft: "auto" }}>

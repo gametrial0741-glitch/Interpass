@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PageShell, type View } from "@/components/SiteNav";
+import { Eyebrow } from "@/components/Eyebrow";
 
 // Placeholder views until their roadmap phase (brief §10). The working UI for each lives in prototype/index.html.
 const SECTIONS = {
@@ -20,7 +21,7 @@ export default async function Page({ params }: { params: Promise<{ section: stri
   const s = SECTIONS[section as Section];
   return (
     <PageShell current={section as View}>
-      <header className="vhead band"><div className="wrap"><h1>{s.title}</h1><p>{s.text}</p></div></header>
+      <header className="vhead band"><div className="wrap"><Eyebrow trail="InterPass" /><h1>{s.title}</h1><p>{s.text}</p></div></header>
       <section className="band"><div className="wrap prose"><div className="empty">Coming in phase {s.phase}.</div></div></section>
     </PageShell>
   );

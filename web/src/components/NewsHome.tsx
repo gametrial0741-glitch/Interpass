@@ -5,6 +5,7 @@ import { Art } from "./Art";
 import { ago, daysBetween } from "@/lib/dates";
 import { activeProfile, useToday, useUserState } from "@/lib/store";
 import type { Category, Country, Grade, Post } from "@/lib/types";
+import { Eyebrow } from "./Eyebrow";
 
 export type Tile = Pick<Post, "id" | "slug" | "c" | "k" | "g" | "d" | "img" | "imgAlt"> & { t: string; s: string };
 
@@ -60,7 +61,7 @@ export function NewsHome({ country, tiles, serverToday, stats, countries, catego
       </div></div>
 
       <section className="band"><div className="wrap">
-        <div className="dateline"><h1>{country === "all" ? "Study abroad news today" : `Studying in ${countries[country]}`}</h1><span className="note">{stats}</span></div>
+        <div className="dateline"><div><Eyebrow trail={country === "all" ? "InterPass news" : ["News", countries[country]]} today={serverToday} /><h1>{country === "all" ? "Study abroad news today" : `Studying in ${countries[country]}`}</h1></div><span className="note">{stats}</span></div>
         {hub}
         {prof && country === "all" && (
           <div className="foryou">

@@ -24,6 +24,7 @@ import subjects from "../../../../../data/revision-subjects.json";
 import fly from "../../../../../data/predeparture.json";
 import cost from "../../../../../data/cost-presets.json";
 import tariff from "../../../../../data/ucas-tariff-alevel.json";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => TOOLS.map((t) => ({ tool: t.slug }));
@@ -62,7 +63,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
       <header className="vhead band" style={{ viewTransitionName: `tc-${t.slug}` }}><div className="wrap">
         <ViewReady />
         <TLink href="/tools" className="crumb">← All tools</TLink>
-        <h1 className="thead"><ToolIcon d={t.icon} name={`ti-${t.slug}`} /><span style={{ viewTransitionName: `tt-${t.slug}` }}>{t.title}</span></h1>
+        <Eyebrow trail="Tools" /><h1 className="thead"><ToolIcon d={t.icon} name={`ti-${t.slug}`} /><span style={{ viewTransitionName: `tt-${t.slug}` }}>{t.title}</span></h1>
         <p>{t.intro}</p>
       </div></header>
       <section className="band"><div className={`wrap toolpage${t.wide ? "" : " narrow"}`}>

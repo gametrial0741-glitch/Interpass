@@ -4,13 +4,14 @@ import { Camps } from "@/components/Camps";
 import { PageShell } from "@/components/SiteNav";
 import { CTRY, getCamps } from "@/lib/content";
 import type { Country } from "@/lib/types";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = { title: "Summer camps, scholarships and competitions", description: "Summer programmes from official university and school websites, plus scholarships and competitions for international-school students." };
 
 export default function Page() {
   return (
     <PageShell current="explore">
-      <header className="vhead band"><div className="wrap"><h1>Summer camps, scholarships and competitions</h1>
+      <header className="vhead band"><div className="wrap"><Eyebrow trail="Explore" /><h1>Summer camps, <em>scholarships</em> and competitions</h1>
         <p>Programmes from each institution’s official website. Filter by country, age and budget, then apply on the official page.</p></div></header>
       <section className="band"><div className="wrap">
         <div className="sec"><h2>Summer camps</h2><span className="note">From each institution’s official website, checked 20 Nov 2026 · baht prices are estimates · where the next year isn’t announced, the latest round is shown</span></div>

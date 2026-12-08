@@ -4,6 +4,7 @@ import { PageShell } from "@/components/SiteNav";
 import { ViewReady } from "@/components/TLink";
 import { fmtDate } from "@/lib/dates";
 import data from "../../../../data/reading-list.json";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export const metadata = {
   title: "Reading list",
@@ -15,7 +16,7 @@ export default function Page() {
   return (
     <PageShell current="reading">
       <header className="vhead band"><div className="wrap">
-        <h1>Reading list</h1>
+        <Eyebrow trail="Reading list" /><h1>Reading <em>list</em></h1>
         <p>{data.books.length} books suggested on Oxford and Cambridge subject and college pages. Hover over a cover, or tap it, to open the book and see what it’s about and who it suits.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>

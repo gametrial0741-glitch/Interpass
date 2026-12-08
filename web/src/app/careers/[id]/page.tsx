@@ -8,6 +8,7 @@ import { ACT_NAMES, CAREERS, CHECKED, CLUSTERS, campsFor, careerById, sortActs }
 import { fmtDate, todayBangkok } from "@/lib/dates";
 import reading from "../../../../../data/reading-list.json";
 import tests from "../../../../../data/admissions-tests.json";
+import { Eyebrow } from "@/components/Eyebrow";
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const dynamicParams = false;
@@ -30,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <PageShell current="careers">
       <header className="vhead band"><div className="wrap">
         <Link className="crumb" href="/careers">← All careers</Link>
-        <div className="chero">
+        <Eyebrow trail="Careers" /><div className="chero">
           <span className="cicon big-ic" aria-hidden="true">{c.icon}</span>
           <div><h1>{c.name}</h1><p style={{ marginTop: 6 }}>{CLUSTERS.find((x) => x.k === c.cluster)?.name}</p></div>
           <StarButton id={c.id} name={c.name} />
