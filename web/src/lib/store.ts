@@ -29,8 +29,11 @@ export type Pri = "h" | "m" | "l" | "n";
 export interface Task { id: string; title: string; date: string; time?: string; pri: Pri; done: boolean; kind: "rev" | "app" | "other"; ref?: string }
 /** One mark on the plan-to-university timeline. m = month 0–11. */
 export type TlKind = "school" | "exam" | "apply" | "test" | "activity" | "reading" | "other";
-export interface TlEvent { id: string; y: number; m: number; title: string; kind: TlKind; note?: string; done?: boolean }
-export interface Timeline { title: string; route: string; yearNow: number; start: number; end: number; events: TlEvent[]; goals: Record<string, string> }
+/** len = months the block covers (1 if missing); color = palette key overriding the type colour; icon = one emoji. */
+export interface TlEvent { id: string; y: number; m: number; title: string; kind: TlKind; note?: string; done?: boolean; len?: number; color?: string; icon?: string }
+/** How the timeline looks. Every field is optional so older saved timelines still work. */
+export interface TlView { style?: "soft" | "bold" | "outline"; size?: "compact" | "roomy"; goals?: boolean; hide?: TlKind[]; hideDone?: boolean; kinds?: Partial<Record<TlKind, { name?: string; color?: string }>>; rows?: Record<string, string> }
+export interface Timeline { title: string; route: string; yearNow: number; start: number; end: number; events: TlEvent[]; goals: Record<string, string>; view?: TlView }
 export interface ToolsState {
   apps?: TrackedApp[];
   daily?: Record<string, number>;   // date -> chosen option
