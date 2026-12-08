@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
-export type View = "news" | "tools" | "reading" | "parents" | "explore" | "seniors" | "me" | "my";
+export type View = "news" | "tools" | "reading" | "careers" | "parents" | "explore" | "seniors" | "me" | "my";
 const NAV: [View, string, string][] = [
-  ["news", "/", "News"], ["tools", "/tools", "Tools"], ["reading", "/reading", "Reading list"], ["parents", "/parents", "Parents"],
+  ["news", "/", "News"], ["tools", "/tools", "Tools"], ["reading", "/reading", "Reading list"], ["careers", "/careers", "Careers"], ["parents", "/parents", "Parents"],
   ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/profile", "Profile"], ["my", "/my", "My page"],
 ];
 

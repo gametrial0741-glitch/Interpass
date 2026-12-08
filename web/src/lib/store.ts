@@ -50,6 +50,7 @@ export interface ToolsState {
   timeline?: Timeline;
   remind?: { time: string; notify: boolean }; // daily reminder time (Thai time)
   reading?: Record<string, "want" | "read">; // reading list book id -> shelf
+  careers?: string[];               // career ids the student is interested in
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 /** Monthly budget for a student abroad. Amounts are in the country's currency. */

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { MyCareers } from "@/components/careers/Careers";
 import { useEffect, useState } from "react";
 import { daysBetween, fmtDate } from "@/lib/dates";
 import { dailyIcs, downloadText } from "@/lib/ics";
@@ -173,11 +174,12 @@ export function StudentHome({ serverToday }: { serverToday: string }) {
           <Reminders />
           <DailyReminder today={today} open={open} />
           <CheckIn day={today} today={today} />
+          <MyCareers />
         </div>
       </div>
 
       <div className="squick" role="navigation" aria-label="Shortcuts">
-        {[["/tools/my-week", "My week"], ["/tools/timeline", "Timeline"], ["/reading", "Reading list"], ["/tools/applications", "Applications"], ["/tools/revision", "Revision"], ["/profile", "Profile"]].map(([h, l]) => <Link key={h} href={h}>{l} →</Link>)}
+        {[["/tools/my-week", "My week"], ["/tools/timeline", "Timeline"], ["/reading", "Reading list"], ["/careers", "Careers"], ["/tools/applications", "Applications"], ["/tools/revision", "Revision"], ["/profile", "Profile"]].map(([h, l]) => <Link key={h} href={h}>{l} →</Link>)}
       </div>
 
       <details className="panel">

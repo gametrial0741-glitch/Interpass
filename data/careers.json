@@ -1,0 +1,1481 @@
+{
+ "checked": "2026-12-08",
+ "note": "Pay figures come from each country's official careers service or statistics office. They are guides, not promises: pay depends on employer, city, specialty and experience.",
+ "pay": {
+  "uk": {
+   "name": "UK",
+   "cur": "GBP",
+   "sym": "£",
+   "what": "Typical yearly salary, starter to experienced",
+   "src": "National Careers Service (UK government)",
+   "url": "https://nationalcareers.service.gov.uk/explore-careers"
+  },
+  "us": {
+   "name": "USA",
+   "cur": "USD",
+   "sym": "$",
+   "what": "Median yearly pay, May 2024",
+   "src": "Bureau of Labor Statistics, Occupational Outlook Handbook",
+   "url": "https://www.bls.gov/ooh/"
+  },
+  "au": {
+   "name": "Australia",
+   "cur": "AUD",
+   "sym": "A$",
+   "what": "Median full-time weekly earnings before tax (ABS, May 2025)",
+   "src": "Jobs and Skills Australia (Australian government)",
+   "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles"
+  }
+ },
+ "clusters": [
+  {
+   "k": "health",
+   "name": "Health & medicine"
+  },
+  {
+   "k": "tech",
+   "name": "Technology & data"
+  },
+  {
+   "k": "build",
+   "name": "Engineering & design"
+  },
+  {
+   "k": "people",
+   "name": "Law, money & people"
+  }
+ ],
+ "acts": {
+  "shadow": "Work experience or shadowing",
+  "volunteer": "Volunteering",
+  "comp": "Competition or essay prize",
+  "course": "Summer school or short course",
+  "project": "Your own project",
+  "test": "Admissions test",
+  "read": "Reading"
+ },
+ "careers": [
+  {
+   "id": "doctor",
+   "name": "Doctor",
+   "cluster": "health",
+   "icon": "🩺",
+   "what": "Doctors find out what is making a patient ill and decide how to treat it. Some work in hospitals and train as specialists, such as surgeons or children's doctors. Others become GPs, the family doctors people see first.",
+   "day": [
+    "Talk with patients, examine them and order tests",
+    "Explain results and agree a treatment plan",
+    "Work with nurses, pharmacists and other doctors on hard cases"
+   ],
+   "skills": [
+    "Listening and explaining clearly",
+    "Staying calm under pressure",
+    "Deciding with incomplete information",
+    "Teamwork",
+    "Care with detail",
+    "Resilience for long training"
+   ],
+   "path": "A medicine degree of 5–6 years, then paid training in hospitals. Becoming a fully qualified GP or specialist takes about 5–8 more years.",
+   "pay": {
+    "uk": {
+     "lo": 40000,
+     "hi": 145000,
+     "label": "Hospital doctor",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/hospital-doctor"
+    },
+    "us": {
+     "mid": 239200,
+     "plus": true,
+     "label": "Physicians and surgeons",
+     "url": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm"
+    },
+    "au": {
+     "wk": 2446,
+     "label": "GPs and resident medical officers",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2531-general-practitioners-and-resident-medical-officers"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Chemistry"
+    ],
+    "pick": [
+     "Biology",
+     "Maths",
+     "Physics"
+    ],
+    "pickN": 1,
+    "good": [
+     "Biology"
+    ],
+    "igcse": [
+     "Biology",
+     "Chemistry",
+     "Physics",
+     "Maths",
+     "English"
+    ],
+    "ib": "HL Chemistry and HL Biology are the safest pair; some schools also accept HL Physics or Maths.",
+    "note": "Most successful applicants take three science or maths subjects.",
+    "src": {
+     "name": "Cambridge: Medicine entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/medicine-mb-bchir"
+    }
+   },
+   "tests": [
+    "ucat"
+   ],
+   "activities": [
+    {
+     "k": "volunteer",
+     "t": "Volunteer in a caring role every week",
+     "d": "A care home, a disability charity or a hospital volunteer scheme. Medical schools care more about what you learned about people than where you went.",
+     "yr": 11,
+     "m": 9
+    },
+    {
+     "k": "shadow",
+     "t": "Shadow a doctor or work in a clinic",
+     "d": "Even a few days helps. Keep a short diary of what surprised you.",
+     "yr": 11,
+     "m": 6
+    },
+    {
+     "k": "test",
+     "t": "Prepare for and sit the UCAT",
+     "d": "Practise from Year 12 spring; the test runs in summer before you apply.",
+     "yr": 12,
+     "m": 6
+    },
+    {
+     "k": "comp",
+     "t": "Enter the UK Chemistry Olympiad (Round 1)",
+     "d": "Schools in Thailand and nearby countries can enter Round 1. Ask your chemistry teacher; registration runs from September to early January.",
+     "yr": 12,
+     "m": 0,
+     "url": "https://edu.rsc.org/enrichment/uk-chemistry-olympiad"
+    },
+    {
+     "k": "read",
+     "t": "Read one book about medicine and make notes",
+     "d": "Be ready to talk about it at interview.",
+     "yr": 11,
+     "m": 3
+    }
+   ],
+   "books": [
+    "being-mortal",
+    "health-gap",
+    "naked-surgeon"
+   ],
+   "camps": [
+    "King’s Pre-University Summer School"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Hospital doctor: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/hospital-doctor"
+    },
+    {
+     "kind": "read",
+     "name": "GP: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/gp"
+    },
+    {
+     "kind": "read",
+     "name": "Physicians and surgeons (US)",
+     "url": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Family medicine physicians: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=29121500"
+    },
+    {
+     "kind": "video",
+     "name": "General internal medicine physicians: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=29121600"
+    }
+   ]
+  },
+  {
+   "id": "dentist",
+   "name": "Dentist",
+   "cluster": "health",
+   "icon": "🦷",
+   "what": "Dentists look after teeth, gums and mouths. They check for problems, fill and repair teeth, treat infections and teach patients how to keep their mouths healthy. Most work in clinics; some specialise in areas like orthodontics or surgery.",
+   "day": [
+    "Examine patients and read X-rays",
+    "Do precise hands-on treatment such as fillings and root canals",
+    "Put nervous patients at ease"
+   ],
+   "skills": [
+    "Steady hands and fine control",
+    "Good eyesight and attention to detail",
+    "Putting people at ease",
+    "Science knowledge",
+    "Running a small team and clinic"
+   ],
+   "path": "A dentistry degree of about 5 years, then a year of supervised practice in the UK. Specialising takes further training.",
+   "pay": {
+    "uk": {
+     "lo": 55000,
+     "hi": 117000,
+     "label": "Dentist",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/dentist"
+    },
+    "us": {
+     "mid": 179210,
+     "label": "Dentists",
+     "url": "https://www.bls.gov/ooh/healthcare/dentists.htm"
+    },
+    "au": {
+     "wk": 3232,
+     "label": "Dental practitioners",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2523-dental-practitioners"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Chemistry"
+    ],
+    "pick": [
+     "Biology",
+     "Physics",
+     "Maths"
+    ],
+    "pickN": 1,
+    "good": [
+     "Biology"
+    ],
+    "igcse": [
+     "Biology",
+     "Chemistry",
+     "Physics",
+     "Maths",
+     "English"
+    ],
+    "ib": "HL Chemistry and HL Biology are the usual pair.",
+    "note": "Rules differ: King’s College London asks for Biology or Chemistry plus one more science or maths; Bristol asks for Chemistry plus one more.",
+    "src": {
+     "name": "Bristol: Dentistry (BDS) entry requirements",
+     "url": "https://www.bristol.ac.uk/study/undergraduate/2027/dentistry/bds-dentistry/"
+    }
+   },
+   "tests": [
+    "ucat"
+   ],
+   "activities": [
+    {
+     "k": "shadow",
+     "t": "Spend time in a dental clinic",
+     "d": "Watch how the dentist talks to patients as well as the treatment.",
+     "yr": 11,
+     "m": 6
+    },
+    {
+     "k": "project",
+     "t": "Take up a fine hands-on hobby",
+     "d": "Model making, sewing, drawing or an instrument shows manual dexterity, which dental schools ask about.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "volunteer",
+     "t": "Volunteer with people every week",
+     "d": "Children, older people or a health charity.",
+     "yr": 11,
+     "m": 9
+    },
+    {
+     "k": "test",
+     "t": "Prepare for and sit the UCAT",
+     "d": "Most UK dental schools use it.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "being-mortal",
+    "health-gap"
+   ],
+   "camps": [
+    "King’s Pre-University Summer School"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Dentist: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/dentist"
+    },
+    {
+     "kind": "read",
+     "name": "Dentists (US)",
+     "url": "https://www.bls.gov/ooh/healthcare/dentists.htm"
+    },
+    {
+     "kind": "read",
+     "name": "Real-life story: a community dentist (NHS)",
+     "url": "https://www.healthcareers.nhs.uk/explore-roles/dental-team/roles-dental-team/dentist/real-life-story-manoj-kumar"
+    },
+    {
+     "kind": "read",
+     "name": "King’s College London: Dentistry entry requirements",
+     "url": "https://www.kcl.ac.uk/study/undergraduate/courses/dentistry-bds/entry-requirements"
+    },
+    {
+     "kind": "video",
+     "name": "Dentists: career video",
+     "url": "https://www.careeronestop.org/videos/careeronestop-videos.aspx?videocode=29102100"
+    }
+   ]
+  },
+  {
+   "id": "pharmacist",
+   "name": "Pharmacist",
+   "cluster": "health",
+   "icon": "💊",
+   "what": "Pharmacists are experts in medicines. They check prescriptions are safe, explain how to take medicines, and advise doctors on the best drug and dose. They work in community pharmacies, hospitals, GP surgeries and the drug industry.",
+   "day": [
+    "Check prescriptions for errors and drug interactions",
+    "Advise patients on medicines and minor illnesses",
+    "Work with doctors on treatment for complex patients"
+   ],
+   "skills": [
+    "Accuracy and care",
+    "Chemistry and biology knowledge",
+    "Explaining things simply",
+    "Sticking to rules and procedures",
+    "Customer care"
+   ],
+   "path": "A 4-year MPharm degree, then a foundation training year and a registration exam in the UK.",
+   "pay": {
+    "uk": {
+     "lo": 40000,
+     "hi": 65000,
+     "label": "Pharmacist",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/pharmacist"
+    },
+    "us": {
+     "mid": 137480,
+     "label": "Pharmacists",
+     "url": "https://www.bls.gov/ooh/healthcare/pharmacists.htm"
+    },
+    "au": {
+     "wk": 1956,
+     "label": "Pharmacists",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2515-pharmacists"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Chemistry"
+    ],
+    "pick": [
+     "Biology",
+     "Maths",
+     "Physics"
+    ],
+    "pickN": 1,
+    "good": [
+     "Biology"
+    ],
+    "igcse": [
+     "Chemistry",
+     "Biology",
+     "Maths",
+     "English"
+    ],
+    "ib": "HL Chemistry plus HL Biology, Maths or Physics.",
+    "src": {
+     "name": "UCL: Pharmacy MPharm entry requirements",
+     "url": "https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/pharmacy-mpharm"
+    }
+   },
+   "tests": [],
+   "activities": [
+    {
+     "k": "shadow",
+     "t": "Spend time in a pharmacy or hospital pharmacy",
+     "d": "See how much of the job is talking to people.",
+     "yr": 11,
+     "m": 6
+    },
+    {
+     "k": "comp",
+     "t": "Enter the UK Chemistry Olympiad (Round 1)",
+     "d": "Ask your chemistry teacher to register the school.",
+     "yr": 12,
+     "m": 0,
+     "url": "https://edu.rsc.org/enrichment/uk-chemistry-olympiad"
+    },
+    {
+     "k": "volunteer",
+     "t": "Volunteer in a health or care setting",
+     "d": "Weekly and long-term is better than one big trip.",
+     "yr": 11,
+     "m": 9
+    }
+   ],
+   "books": [
+    "chem-reactions",
+    "bad-science"
+   ],
+   "camps": [
+    "NUS Science Summer Camp"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Pharmacist: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/pharmacist"
+    },
+    {
+     "kind": "read",
+     "name": "Pharmacists (US)",
+     "url": "https://www.bls.gov/ooh/healthcare/pharmacists.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Pharmacists: career video",
+     "url": "https://www.careeronestop.org/videos/careeronestop-videos.aspx?videocode=29105100"
+    }
+   ]
+  },
+  {
+   "id": "vet",
+   "name": "Vet",
+   "cluster": "health",
+   "icon": "🐾",
+   "what": "Vets keep animals healthy and treat them when they are ill or hurt. They might care for pets, farm animals, horses or zoo animals, and they also help protect people by controlling diseases that pass between animals and humans.",
+   "day": [
+    "Examine animals and run tests",
+    "Operate, give vaccines and prescribe medicine",
+    "Explain options, and sometimes bad news, to owners"
+   ],
+   "skills": [
+    "Science knowledge",
+    "Calm, practical hands",
+    "Talking kindly with worried owners",
+    "Making decisions fast",
+    "Physical stamina"
+   ],
+   "path": "A veterinary degree of 5–6 years. Most vet schools expect several weeks of work with animals before you apply.",
+   "pay": {
+    "uk": {
+     "lo": 32000,
+     "hi": 65000,
+     "label": "Vet",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/vet"
+    },
+    "us": {
+     "mid": 125510,
+     "label": "Veterinarians",
+     "url": "https://www.bls.gov/ooh/healthcare/veterinarians.htm"
+    },
+    "au": {
+     "wk": 2413,
+     "label": "Veterinarians",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2347-veterinarians"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Chemistry"
+    ],
+    "pick": [
+     "Biology",
+     "Maths",
+     "Physics"
+    ],
+    "pickN": 1,
+    "good": [
+     "Biology",
+     "Maths"
+    ],
+    "igcse": [
+     "Biology",
+     "Chemistry",
+     "Physics",
+     "Maths",
+     "English"
+    ],
+    "ib": "HL Chemistry and HL Biology.",
+    "note": "At Cambridge, most applicants took Biology, Chemistry and Maths.",
+    "src": {
+     "name": "Cambridge: Veterinary Medicine entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/veterinary-medicine-vetmb"
+    }
+   },
+   "tests": [
+    "esat"
+   ],
+   "activities": [
+    {
+     "k": "shadow",
+     "t": "Work at a vet clinic",
+     "d": "Pet clinics are a start; vet schools also like time with farm animals or horses.",
+     "yr": 11,
+     "m": 6
+    },
+    {
+     "k": "volunteer",
+     "t": "Help at an animal shelter, farm or stable",
+     "d": "Regular, hands-on and long-term.",
+     "yr": 11,
+     "m": 9
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the ESAT if you apply to Cambridge",
+     "d": "Cambridge uses it for Veterinary Medicine; most other vet schools do not.",
+     "yr": 12,
+     "m": 6
+    },
+    {
+     "k": "read",
+     "t": "Read about biology and evolution",
+     "d": "One good book you can discuss.",
+     "yr": 11,
+     "m": 3
+    }
+   ],
+   "books": [
+    "selfish-gene",
+    "power-sex-suicide"
+   ],
+   "camps": [
+    "NUS Science Summer Camp"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Vet: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/vet"
+    },
+    {
+     "kind": "read",
+     "name": "Veterinarians (US)",
+     "url": "https://www.bls.gov/ooh/healthcare/veterinarians.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Veterinarians: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=29113100"
+    }
+   ]
+  },
+  {
+   "id": "software-developer",
+   "name": "Software developer",
+   "cluster": "tech",
+   "icon": "💻",
+   "what": "Software developers design, build and test the apps, websites and systems people use every day. They turn a problem into a plan, write code in a team, then keep improving it after it is released.",
+   "day": [
+    "Plan a feature with designers and users",
+    "Write and review code",
+    "Find and fix bugs"
+   ],
+   "skills": [
+    "Logical problem-solving",
+    "Programming",
+    "Maths",
+    "Working in a team",
+    "Learning new tools quickly",
+    "Explaining technical ideas"
+   ],
+   "path": "Usually a computer science or related degree. Some people join through apprenticeships or by building a strong portfolio.",
+   "pay": {
+    "uk": {
+     "lo": 30000,
+     "hi": 75000,
+     "label": "Software developer",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/software-developer"
+    },
+    "us": {
+     "mid": 133080,
+     "label": "Software developers",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+    },
+    "au": {
+     "wk": 2537,
+     "label": "Software and applications programmers",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2613-software-and-applications-programmers"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Maths"
+    ],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Further Maths",
+     "Computer Science",
+     "Physics"
+    ],
+    "igcse": [
+     "Maths",
+     "Computer Science",
+     "Physics",
+     "English"
+    ],
+    "ib": "HL Maths: Analysis and Approaches. HL Computer Science or Physics helps.",
+    "note": "Cambridge requires Further Maths if your school offers it.",
+    "src": {
+     "name": "Cambridge: Computer Science entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/computer-science"
+    }
+   },
+   "tests": [
+    "tmua"
+   ],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Build and publish your own app or website",
+     "d": "Something real that solves a problem for your school or family. Put the code online.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "course",
+     "t": "Take a short coding course",
+     "d": "Free online courses are fine; finish one and build something with it.",
+     "yr": 10,
+     "m": 6
+    },
+    {
+     "k": "comp",
+     "t": "Join a hackathon or coding challenge",
+     "d": "Ask your computing teacher which ones your school enters.",
+     "yr": 11,
+     "m": 9
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the TMUA",
+     "d": "Some universities, including Cambridge, use it for computer science.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "hello-world",
+    "hidden-figures",
+    "conscious-machines"
+   ],
+   "camps": [
+    "Stanford Pre-Collegiate Summer Institutes",
+    "UCL Pre-University Online Course"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Software developer: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/software-developer"
+    },
+    {
+     "kind": "read",
+     "name": "Software developers (US)",
+     "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Software developers: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=15125200"
+    }
+   ]
+  },
+  {
+   "id": "data-scientist",
+   "name": "Data scientist",
+   "cluster": "tech",
+   "icon": "📊",
+   "what": "Data scientists use statistics, programming and machine learning to find patterns in large amounts of data, then explain what the patterns mean so that a business, hospital or government can make better decisions.",
+   "day": [
+    "Clean and organise messy data",
+    "Build models and test whether they work",
+    "Turn results into charts and clear advice"
+   ],
+   "skills": [
+    "Statistics and maths",
+    "Programming",
+    "Curiosity and asking good questions",
+    "Explaining numbers to non-experts",
+    "Careful checking"
+   ],
+   "path": "A degree in data science, maths, statistics, computer science or a science. Many data scientists also have a master's degree.",
+   "pay": {
+    "uk": {
+     "lo": 32000,
+     "hi": 83000,
+     "label": "Data scientist",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/data-scientist"
+    },
+    "us": {
+     "mid": 112590,
+     "label": "Data scientists",
+     "url": "https://www.bls.gov/ooh/math/data-scientists.htm"
+    },
+    "au": null
+   },
+   "subjects": {
+    "must": [
+     "Maths"
+    ],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Further Maths",
+     "Computer Science",
+     "Economics",
+     "Physics"
+    ],
+    "igcse": [
+     "Maths",
+     "Computer Science",
+     "English"
+    ],
+    "ib": "HL Maths: Analysis and Approaches.",
+    "note": "Warwick expects Further Maths for Data Science.",
+    "src": {
+     "name": "Warwick: BSc Data Science",
+     "url": "https://warwick.ac.uk/study/undergraduate/courses/bsc-data-science/"
+    }
+   },
+   "tests": [
+    "tmua"
+   ],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Analyse a real data set and write it up",
+     "d": "School results, sports stats or public data. Make one clear chart and say what it shows.",
+     "yr": 11,
+     "m": 8
+    },
+    {
+     "k": "course",
+     "t": "Learn Python and statistics online",
+     "d": "Finish one beginner course properly.",
+     "yr": 10,
+     "m": 6
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the TMUA",
+     "d": "Used by several maths-heavy courses.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "hello-world",
+    "chaos",
+    "knew-infinity"
+   ],
+   "camps": [
+    "Stanford Pre-Collegiate Summer Institutes",
+    "Warwick Pre-University Summer School"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Data scientist: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/data-scientist"
+    },
+    {
+     "kind": "read",
+     "name": "Data scientists (US)",
+     "url": "https://www.bls.gov/ooh/math/data-scientists.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Data scientists: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=15205100"
+    }
+   ]
+  },
+  {
+   "id": "civil-engineer",
+   "name": "Civil engineer",
+   "cluster": "build",
+   "icon": "🌉",
+   "what": "Civil engineers plan and look after the things a city needs: roads, bridges, railways, tunnels, water supply and flood defences. They work out how to build safely, on budget and with less harm to the environment.",
+   "day": [
+    "Design structures and check the maths behind them",
+    "Visit sites to solve problems",
+    "Work with architects, builders and the public"
+   ],
+   "skills": [
+    "Maths and physics",
+    "Design and computer modelling",
+    "Solving practical problems",
+    "Managing projects",
+    "Thinking about safety"
+   ],
+   "path": "An engineering degree (often a 4-year MEng), then work towards chartered engineer status.",
+   "pay": {
+    "uk": {
+     "lo": 29000,
+     "hi": 63000,
+     "label": "Civil engineer",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/civil-engineer"
+    },
+    "us": {
+     "mid": 99590,
+     "label": "Civil engineers",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm"
+    },
+    "au": {
+     "wk": 2217,
+     "label": "Civil engineering professionals",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2332-civil-engineering-professionals"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Maths",
+     "Physics"
+    ],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Further Maths",
+     "Chemistry",
+     "Design & Technology"
+    ],
+    "igcse": [
+     "Maths",
+     "Physics",
+     "Chemistry",
+     "English"
+    ],
+    "ib": "HL Maths: Analysis and Approaches and HL Physics.",
+    "note": "Cambridge strongly encourages Further Maths.",
+    "src": {
+     "name": "Cambridge: Engineering entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng"
+    }
+   },
+   "tests": [
+    "esat"
+   ],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Design and build something",
+     "d": "A model bridge, a robot or a school club project. Photograph each step.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "shadow",
+     "t": "Visit an engineering firm or building site",
+     "d": "Ask family friends; even one day helps you write about it.",
+     "yr": 12,
+     "m": 6
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the ESAT",
+     "d": "Cambridge and Imperial use it for engineering.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "to-engineer",
+    "hot-air",
+    "strong-materials",
+    "eng-beginner"
+   ],
+   "camps": [
+    "Warwick Pre-University Summer School",
+    "NUS Science Summer Camp"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Civil engineer: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/civil-engineer"
+    },
+    {
+     "kind": "read",
+     "name": "Civil engineers (US)",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Civil engineers: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=17205100"
+    }
+   ]
+  },
+  {
+   "id": "architect",
+   "name": "Architect",
+   "cluster": "build",
+   "icon": "📐",
+   "what": "Architects design buildings and the spaces around them, from homes to schools and airports. They balance how a place looks, how people will use it, what it costs and how it affects the environment, then guide it through to construction.",
+   "day": [
+    "Sketch ideas and build 3D models",
+    "Meet clients and planners",
+    "Check drawings and visit building sites"
+   ],
+   "skills": [
+    "Drawing and design",
+    "Spatial thinking",
+    "Maths and problem-solving",
+    "Presenting ideas",
+    "Taking criticism and improving"
+   ],
+   "path": "In the UK, about 7 years: a 3-year degree, practical experience, a further 2-year degree and a final qualification.",
+   "pay": {
+    "uk": {
+     "lo": 31000,
+     "hi": 58000,
+     "label": "Architect",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/architect"
+    },
+    "us": {
+     "mid": 96690,
+     "label": "Architects",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/architects.htm"
+    },
+    "au": {
+     "wk": 2308,
+     "label": "Architects and landscape architects",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2321-architects-and-landscape-architects"
+    }
+   },
+   "subjects": {
+    "must": [],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Maths",
+     "Art & Design",
+     "Physics"
+    ],
+    "igcse": [
+     "Art & Design",
+     "Maths",
+     "Physics",
+     "English"
+    ],
+    "ib": "Visual Arts and Maths are useful; Physics helps.",
+    "note": "Most schools ask for a portfolio of drawings and design work.",
+    "src": {
+     "name": "Cambridge: Architecture entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/architecture-ba-hons-march"
+    }
+   },
+   "tests": [],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Start a sketchbook and portfolio",
+     "d": "Draw buildings from life every week. Keep the best 20 pieces.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "course",
+     "t": "Join an architecture summer school",
+     "d": "The Bartlett (UCL) runs one; places go fast.",
+     "yr": 11,
+     "m": 6
+    },
+    {
+     "k": "shadow",
+     "t": "Spend time in an architecture studio",
+     "d": "See how ideas become drawings.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "invention-design",
+    "to-engineer"
+   ],
+   "camps": [
+    "The Bartlett Summer Schools (Architecture)"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Architect: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/architect"
+    },
+    {
+     "kind": "read",
+     "name": "Architects (US)",
+     "url": "https://www.bls.gov/ooh/architecture-and-engineering/architects.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Architects: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=17101100"
+    }
+   ]
+  },
+  {
+   "id": "lawyer",
+   "name": "Lawyer",
+   "cluster": "people",
+   "icon": "⚖️",
+   "what": "Lawyers advise people and organisations on their rights and duties, write and check contracts, and represent clients in disputes. In the UK they are called solicitors or barristers. Areas include business, family, criminal, property and human rights law.",
+   "day": [
+    "Research the law and past cases",
+    "Write clear, careful documents",
+    "Meet clients and negotiate for them"
+   ],
+   "skills": [
+    "Reading closely and fast",
+    "Clear writing and speaking",
+    "Building an argument",
+    "Attention to detail",
+    "Keeping information confidential"
+   ],
+   "path": "In the UK, a law degree (or another degree plus a conversion course), then the SQE exams and two years of work experience to qualify as a solicitor.",
+   "pay": {
+    "uk": {
+     "lo": 30000,
+     "hi": 80000,
+     "label": "Solicitor",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/solicitor"
+    },
+    "us": {
+     "mid": 151160,
+     "label": "Lawyers",
+     "url": "https://www.bls.gov/ooh/legal/lawyers.htm"
+    },
+    "au": {
+     "wk": 2070,
+     "label": "Solicitors",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2713-solicitors"
+    }
+   },
+   "subjects": {
+    "must": [],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "English Literature",
+     "History",
+     "a language",
+     "Maths"
+    ],
+    "igcse": [
+     "English",
+     "History",
+     "a language",
+     "Maths"
+    ],
+    "ib": "No fixed subjects; essay-based HL subjects such as English or History help.",
+    "note": "Law has no required subjects. Pick subjects that build reading, writing and argument.",
+    "src": {
+     "name": "Cambridge: Law entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons"
+    }
+   },
+   "tests": [
+    "lnat"
+   ],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Join debating or Model UN",
+     "d": "Arguing a side you do not agree with is great practice.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "comp",
+     "t": "Enter the John Locke essay prize",
+     "d": "Open worldwide and free. It has a law category.",
+     "yr": 12,
+     "m": 4,
+     "url": "https://johnlockeinstitute.com/essay-competition"
+    },
+    {
+     "k": "shadow",
+     "t": "Spend time at a law firm or court",
+     "d": "Watching a real case teaches a lot.",
+     "yr": 12,
+     "m": 6
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the LNAT",
+     "d": "Many UK law schools use it.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "letters-law",
+    "learning-law"
+   ],
+   "camps": [
+    "Yale Young Global Scholars",
+    "King’s Pre-University Summer School"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Solicitor: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/solicitor"
+    },
+    {
+     "kind": "read",
+     "name": "Lawyers (US)",
+     "url": "https://www.bls.gov/ooh/legal/lawyers.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Lawyers: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=23101100"
+    }
+   ]
+  },
+  {
+   "id": "economist",
+   "name": "Economist",
+   "cluster": "people",
+   "icon": "📈",
+   "what": "Economists study how people, businesses and governments use money and resources. They collect data, build models and forecast things like prices, jobs and growth, then advise banks, companies and governments on policy.",
+   "day": [
+    "Collect and analyse data",
+    "Build models and forecasts",
+    "Write reports and brief decision-makers"
+   ],
+   "skills": [
+    "Maths and statistics",
+    "Critical thinking",
+    "Clear writing",
+    "Following current affairs",
+    "Using data software"
+   ],
+   "path": "An economics degree. Many economist jobs also ask for a master's degree.",
+   "pay": {
+    "uk": {
+     "lo": 28000,
+     "hi": 60000,
+     "label": "Economist",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/economist"
+    },
+    "us": {
+     "mid": 115440,
+     "label": "Economists",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm"
+    },
+    "au": {
+     "wk": 2862,
+     "label": "Economists",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2243-economists"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Maths"
+    ],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Further Maths",
+     "Economics",
+     "History"
+    ],
+    "igcse": [
+     "Maths",
+     "Economics",
+     "English"
+    ],
+    "ib": "HL Maths: Analysis and Approaches; HL Economics helps.",
+    "note": "You do not need Economics at school, but you do need strong Maths.",
+    "src": {
+     "name": "Cambridge: Economics entry requirements",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons"
+    }
+   },
+   "tests": [
+    "tmua"
+   ],
+   "activities": [
+    {
+     "k": "read",
+     "t": "Follow one economic story in the news",
+     "d": "Write a short monthly note on what changed and why.",
+     "yr": 11,
+     "m": 8
+    },
+    {
+     "k": "comp",
+     "t": "Enter the John Locke essay prize",
+     "d": "Open worldwide and free; it has an economics category.",
+     "yr": 12,
+     "m": 4,
+     "url": "https://johnlockeinstitute.com/essay-competition"
+    },
+    {
+     "k": "test",
+     "t": "Prepare for the TMUA",
+     "d": "Cambridge, LSE and others use it for economics.",
+     "yr": 12,
+     "m": 6
+    }
+   ],
+   "books": [
+    "why-nations-fail",
+    "think"
+   ],
+   "camps": [
+    "Warwick Pre-University Summer School",
+    "Harvard Pre-College Program"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Economist: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/economist"
+    },
+    {
+     "kind": "read",
+     "name": "Economists (US)",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Economists: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=19301100"
+    }
+   ]
+  },
+  {
+   "id": "accountant",
+   "name": "Accountant",
+   "cluster": "people",
+   "icon": "🧮",
+   "what": "Accountants keep track of an organisation's money. They prepare accounts, check them for mistakes, plan tax and advise on how to grow or save money. Auditors check that other people's accounts are true and fair.",
+   "day": [
+    "Prepare and check financial records",
+    "Work out tax and budgets",
+    "Advise clients on decisions"
+   ],
+   "skills": [
+    "Working with numbers",
+    "Accuracy",
+    "Honesty and good judgement",
+    "Spreadsheets and software",
+    "Explaining money clearly"
+   ],
+   "path": "A degree (accounting, finance or any subject), then professional exams while working, such as ACCA or ACA.",
+   "pay": {
+    "uk": {
+     "lo": 28000,
+     "hi": 60000,
+     "label": "Private practice accountant",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/private-practice-accountant"
+    },
+    "us": {
+     "mid": 81680,
+     "label": "Accountants and auditors",
+     "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm"
+    },
+    "au": {
+     "wk": 2003,
+     "label": "Accountants",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2211-accountants"
+    }
+   },
+   "subjects": {
+    "must": [
+     "Maths"
+    ],
+    "pick": [],
+    "pickN": 0,
+    "good": [
+     "Economics",
+     "Business",
+     "Accounting"
+    ],
+    "igcse": [
+     "Maths",
+     "Accounting",
+     "Business",
+     "English"
+    ],
+    "ib": "Maths at HL helps for top courses; Economics or Business Management is useful.",
+    "note": "LSE lists Maths as essential for Accounting and Finance.",
+    "src": {
+     "name": "LSE: BSc Accounting and Finance",
+     "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-accounting-and-finance"
+    }
+   },
+   "tests": [],
+   "activities": [
+    {
+     "k": "project",
+     "t": "Run the money for a club or small project",
+     "d": "Keep a simple budget and a clear record. It makes a great example.",
+     "yr": 10,
+     "m": 8
+    },
+    {
+     "k": "shadow",
+     "t": "Spend time in a finance team or accounting firm",
+     "d": "Even a family business counts.",
+     "yr": 12,
+     "m": 6
+    },
+    {
+     "k": "course",
+     "t": "Learn spreadsheets well",
+     "d": "Formulas, charts and pivot tables.",
+     "yr": 11,
+     "m": 6
+    }
+   ],
+   "books": [
+    "why-nations-fail"
+   ],
+   "camps": [
+    "Warwick Pre-University Summer School"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Private practice accountant: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/private-practice-accountant"
+    },
+    {
+     "kind": "read",
+     "name": "Accountants and auditors (US)",
+     "url": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Accountants and auditors: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=13201100"
+    }
+   ]
+  },
+  {
+   "id": "psychologist",
+   "name": "Psychologist",
+   "cluster": "people",
+   "icon": "🧠",
+   "what": "Psychologists study how people think, feel and behave. Clinical psychologists help people with mental health problems through assessment and talking therapies. Others work in schools, sport, business or research.",
+   "day": [
+    "Listen to and assess clients",
+    "Plan and deliver therapy",
+    "Use research to decide what works"
+   ],
+   "skills": [
+    "Listening and empathy",
+    "Understanding research and statistics",
+    "Patience",
+    "Keeping professional boundaries",
+    "Clear writing"
+   ],
+   "path": "A psychology degree, then experience and, for clinical psychology in the UK, a 3-year doctorate.",
+   "pay": {
+    "uk": {
+     "lo": 49000,
+     "hi": 65000,
+     "label": "Clinical psychologist",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/clinical-psychologist"
+    },
+    "us": {
+     "mid": 94310,
+     "label": "Psychologists",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm"
+    },
+    "au": {
+     "wk": 2204,
+     "label": "Psychologists and psychotherapists",
+     "url": "https://www.jobsandskills.gov.au/data/occupation-and-industry-profiles/occupations-anzsco/2723-psychologists-and-psychotherapists"
+    }
+   },
+   "subjects": {
+    "pick": [
+     "Maths",
+     "Biology",
+     "Chemistry",
+     "Physics",
+     "Computer Science"
+    ],
+    "pickN": 1,
+    "must": [],
+    "good": [
+     "Psychology"
+    ],
+    "igcse": [
+     "Biology",
+     "Maths",
+     "English"
+    ],
+    "ib": "At least one HL science or Maths; Psychology is useful.",
+    "note": "Cambridge asks for at least one science or maths subject.",
+    "src": {
+     "name": "Cambridge: Psychological and Behavioural Sciences",
+     "url": "https://www.undergraduate.study.cam.ac.uk/courses/psychological-behavioural-sciences-ba-hons"
+    }
+   },
+   "tests": [],
+   "activities": [
+    {
+     "k": "volunteer",
+     "t": "Volunteer with a support service",
+     "d": "Peer mentoring at school, a helpline or a charity.",
+     "yr": 11,
+     "m": 9
+    },
+    {
+     "k": "comp",
+     "t": "Enter the John Locke essay prize",
+     "d": "Open worldwide and free; it has a psychology category.",
+     "yr": 12,
+     "m": 4,
+     "url": "https://johnlockeinstitute.com/essay-competition"
+    },
+    {
+     "k": "project",
+     "t": "Run a small survey and analyse it",
+     "d": "Ask a clear question, get permission and report what you find.",
+     "yr": 12,
+     "m": 9
+    }
+   ],
+   "books": [
+    "mistook-wife",
+    "mind-works",
+    "bad-science"
+   ],
+   "camps": [
+    "Harvard Pre-College Program",
+    "Yale Young Global Scholars"
+   ],
+   "links": [
+    {
+     "kind": "read",
+     "name": "Clinical psychologist: job profile (UK)",
+     "url": "https://nationalcareers.service.gov.uk/job-profiles/clinical-psychologist"
+    },
+    {
+     "kind": "read",
+     "name": "Psychologists (US)",
+     "url": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm"
+    },
+    {
+     "kind": "video",
+     "name": "Clinical and counselling psychologists: career video",
+     "url": "https://www.careeronestop.org/Videos/careeronestop-videos.aspx?videocode=19303300"
+    }
+   ]
+  }
+ ]
+}
