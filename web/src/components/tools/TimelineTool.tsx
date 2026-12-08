@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { downloadIcs } from "@/lib/ics";
-import { activeProfile, useToday, useUserState, type TlEvent, type TlKind, type Timeline, type TlView } from "@/lib/store";
+import { activeProfile, updateTool, useToday, useUserState, type TlEvent, type TlKind, type Timeline, type TlView } from "@/lib/store";
 import { blockColor, buildTimeline, evLen, ICONS, isPast, kindLook, lanes, monthKey, MONTHS, PALETTE, TEMPLATES, upcoming, yearFromProfile, KIND } from "@/lib/timeline";
 import { newId } from "@/lib/week";
 import { changed, officialDates, toBlock, withBlocks } from "@/lib/official";
 import { OfficialDates } from "./OfficialDates";
+import { NoteItem, SharePlan } from "../family/Family";
 
 const YEARS = [7, 8, 9, 10, 11, 12, 13];
 const KINDS = (Object.keys(KIND) as TlKind[]).filter((k) => k !== "school");
@@ -112,6 +113,8 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = dlg.current; if (!d) return; if (edit && !d.open) d.showModal(); if (!edit && d.open) d.close(); }, [edit]);
   useEffect(() => { const d = offDlg.current; if (!d) return; if (off && !d.open) d.showModal(); if (!off && d.open) d.close(); }, [off]);
+  const editId = edit?.id;
+  useEffect(() => { if (editId && (state.tools.parentNotes ?? []).some((n) => n.ev === editId && !n.seen)) updateTool("parentNotes", (v) => (v ?? []).map((n) => (n.ev === editId ? { ...n, seen: true } : n))); }, [editId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (!fresh) return; const t = setTimeout(() => setFresh(""), 900); return () => clearTimeout(t); }, [fresh]);
   if (!tl || setup) return <Setup today={today} initial={setup ? tl : undefined} onDone={() => setSetup(false)} />;
 
@@ -125,6 +128,9 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
   const shown = (e: TlEvent): TlEvent => (drag?.id === e.id ? { ...e, y: drag.y, m: drag.m, len: drag.len } : e);
   const visible = (e: TlEvent) => e.kind === "school" || (!(view.hide ?? []).includes(e.kind) && !(view.hideDone && e.done));
   const next = upcoming(tl, today, 3);
+  const pNotes = state.tools.parentNotes ?? [];
+  const notesFor = (id: string) => pNotes.filter((n) => n.ev === id);
+  const badge = (id: string) => { const ns = notesFor(id); return ns.length ? <span className={`tlbn${ns.some((n) => !n.seen) ? " new" : ""}`} aria-label={`${ns.length} note${ns.length > 1 ? "s" : ""} from parents`}>{ns.find((n) => n.r)?.r ?? "💬"}</span> : null; };
   const moved = changed(tl, officialDates());
   const addOfficial = (blocks: TlEvent[]) => {
     const { timeline, added } = withBlocks(tl, blocks, { kid, today });
@@ -197,6 +203,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
         {e.icon && <span className="tlbi" aria-hidden="true">{e.icon}</span>}
         <span className="tlbt">{e.title}</span>
         {e.done && <svg className="tlbok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>}
+        {badge(e.id)}
         {!school && <span className="tlbr" aria-hidden="true" onPointerDown={(p) => onDown(p, raw, "size")} onClick={(c) => c.stopPropagation()} />}
       </div>
     );
@@ -214,6 +221,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
           <button className="pri" onClick={() => addAt(cy, cm)}>+ Add a block</button>
           <button className="ghost" onClick={() => setOff(true)}>📌 Official dates</button>
           <button className={`ghost tlcbtn${custom ? " on" : ""}`} aria-expanded={custom} onClick={() => setCustom(!custom)}>🎨 Customise</button>
+          <SharePlan serverToday={serverToday} />
           <button className="ghost" onClick={exportCal}>Add to calendar</button>
           <button className="ghost" onClick={() => window.print()}>Print or save PDF</button>
           <button className="mini" onClick={() => setSetup(true)}>Start again</button>
@@ -267,6 +275,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
                   <span className="mo">{span(e)}</span>
                   <span className="tt">{e.icon ? `${e.icon} ` : ""}{e.title}{e.ref ? <span className="tloff" title="Official date"> 📌</span> : null}</span>
                 </button>
+                {badge(e.id)}
                 {e.kind !== "school" && <button className="tldone" aria-pressed={!!e.done} aria-label={`${e.title}: ${e.done ? "mark not done" : "mark done"}`} onClick={() => put({ ...e, done: !e.done })}>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
                 </button>}
@@ -308,6 +317,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
             <label>Type<select value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value as TlKind })}>{(Object.keys(KIND) as TlKind[]).map((k) => <option key={k} value={k}>{kindLook(view, k).name}</option>)}</select></label>
             <div className="tlfield"><span>Colour</span><Swatches label="Block colour" value={edit.color} auto={kindLook(view, edit.kind).c} onPick={(c) => setEdit({ ...edit, color: c || undefined })} /></div>
             <label>Note<textarea rows={2} value={edit.note ?? ""} maxLength={200} onChange={(e) => setEdit({ ...edit, note: e.target.value || undefined })} placeholder="Optional: details, links, who to ask" /></label>
+            {!edit.isNew && notesFor(edit.id).length > 0 && <div className="tlfield"><span>From your parents</span><ul className="fnotes">{notesFor(edit.id).map((n) => <NoteItem key={n.id} n={n} title={false} />)}</ul></div>}
             {!edit.isNew && <label className="cbx"><input type="checkbox" checked={!!edit.done} onChange={(e) => setEdit({ ...edit, done: e.target.checked })} /> Done</label>}
             <div className="row">
               <button className="pri" type="submit" disabled={!edit.title.trim()}>Save</button>

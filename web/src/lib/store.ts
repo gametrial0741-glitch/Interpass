@@ -55,8 +55,11 @@ export interface ToolsState {
   reading?: Record<string, "want" | "read">; // reading list book id -> shelf
   careers?: string[];               // career ids the student is interested in
   quiz?: { a: (number | null)[]; at: string }; // career quiz answers 0–4 per question
+  parentNotes?: ParentNote[];       // 👍 and comments sent back by parents
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
+/** A note from a parent: on one timeline block (ev) or a general message. r = reaction emoji, t = text. */
+export interface ParentNote { id: string; from: string; at: string; ev?: string; title?: string; r?: string; t?: string; seen?: boolean }
 /** Monthly budget for a student abroad. Amounts are in the country's currency. */
 export interface Money {
   k: string;
@@ -123,6 +126,24 @@ export function useUserState() {
 /** Update one tool field from its latest saved value (safe inside timeouts). */
 export function updateTool<K extends keyof ToolsState>(k: K, f: (v: ToolsState[K]) => ToolsState[K]) {
   const s = load(); save({ ...s, tools: { ...s.tools, [k]: f(s.tools[k]) } });
+}
+/** Update one tool field for any child, active or not. */
+export function updateToolFor<K extends keyof ToolsState>(id: string, k: K, f: (v: ToolsState[K]) => ToolsState[K]) {
+  const s = load();
+  if (id === s.active) return updateTool(k, f);
+  const cur = s.toolsBy[id] ?? {};
+  save({ ...s, toolsBy: { ...s.toolsBy, [id]: { ...cur, [k]: f(cur[k]) } } });
+}
+/** Adds parents' notes to a child's page, replacing earlier copies of the same note. Returns how many are new. */
+export function addParentNotes(id: string, notes: ParentNote[]) {
+  let fresh = 0;
+  updateToolFor(id, "parentNotes", (v) => {
+    const old = v ?? [], ids = new Set(notes.map((n) => n.id));
+    const same = (n: ParentNote) => old.find((o) => o.id === n.id && o.r === n.r && o.t === n.t);
+    fresh = notes.filter((n) => !same(n)).length;
+    return [...old.filter((o) => !ids.has(o.id)), ...notes.map((n) => same(n) ?? n)].slice(-200);
+  });
+  return fresh;
 }
 /** The active child's profile, or null. */
 export function activeProfile(s: UserState) {

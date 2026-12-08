@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { MyCareers } from "@/components/careers/Careers";
+import { FamilyCard } from "@/components/family/Family";
 import { useEffect, useState } from "react";
 import { daysBetween, fmtDate } from "@/lib/dates";
 import { dailyIcs, downloadText } from "@/lib/ics";
@@ -171,6 +172,7 @@ export function StudentHome({ serverToday }: { serverToday: string }) {
           </ul>
         </div>
         <div className="sside">
+          <FamilyCard serverToday={serverToday} />
           <Reminders />
           <DailyReminder today={today} open={open} />
           <CheckIn day={today} today={today} />
