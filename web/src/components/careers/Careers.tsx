@@ -182,6 +182,7 @@ export function MyCareers() {
       <h2 style={{ fontSize: 20 }}>Careers I like</h2>
       {list.length ? <p style={{ margin: 0 }}>{list.map((c) => `${c.icon} ${c.name}`).join(" · ")}</p> : <p className="note" style={{ margin: 0 }}>Not picked yet. Explore careers to see which subjects and activities suit them.</p>}
       <Link className="lnk" href={list.length ? "/careers#plan" : "/careers"}>{list.length ? "See my subject and activity plan →" : "Explore careers →"}</Link>
+      {!list.length && <Link className="lnk" href="/careers/quiz">Take the career quiz →</Link>}
     </div>
   );
 }

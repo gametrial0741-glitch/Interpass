@@ -30,7 +30,7 @@ export interface Task { id: string; title: string; date: string; time?: string; 
 /** One mark on the plan-to-university timeline. m = month 0–11. */
 export type TlKind = "school" | "exam" | "apply" | "test" | "activity" | "reading" | "other";
 /** len = months the block covers (1 if missing); color = palette key overriding the type colour; icon = one emoji. */
-export interface TlEvent { id: string; y: number; m: number; title: string; kind: TlKind; note?: string; done?: boolean; len?: number; color?: string; icon?: string }
+export interface TlEvent { id: string; y: number; m: number; title: string; kind: TlKind; note?: string; done?: boolean; len?: number; color?: string; icon?: string; day?: number; ref?: string } // day = exact day of month; ref = official date it came from
 /** How the timeline looks. Every field is optional so older saved timelines still work. */
 export interface TlView { style?: "soft" | "bold" | "outline"; size?: "compact" | "roomy"; goals?: boolean; hide?: TlKind[]; hideDone?: boolean; kinds?: Partial<Record<TlKind, { name?: string; color?: string }>>; rows?: Record<string, string> }
 export interface Timeline { title: string; route: string; yearNow: number; start: number; end: number; events: TlEvent[]; goals: Record<string, string>; view?: TlView }
@@ -54,6 +54,7 @@ export interface ToolsState {
   remind?: { time: string; notify: boolean }; // daily reminder time (Thai time)
   reading?: Record<string, "want" | "read">; // reading list book id -> shelf
   careers?: string[];               // career ids the student is interested in
+  quiz?: { a: (number | null)[]; at: string }; // career quiz answers 0–4 per question
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
 /** Monthly budget for a student abroad. Amounts are in the country's currency. */

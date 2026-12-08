@@ -4,11 +4,13 @@ import { downloadIcs } from "@/lib/ics";
 import { activeProfile, useToday, useUserState, type TlEvent, type TlKind, type Timeline, type TlView } from "@/lib/store";
 import { blockColor, buildTimeline, evLen, ICONS, isPast, kindLook, lanes, monthKey, MONTHS, PALETTE, TEMPLATES, upcoming, yearFromProfile, KIND } from "@/lib/timeline";
 import { newId } from "@/lib/week";
+import { changed, officialDates, toBlock, withBlocks } from "@/lib/official";
+import { OfficialDates } from "./OfficialDates";
 
 const YEARS = [7, 8, 9, 10, 11, 12, 13];
 const KINDS = (Object.keys(KIND) as TlKind[]).filter((k) => k !== "school");
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const span = (e: { m: number; len?: number }) => { const l = evLen(e); return l > 1 ? `${MONTHS[e.m]}–${MONTHS[e.m + l - 1]}` : MONTHS[e.m]; };
+const span = (e: { m: number; len?: number; day?: number }) => { const l = evLen(e); return l > 1 ? `${MONTHS[e.m]}–${MONTHS[e.m + l - 1]}` : `${e.day ? `${e.day} ` : ""}${MONTHS[e.m]}`; };
 
 function Setup({ today, initial, onDone }: { today: string; initial?: Timeline; onDone: () => void }) {
   const { state, setTool } = useUserState();
@@ -102,11 +104,14 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
   const tl = state.tools.timeline, kid = activeProfile(state);
   const [setup, setSetup] = useState(false);
   const [custom, setCustom] = useState(false);
+  const [off, setOff] = useState(false);
+  const offDlg = useRef<HTMLDialogElement>(null);
   const [edit, setEdit] = useState<Draft | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const [fresh, setFresh] = useState("");
   const dlg = useRef<HTMLDialogElement>(null);
   useEffect(() => { const d = dlg.current; if (!d) return; if (edit && !d.open) d.showModal(); if (!edit && d.open) d.close(); }, [edit]);
+  useEffect(() => { const d = offDlg.current; if (!d) return; if (off && !d.open) d.showModal(); if (!off && d.open) d.close(); }, [off]);
   useEffect(() => { if (!fresh) return; const t = setTimeout(() => setFresh(""), 900); return () => clearTimeout(t); }, [fresh]);
   if (!tl || setup) return <Setup today={today} initial={setup ? tl : undefined} onDone={() => setSetup(false)} />;
 
@@ -120,6 +125,17 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
   const shown = (e: TlEvent): TlEvent => (drag?.id === e.id ? { ...e, y: drag.y, m: drag.m, len: drag.len } : e);
   const visible = (e: TlEvent) => e.kind === "school" || (!(view.hide ?? []).includes(e.kind) && !(view.hideDone && e.done));
   const next = upcoming(tl, today, 3);
+  const moved = changed(tl, officialDates());
+  const addOfficial = (blocks: TlEvent[]) => {
+    const { timeline, added } = withBlocks(tl, blocks, { kid, today });
+    setTool("timeline", timeline); setOff(false);
+    if (added) setFresh(blocks[0]?.id ?? "");
+  };
+  const updateOfficial = (pairs: { e: TlEvent; d: Parameters<typeof toBlock>[0] }[]) => {
+    const upd = new Map(pairs.map(({ e, d }) => { const b = toBlock(d); return [e.id, { ...e, y: b.y, m: b.m, day: b.day, len: b.len, note: b.note }]; }));
+    const events = tl.events.map((e) => upd.get(e.id) ?? e), ys = events.map((e) => e.y);
+    save({ events, start: Math.min(tl.start, ...ys), end: Math.max(tl.end, ...ys) });
+  };
   const laneH = view.size === "roomy" ? 50 : 34;
   // The school year a calendar row starts in, e.g. "Y10 → Y11": Jan–Aug of row y is one year, Sep–Dec the next.
   const schoolYr = (y: number) => (tl.yearNow ? tl.yearNow + (y - (cm >= 8 ? cy + 1 : cy)) : 0);
@@ -165,7 +181,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
     requestAnimationFrame(() => (document.querySelector(`[data-ev="${e.id}"]`) as HTMLElement | null)?.focus());
   };
   const exportCal = () => downloadIcs(tl.events.filter((e) => e.kind !== "school" && !isPast(e, today)).map((e) => ({
-    uid: `tl-${e.id}`, date: `${e.y}-${String(e.m + 1).padStart(2, "0")}-01`, title: `${e.icon ? `${e.icon} ` : ""}${e.title}`,
+    uid: `tl-${e.id}`, date: `${e.y}-${String(e.m + 1).padStart(2, "0")}-${String(e.day ?? 1).padStart(2, "0")}`, title: `${e.icon ? `${e.icon} ` : ""}${e.title}`,
     desc: `${kindLook(view, e.kind).name}${evLen(e) > 1 ? ` · ${span(e)} ${e.y}` : ""} · from your InterPass timeline${e.note ? `\n${e.note}` : ""}`,
   })), tl.title, "interpass-timeline.ics");
 
@@ -174,9 +190,9 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
     const style = { left: `${(e.m / 12) * 100}%`, width: school ? undefined : `calc(${(len / 12) * 100}% - 4px)`, top: school ? 0 : 26 + lane * laneH, "--c": blockColor(view, e), "--i": Math.min(i, 14) } as React.CSSProperties;
     return (
       <div key={e.id} data-ev={e.id} role="button" tabIndex={0}
-        className={`tlb${school ? " sch" : ""}${e.done ? " done" : ""}${isPast({ y: e.y, m: e.m + len - 1 }, today) ? " past" : ""}${dragging ? ` drag ${drag.mode}` : ""}${fresh === e.id ? " fresh" : ""}`}
+        className={`tlb${school ? " sch" : ""}${e.ref ? " off" : ""}${e.done ? " done" : ""}${isPast({ y: e.y, m: e.m + len - 1 }, today) ? " past" : ""}${dragging ? ` drag ${drag.mode}` : ""}${fresh === e.id ? " fresh" : ""}`}
         style={style} onPointerDown={(p) => onDown(p, raw, "move")} onClick={(c) => c.stopPropagation()} onKeyDown={(k) => onKey(k, raw)}
-        title={`${e.title} · ${span(e)} ${e.y}${e.note ? `\n${e.note}` : ""}`}
+        title={`${e.ref ? "📌 Official date · " : ""}${e.title} · ${span(e)} ${e.y}${e.note ? `\n${e.note}` : ""}`}
         aria-label={`${e.title}, ${span(e)} ${e.y}, ${kindLook(view, e.kind).name}${e.done ? ", done" : ""}. Enter to edit. Arrow keys move it${school ? "" : "; Shift and left or right changes its length"}.`}>
         {e.icon && <span className="tlbi" aria-hidden="true">{e.icon}</span>}
         <span className="tlbt">{e.title}</span>
@@ -196,6 +212,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
         </div>
         <div className="row">
           <button className="pri" onClick={() => addAt(cy, cm)}>+ Add a block</button>
+          <button className="ghost" onClick={() => setOff(true)}>📌 Official dates</button>
           <button className={`ghost tlcbtn${custom ? " on" : ""}`} aria-expanded={custom} onClick={() => setCustom(!custom)}>🎨 Customise</button>
           <button className="ghost" onClick={exportCal}>Add to calendar</button>
           <button className="ghost" onClick={() => window.print()}>Print or save PDF</button>
@@ -207,6 +224,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
             <li key={k}><button aria-pressed={!off} style={{ "--c": l.c } as React.CSSProperties} onClick={() => setView({ hide: off ? (view.hide ?? []).filter((x) => x !== k) : [...(view.hide ?? []), k] })}><i aria-hidden="true" />{l.name}</button></li>
           ); })}
         </ul>
+        {moved.length > 0 && <p className="tlmoved" role="status">📌 {moved.length} official date{moved.length > 1 ? "s have" : " has"} changed since you added {moved.length > 1 ? "them" : "it"}. <button className="mini" onClick={() => setOff(true)}>Review</button></p>}
         {next.length > 0 && <p className="tlnext"><b>Coming up:</b> {next.map((e) => `${e.icon ? `${e.icon} ` : ""}${e.title} (${MONTHS[e.m]}${e.y !== cy ? ` ${e.y}` : ""})`).join(" · ")}</p>}
       </div>
 
@@ -247,7 +265,7 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
               <li key={e.id} className={`tlcard${e.kind === "school" ? " sch" : ""}${e.done ? " done" : ""}${isPast(e, today) ? " past" : ""}${fresh === e.id ? " fresh" : ""}`} style={{ "--c": blockColor(view, e), "--i": Math.min(i, 14) } as React.CSSProperties}>
                 <button className="tlcard-b" onClick={() => setEdit({ ...e })}>
                   <span className="mo">{span(e)}</span>
-                  <span className="tt">{e.icon ? `${e.icon} ` : ""}{e.title}</span>
+                  <span className="tt">{e.icon ? `${e.icon} ` : ""}{e.title}{e.ref ? <span className="tloff" title="Official date"> 📌</span> : null}</span>
                 </button>
                 {e.kind !== "school" && <button className="tldone" aria-pressed={!!e.done} aria-label={`${e.title}: ${e.done ? "mark not done" : "mark done"}`} onClick={() => put({ ...e, done: !e.done })}>
                   <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
@@ -265,6 +283,10 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
         <span className="note">Drag a block to move it, pull its right edge to make it longer. Click an empty spot to add one. With the keyboard: arrows move, Shift + arrows change length. Saved on this device for {kid ? kid.name : "this student"}.</span>
       </div>
 
+      <dialog ref={offDlg} className="tldlg offdlg" onClose={() => setOff(false)} aria-label="Official dates">
+        {off && <OfficialDates tl={tl} kid={kid} careers={state.tools.careers ?? []} today={today} onAdd={addOfficial} onUpdate={updateOfficial} onClose={() => setOff(false)} />}
+      </dialog>
+
       <dialog ref={dlg} className="tldlg" onClose={() => setEdit(null)} aria-label={edit?.isNew ? "Add a block" : "Edit block"}>
         {edit && (
           <form method="dialog" className="form" onSubmit={(e) => { e.preventDefault(); if (!edit.title.trim()) return; const { isNew: _n, ...ev } = edit; void _n; put({ ...ev, title: ev.title.trim() }); setEdit(null); }}>
@@ -278,8 +300,9 @@ export function TimelineTool({ serverToday }: { serverToday: string }) {
               {ICONS.map((ic) => <button key={ic} type="button" role="radio" aria-checked={edit.icon === ic} onClick={() => setEdit({ ...edit, icon: ic })}>{ic}</button>)}
             </div>
             <div className="row" style={{ gap: 10 }}>
-              <label style={{ flex: 1 }}>From<select value={edit.m} onChange={(e) => { const m = Number(e.target.value); setEdit({ ...edit, m, len: Math.min(evLen(edit), 12 - m) }); }}>{MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}</select></label>
-              {edit.kind !== "school" && <label style={{ flex: 1 }}>For<select value={evLen(edit)} onChange={(e) => setEdit({ ...edit, len: Number(e.target.value) })}>{Array.from({ length: 12 - edit.m }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} month{n > 1 ? "s" : ""}</option>)}</select></label>}
+              {evLen(edit) === 1 && edit.kind !== "school" && <label style={{ flex: "0 0 84px" }}>Day<select value={edit.day ?? 0} onChange={(e) => setEdit({ ...edit, day: Number(e.target.value) || undefined })}><option value={0}>–</option>{Array.from({ length: 31 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>}
+              <label style={{ flex: 1 }}>{evLen(edit) === 1 ? "Month" : "From"}<select value={edit.m} onChange={(e) => { const m = Number(e.target.value); setEdit({ ...edit, m, len: Math.min(evLen(edit), 12 - m) }); }}>{MONTHS.map((m, i) => <option key={m} value={i}>{m}</option>)}</select></label>
+              {edit.kind !== "school" && <label style={{ flex: 1 }}>For<select value={evLen(edit)} onChange={(e) => { const len = Number(e.target.value); setEdit({ ...edit, len, ...(len > 1 ? { day: undefined } : {}) }); }}>{Array.from({ length: 12 - edit.m }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n} month{n > 1 ? "s" : ""}</option>)}</select></label>}
               <label style={{ flex: 1 }}>Year<select value={edit.y} onChange={(e) => setEdit({ ...edit, y: Number(e.target.value) })}>{years.map((y) => <option key={y}>{y}</option>)}</select></label>
             </div>
             <label>Type<select value={edit.kind} onChange={(e) => setEdit({ ...edit, kind: e.target.value as TlKind })}>{(Object.keys(KIND) as TlKind[]).map((k) => <option key={k} value={k}>{kindLook(view, k).name}</option>)}</select></label>

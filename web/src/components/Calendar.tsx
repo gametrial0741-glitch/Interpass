@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { daysBetween, daysLeft, fmtParts } from "@/lib/dates";
-import { useToday, useUserState } from "@/lib/store";
+import { activeProfile, updateTool, useToday, useUserState } from "@/lib/store";
+import { officialDates, toBlock, withBlocks } from "@/lib/official";
 import { CalButton } from "./CalButton";
 import { DeadlineRing } from "./DeadlineRing";
 import { MonthGrid, monthOf } from "./week/MonthGrid";
@@ -28,6 +29,12 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
   const dots = inFilter.reduce<Record<string, number>>((o, e) => ({ ...o, [e.date]: (o[e.date] ?? 0) + 1 }), {});
   const titles = inFilter.reduce<Record<string, string[]>>((o, e) => ({ ...o, [e.date]: [...(o[e.date] ?? []), e.title] }), {});
   const monthXs = inFilter.filter((e) => (picked ? e.date === picked : e.date.startsWith(m))).sort((a, b) => a.date.localeCompare(b.date));
+  const inTl = (id: number) => (state.tools.timeline?.events ?? []).some((x) => x.ref === `ev:${id}`);
+  const addTl = (id: number) => {
+    const d = officialDates().find((x) => x.ref === `ev:${id}`); if (!d) return;
+    const kid = activeProfile(state);
+    updateTool("timeline", (t) => withBlocks(t, [toBlock(d)], { kid, today }).timeline);
+  };
   const row = (e: CalEvent, i: number) => {
     const [d, mo, y] = fmtParts(e.date), on = state.follows.includes(e.id), pc = windowGone(e, today), n = daysBetween(today, e.date);
     return (
@@ -40,6 +47,7 @@ export function Calendar({ events, filters, serverToday }: { events: CalEvent[];
         <div className="act">
           <span className="row" style={{ gap: 8, flexWrap: "nowrap" }}><DeadlineRing days={n} size={44} /><span className="left">{n < 0 ? "Passed" : daysLeft(n)}</span></span>
           <button className="follow" aria-pressed={on} onClick={() => toggleFollow(e.id)}>{on ? "Following" : "Follow"}</button>
+          {n >= 0 && <button className="follow tladd" aria-pressed={inTl(e.id)} disabled={inTl(e.id)} onClick={() => addTl(e.id)} aria-label={inTl(e.id) ? `${e.title} is on your timeline` : `Add ${e.title} to my timeline`}>{inTl(e.id) ? "📌 On timeline" : "+ Timeline"}</button>}
         </div>
       </div>
     );

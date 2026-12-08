@@ -2,6 +2,7 @@
 import data from "../../../data/careers.json";
 import camps from "../../../data/camps.json";
 import costs from "../../../data/cost-presets.json";
+import quiz from "../../../data/career-quiz.json";
 import type { TlEvent, TlKind, Timeline } from "./store";
 import { buildTimeline, monthKey } from "./timeline";
 import { newId } from "./week";
@@ -88,3 +89,26 @@ export function actPassed(a: { yr: number; m: number }, yearNow: number, today: 
   const y = (cm >= 8 ? cy : cy - 1) + (a.yr - yearNow) + (a.m < 8 ? 1 : 0);
   return y * 12 + a.m < cy * 12 + cm;
 }
+
+// ---- Career quiz: answers 0–4 per question → a score per interest → a match per career.
+export const QUIZ = quiz;
+type Dim = keyof typeof quiz.dims;
+/** Average answer for each interest, from −2 (dislike) to 2 (love). Interests with no answer are left out. */
+export function quizDims(a: (number | null)[]) {
+  const sum: Record<string, number[]> = {};
+  quiz.questions.forEach((q, i) => { const v = a[i]; if (v == null) return; q.d.forEach((d) => (sum[d] ??= []).push(v - 2)); });
+  return Object.fromEntries(Object.entries(sum).map(([d, v]) => [d, v.reduce((x, y) => x + y, 0) / v.length])) as Partial<Record<Dim, number>>;
+}
+/** Every career with a 0–100 match and the interests that pushed it up most. */
+export function quizMatches(a: (number | null)[]) {
+  const s = quizDims(a);
+  return CAREERS.map((c) => {
+    const w = quiz.weights[c.id as keyof typeof quiz.weights] as Partial<Record<Dim, number>>;
+    const parts = (Object.entries(w) as [Dim, number][]).map(([d, k]) => ({ d, k, v: k * (s[d] ?? 0) }));
+    const total = parts.reduce((x, p) => x + p.k, 0);
+    const pct = Math.round(50 + (50 * parts.reduce((x, p) => x + p.v, 0)) / (2 * total));
+    const why = parts.filter((p) => (s[p.d] ?? 0) > 0.4).sort((x, y) => y.v - x.v).slice(0, 2).map((p) => quiz.dims[p.d]);
+    return { c, pct, why };
+  }).sort((x, y) => y.pct - x.pct);
+}
+export const quizStrengths = (a: (number | null)[]) => (Object.entries(quizDims(a)) as [Dim, number][]).filter(([, v]) => v >= 1).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([d]) => quiz.dims[d]);

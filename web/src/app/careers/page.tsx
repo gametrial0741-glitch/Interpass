@@ -1,4 +1,5 @@
 import { CareerGrid, CareerPlan } from "@/components/careers/Careers";
+import { QuizTeaser } from "@/components/careers/CareerQuiz";
 import { ProfileBar } from "@/components/profile/ProfileBar";
 import { PageShell } from "@/components/SiteNav";
 import { ViewReady } from "@/components/TLink";
@@ -21,6 +22,7 @@ export default function Page() {
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>
         <ProfileBar />
         <ViewReady />
+        <QuizTeaser />
         <CareerGrid />
         <CareerPlan serverToday={todayBangkok()} />
         <details className="panel">

@@ -1,0 +1,51 @@
+{
+  "note": "A starting point to explore, not a test. It matches what you enjoy with what each job involves day to day. Designed by InterPass.",
+  "scale": [["😖", "Not at all"], ["🙁", "Not really"], ["😐", "Not sure"], ["🙂", "Quite a lot"], ["😍", "Love it"]],
+  "dims": {
+    "care": "Helping and caring for people",
+    "sci": "Science and how living things work",
+    "num": "Numbers, maths and data",
+    "tech": "Computers and coding",
+    "build": "Building and fixing things",
+    "design": "Drawing, design and space",
+    "words": "Reading, writing and arguing",
+    "biz": "Money, business and organising",
+    "mind": "How people think and feel",
+    "animal": "Animals and nature",
+    "hands": "Careful, hands-on work"
+  },
+  "questions": [
+    { "q": "Helping a friend who feels unwell or upset", "d": ["care", "mind"] },
+    { "q": "Learning how the human body works", "d": ["sci", "care"] },
+    { "q": "Doing an experiment in the science lab", "d": ["sci"] },
+    { "q": "Solving a hard maths problem", "d": ["num"] },
+    { "q": "Finding a pattern in a big table of numbers", "d": ["num", "tech"] },
+    { "q": "Building an app, game or website", "d": ["tech"] },
+    { "q": "Taking a gadget apart to see how it works", "d": ["build", "hands"] },
+    { "q": "Designing a bridge or tower that won’t fall down", "d": ["build", "num"] },
+    { "q": "Sketching a building or planning a room layout", "d": ["design"] },
+    { "q": "Writing an essay that argues one side", "d": ["words"] },
+    { "q": "Debating, or persuading people to agree with you", "d": ["words", "biz"] },
+    { "q": "Looking after the money for a school club", "d": ["biz", "num"] },
+    { "q": "Working out why people behave the way they do", "d": ["mind"] },
+    { "q": "Looking after animals", "d": ["animal", "care"] },
+    { "q": "Spending a day outdoors on a farm or in nature", "d": ["animal"] },
+    { "q": "Fine, careful work with your hands, like model-making", "d": ["hands", "design"] },
+    { "q": "Following news about prices, jobs and the economy", "d": ["biz", "words"] },
+    { "q": "Explaining something hard so a younger student gets it", "d": ["care", "words"] }
+  ],
+  "weights": {
+    "doctor": { "care": 3, "sci": 3, "mind": 1, "hands": 1, "num": 1 },
+    "dentist": { "care": 2, "sci": 2, "hands": 3, "biz": 1 },
+    "pharmacist": { "sci": 3, "care": 2, "num": 1 },
+    "vet": { "animal": 3, "sci": 3, "hands": 1, "care": 1 },
+    "software-developer": { "tech": 3, "num": 2, "build": 1 },
+    "data-scientist": { "num": 3, "tech": 2, "biz": 1, "sci": 1 },
+    "civil-engineer": { "build": 3, "num": 2, "design": 1, "sci": 1 },
+    "architect": { "design": 3, "build": 2, "num": 1, "hands": 1 },
+    "lawyer": { "words": 3, "biz": 1, "mind": 1 },
+    "economist": { "num": 2, "biz": 3, "words": 1 },
+    "accountant": { "num": 3, "biz": 2 },
+    "psychologist": { "mind": 3, "care": 2, "sci": 1, "words": 1 }
+  }
+}
