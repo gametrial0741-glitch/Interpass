@@ -34,3 +34,24 @@ export function downloadIcs(items: CalItem[], name: string, file = "interpass-de
 
 export const googleCalUrl = (e: CalItem) =>
   "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: e.title, dates: `${ymd(e.date)}/${ymd(nextDay(e.date))}`, details: e.desc ?? "" }).toString();
+
+/** A daily repeating reminder at a Thai time ("19:30"), with an alert when it starts. Thailand has no daylight saving, so UTC = Thai time − 7 h. */
+export function dailyIcs(time: string, title: string, desc: string, url: string, startDate: string) {
+  const [h, m] = time.split(":").map(Number);
+  const d = new Date(`${startDate}T00:00:00Z`); d.setUTCHours(h - 7, m);
+  const t = d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//InterPass//Daily//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", `UID:daily-${startDate}-${time.replace(":", "")}@interpass`, `DTSTAMP:${stamp}`, `DTSTART:${t}`, "DURATION:PT15M", "RRULE:FREQ=DAILY",
+    `SUMMARY:${esc(title)}`, `DESCRIPTION:${esc(desc)}`, `URL:${url}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc(title)}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+export function downloadText(text: string, file: string) {
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: file });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return true;
+  } catch { return false; }
+}

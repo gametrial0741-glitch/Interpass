@@ -12,6 +12,7 @@ import { ThaiTime, type Preset } from "@/components/tools/ThaiTime";
 import { ToolIcon } from "@/components/tools/ToolIcon";
 import { TLink, ViewReady } from "@/components/TLink";
 import { Tracker } from "@/components/tools/Tracker";
+import { TimelineTool } from "@/components/tools/TimelineTool";
 import { MyWeek } from "@/components/week/MyWeek";
 import { getEvents } from "@/lib/content";
 import { todayBangkok } from "@/lib/dates";
@@ -46,6 +47,7 @@ export default async function Page({ params }: { params: Promise<{ tool: string 
   const today = todayBangkok();
   const body = {
     "my-week": <MyWeek serverToday={today} templates={templates} subjects={subjects} events={getEvents()} />,
+    timeline: <TimelineTool serverToday={today} />,
     money: <MoneyAbroad currencies={Object.fromEntries(Object.entries(cost.countries).map(([k, c]) => [k, { cur: c.cur, sym: c.sym, rate: c.rate }])) as Currencies} serverToday={today} />,
     "before-you-fly": <BeforeFly data={fly as FlyData} serverToday={today} />,
     applications: <Tracker templates={templates} serverToday={today} />,

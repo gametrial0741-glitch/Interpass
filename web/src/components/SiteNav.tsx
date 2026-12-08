@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
-export type View = "news" | "tools" | "reading" | "parents" | "explore" | "seniors" | "me";
+export type View = "news" | "tools" | "reading" | "parents" | "explore" | "seniors" | "me" | "my";
 const NAV: [View, string, string][] = [
   ["news", "/", "News"], ["tools", "/tools", "Tools"], ["reading", "/reading", "Reading list"], ["parents", "/parents", "Parents"],
-  ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/profile", "Profile"],
+  ["explore", "/explore", "Camps · Schools · Scholarships"], ["seniors", "/seniors", "Alumni stories"], ["me", "/profile", "Profile"], ["my", "/my", "My page"],
 ];
 
 const Logo = ({ width }: { width?: number }) => (
@@ -18,7 +18,7 @@ export function SiteNav({ current }: { current: View }) {
       <div className="wrap">
         <Link className="brand" href="/" aria-label="InterPass home"><Logo /></Link>
         {NAV.map(([v, href, label]) => (
-          <Link key={v} className="tab" href={href} aria-current={v === current ? "page" : undefined}>{label}</Link>
+          <Link key={v} className={`tab${v === "my" ? " tabmy" : ""}`} href={href} aria-current={v === current ? "page" : undefined}>{label}</Link>
         ))}
         <ThemeToggle />
       </div>

@@ -2,6 +2,7 @@
 import { daysBetween } from "@/lib/dates";
 import { useToday, useUserState } from "@/lib/store";
 import { TOOLS } from "@/lib/tools-meta";
+import { MONTHS, upcoming } from "@/lib/timeline";
 import { weekStats } from "@/lib/week";
 import { ToolIcon } from "./ToolIcon";
 import { TLink } from "../TLink";
@@ -22,6 +23,7 @@ export function ToolsHub({ serverToday, testDeadline }: { serverToday: string; t
   status["my-week"] = wk.of ? `${wk.pct}% of this week done` : "Plan your week";
   if (t.fly) status["before-you-fly"] = `${t.fly.done.length} steps done${t.fly.date ? ` · flight in ${Math.max(0, daysBetween(today, t.fly.date))} days` : ""}`;
   if (t.money) { const m = today.slice(0, 7), mn = t.money; const left = mn.income.reduce((s, x) => s + x.amt, 0) - mn.bills.reduce((s, x) => s + x.amt, 0) - mn.spend.filter((x) => x.date.startsWith(m)).reduce((s, x) => s + x.amt, 0); status.money = `${left < 0 ? "Over budget by" : "Left this month:"} ${Math.abs(Math.round(left)).toLocaleString("en-US")}`; }
+  if (t.timeline) { const nx = upcoming(t.timeline, today, 6)[0]; status.timeline = nx ? `Next: ${nx.title} (${MONTHS[nx.m]} ${nx.y})` : `${t.timeline.events.length} marks`; } else status.timeline = "Make your plan";
   status["daily-question"] = t.daily?.[today] != null ? "Answered today ✓" : "Today’s question is waiting";
   return (
     <div className="thub">

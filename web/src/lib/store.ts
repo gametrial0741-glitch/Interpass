@@ -14,17 +14,23 @@ export interface UserState {
   profiles: ChildProfile[];
   active: string;                    // id of the active profile ("" = none yet)
   toolsBy: Record<string, ToolsState>; // other children's tool data, by profile id
+  signedIn?: string;                 // profile id of the student signed in on /my (this device only)
 }
 /** One child. Kept on this device only; a nickname is enough. */
 export interface ChildProfile {
   id: string; name: string; year: string; curriculum: string; entry: string;
   countries: string[]; subjects: string[]; course: string; ielts?: { o: number; b: number };
+  pin?: string; // SHA-256 of a 4-digit PIN for student sign-in on this device
 }
 /** Saved inputs for /tools, so a student finds their work where they left it. */
 export interface TrackedApp { id: string; tpl: string; name: string; due: string; done: number[] }
 export type Pri = "h" | "m" | "l" | "n";
 /** A to-do on the My week board. kind "rev" counts towards the weekly revision goal; ref = subject or app id. */
 export interface Task { id: string; title: string; date: string; time?: string; pri: Pri; done: boolean; kind: "rev" | "app" | "other"; ref?: string }
+/** One mark on the plan-to-university timeline. m = month 0–11. */
+export type TlKind = "school" | "exam" | "apply" | "test" | "activity" | "reading" | "other";
+export interface TlEvent { id: string; y: number; m: number; title: string; kind: TlKind; note?: string; done?: boolean }
+export interface Timeline { title: string; route: string; yearNow: number; start: number; end: number; events: TlEvent[]; goals: Record<string, string> }
 export interface ToolsState {
   apps?: TrackedApp[];
   daily?: Record<string, number>;   // date -> chosen option
@@ -41,6 +47,8 @@ export interface ToolsState {
   habitLog?: Record<string, string[]>; // habit id -> dates done
   check?: Record<string, { m?: number; e?: number; w?: number }>; // date -> mood 0-4, energy 1-5, water glasses
   money?: Money;
+  timeline?: Timeline;
+  remind?: { time: string; notify: boolean }; // daily reminder time (Thai time)
   reading?: Record<string, "want" | "read">; // reading list book id -> shelf
   grade?: { mode: "al" | "ib"; al: string[]; offer: string; hl: number[]; sl: number[]; core: number; target: number; hlNeed: string };
 }
@@ -130,6 +138,14 @@ export function switchProfile(id: string) {
   delete toolsBy[id];
   save({ ...s, active: id, tools, toolsBy });
 }
+/** Student sign-in on this device: makes the profile active and remembers who is signed in. */
+export function signIn(id: string) { switchProfile(id); const s = load(); save({ ...s, signedIn: id }); }
+export function signOut() { const s = load(); save({ ...s, signedIn: undefined }); }
+export async function hashPin(pin: string) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("interpass:" + pin));
+  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+export function setPin(id: string, pin?: string) { const s = load(); save({ ...s, profiles: s.profiles.map((p) => (p.id === id ? { ...p, pin } : p)) }); }
 export function removeProfile(id: string) {
   const s = load();
   const profiles = s.profiles.filter((p) => p.id !== id);

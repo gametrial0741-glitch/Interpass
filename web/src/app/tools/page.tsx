@@ -7,7 +7,7 @@ import adm from "../../../../data/admissions-tests.json";
 
 export const metadata = {
   title: "Study abroad tools",
-  description: "Free tools for Thai international-school students: application tracker, A-Level and IB grade checker, deadlines in Thai time, admissions test finder, revision planner, a weekly planner, a pre-departure checklist, a budget for students abroad and a daily question.",
+  description: "Free tools for Thai international-school students: a timeline to university, application tracker, A-Level and IB grade checker, deadlines in Thai time, admissions test finder, revision planner, a weekly planner, a pre-departure checklist, a budget for students abroad and a daily question.",
   alternates: { canonical: "/tools" },
 };
 
@@ -17,7 +17,7 @@ export default function Page() {
     <PageShell current="tools">
       <header className="vhead band"><div className="wrap">
         <h1>Study abroad tools</h1>
-        <p>Nine free tools for applying and studying abroad. Your work is saved on this device, separately for each child.</p>
+        <p>Ten free tools for applying and studying abroad. Your work is saved on this device, separately for each child.</p>
       </div></header>
       <section className="band"><div className="wrap" style={{ display: "grid", gap: 20 }}>
         <ProfileBar />

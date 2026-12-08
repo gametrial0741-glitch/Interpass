@@ -1,19 +1,18 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-const read = () => document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+const read = () => document.documentElement.dataset.theme || "light";
 const subscribe = (f: () => void) => {
   const mo = new MutationObserver(f); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const mq = matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener("change", f);
-  return () => { mo.disconnect(); mq.removeEventListener("change", f); };
+  return () => mo.disconnect();
 };
 
-/** Light / dark switch. Remembered on this device; follows the system until first used. */
+/** Light / dark switch. The site is white unless dark is chosen here; remembered on this device. */
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, read, () => "");
   const next = theme === "dark" ? "light" : "dark";
   return (
-    <button className="themebtn" onClick={() => { document.documentElement.dataset.theme = next; try { localStorage.setItem("ip-theme", next); } catch { /* private mode */ } }}
+    <button className="themebtn" onClick={() => { document.documentElement.dataset.theme = next; try { localStorage.setItem("ip-theme-v2", next); } catch { /* private mode */ } }}
       aria-label={theme ? `Switch to ${next} theme` : "Switch theme"} title={theme ? `Switch to ${next} theme` : undefined}>
       <svg viewBox="0 0 24 24" aria-hidden="true">{theme === "dark"
         ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
