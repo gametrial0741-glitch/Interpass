@@ -8,6 +8,7 @@ import { cleanSnap, forgetPlan, pack, REACTIONS, receivePlan, setParentName, sit
 import { useToday, type TlEvent, type TlView } from "@/lib/store";
 import { blockColor, evLen, isPast, kindLook, lanes, monthKey, MONTHS } from "@/lib/timeline";
 import { ShareLinks } from "./Family";
+import { Schedule, type SchedItem } from "../Schedule";
 import { Eyebrow } from "../Eyebrow";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -78,9 +79,26 @@ function PlanView({ e, me, today, fresh }: { e: ParentPlanEntry; me: string; tod
   const blocks = (tl?.events ?? []).filter((x) => x.kind !== "school");
   const notes = Object.entries(e.notes).filter(([, n]) => n.r || n.t);
   const future = blocks.filter((x) => !x.done && !isPast({ y: x.y, m: x.m + evLen(x) - 1 }, today) && !(x.day && evDate(x) < today));
-  const soon = [
-    ...future.filter((x) => monthKey(x) <= nowKey + 3).map((x) => ({ k: x.id, date: evDate(x), exact: !!x.day, title: `${x.icon ? `${x.icon} ` : ""}${x.title}`, ev: x })),
-    ...(s.apps ?? []).filter((a) => a.due >= today && daysBetween(today, a.due) <= 120).map((a) => ({ k: `app:${a.name}:${a.due}`, date: a.due, exact: true, title: `${a.name}: application deadline`, ev: undefined })),
+  const gcal = (k: string, date: string, title: string) => (
+    <a className="schg" href={googleCalUrl({ uid: k, date, title: `${s.name}: ${title}` })} target="_blank" rel="noopener noreferrer" aria-label={`Add ${title} to Google Calendar`} title="Add to Google Calendar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM12 12v6M9 15h6" /></svg>
+    </a>
+  );
+  const soon: SchedItem[] = [
+    ...future.filter((x) => monthKey(x) <= nowKey + 3).map((x): SchedItem => {
+      const n = e.notes[x.id], len = evLen(x);
+      return {
+        k: x.id, date: evDate(x), exact: !!x.day, title: x.title, kind: x.kind, color: blockColor(view, x), emoji: x.icon,
+        sub: [kindLook(view, x.kind).name, len > 1 ? `${span(x)} ${x.y}` : "", x.ref ? "📌 Official date" : ""].filter(Boolean).join(" · "),
+        status: n && (n.r || n.t) ? <>{n.r ?? "💬"} Your note{n.t ? `: ${n.t.slice(0, 50)}${n.t.length > 50 ? "…" : ""}` : ""}</> : undefined,
+        onOpen: () => setOpen(x), openLabel: `${x.title}: react or leave a note`,
+        action: gcal(x.id, evDate(x), x.title),
+      };
+    }),
+    ...(s.apps ?? []).filter((a) => a.due >= today && daysBetween(today, a.due) <= 120).map((a): SchedItem => ({
+      k: `app:${a.name}:${a.due}`, date: a.due, exact: true, title: `${a.name} deadline`, kind: "app", color: "var(--coral)",
+      sub: `Application tracker · ${a.done} step${a.done === 1 ? "" : "s"} done`, action: gcal(`app:${a.name}`, a.due, `${a.name} deadline`),
+    })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   const cal: CalItem[] = [
     ...future.map((x) => ({ uid: `pp-${s.id}-${x.id}`, date: evDate(x), title: `${s.name}: ${x.title}`, desc: `${kindLook(view, x.kind).name}${x.day ? "" : ` · ${span(x)} ${x.y} (no exact day set)`} · from ${s.name}’s InterPass plan${x.note ? `\n${x.note}` : ""}` })),
@@ -105,23 +123,12 @@ function PlanView({ e, me, today, fresh }: { e: ParentPlanEntry; me: string; tod
       </header>
 
       <div className="ppgrid">
-        <section className="panel ppsoon" aria-labelledby="ppsoon">
-          <div className="mwch"><h3 id="ppsoon">Coming up</h3><span className="note">next 3 months</span></div>
-          {soon.length ? <ul className="ppnext">{soon.map((x) => {
-            const d = daysBetween(today, x.date);
-            return (
-              <li key={x.k}>
-                <span className="ppdate"><b>{x.exact ? Number(x.date.slice(8)) : MONTHS[Number(x.date.slice(5, 7)) - 1]}</b>{x.exact ? MONTHS[Number(x.date.slice(5, 7)) - 1] : x.date.slice(0, 4)}</span>
-                <span className="ppt">{x.title}{x.ev && e.notes[x.ev.id]?.r ? <span aria-label="your reaction"> {e.notes[x.ev.id].r}</span> : null}<small>{x.exact ? (d === 0 ? "Today" : d === 1 ? "Tomorrow" : `In ${d} days`) : "Sometime this month"}{x.ev ? ` · ${kindLook(view, x.ev.kind).name}` : ""}</small></span>
-                <a className="ppg" href={googleCalUrl({ uid: x.k, date: x.date, title: `${s.name}: ${x.title}` })} target="_blank" rel="noopener noreferrer" aria-label={`Add ${x.title} to Google Calendar`} title="Add to Google Calendar">+📅</a>
-              </li>
-            );
-          })}</ul> : <p className="note" style={{ margin: 0 }}>Nothing in the next 3 months.</p>}
+        <Schedule eyebrow="Coming up" title="The next 3 months" items={soon} today={today} empty={`Nothing on ${s.name}’s plan in the next 3 months.`}>
           <div className="ppcal">
             <button className="pri" disabled={!cal.length} onClick={() => setCalMsg(downloadIcs(cal, `${s.name}’s plan`, `interpass-${s.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "plan"}.ics`) ? "Calendar file saved. Open it to add the dates." : "Your browser blocked the download.")}>🔔 Add all {cal.length} dates to my calendar</button>
-            <p className="note" style={{ margin: 0 }}>{calMsg || "Your phone calendar will remind you 7 days before and the day before each one. Blocks without an exact day go on the 1st of the month."}</p>
+            <p className="note" style={{ margin: 0 }}>{calMsg || `Your phone calendar will remind you 7 days before and the day before each one. Tap a row to react or leave ${s.name} a note.`}</p>
           </div>
-        </section>
+        </Schedule>
 
         <section className="panel ppside">
           <h3>Careers {s.name} likes</h3>

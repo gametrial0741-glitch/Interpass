@@ -1126,3 +1126,41 @@ footer .btn{background:var(--blue);color:#fff;border-radius:8px}
 .tltitle input{color:var(--ink)}
 .tly{color:var(--coralink)}
 .vhead .eyebrow,.eyebrow{color:var(--coral);margin:0 0 12px;font-size:13px;max-width:none}
+
+/* ---------- Schedule list (Coming up): big date, icon square, title, countdown ---------- */
+.sched{display:grid;align-content:start}
+.schhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.schhead .eyebrow{margin-bottom:6px}.schhead h3{font-size:clamp(22px,2.6vw,28px)}
+.schpill{flex:none;background:var(--sky);color:var(--coralink);font-size:13px;font-weight:600;border-radius:999px;padding:5px 13px;white-space:nowrap}
+.schlist{list-style:none;margin:0;padding:0}
+.schmon{padding:18px 0 2px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.schrow{display:grid;grid-template-columns:78px 46px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);animation:tlIn .4s cubic-bezier(.2,.9,.25,1.1) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+.schd{display:flex;align-items:baseline;gap:6px}
+.schd b{font-size:30px;font-weight:700;line-height:1;color:var(--coralink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.schd b.mo{font-size:22px}
+.schd small{font-size:12px;color:var(--soft)}
+.schi{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,var(--card));color:var(--c)}
+.schi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.schi .emo{font-size:21px;line-height:1}
+.scht{display:grid;gap:2px;align-content:center;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:inherit;min-height:44px}
+button.scht{cursor:pointer}button.scht:hover b{color:var(--coral)}
+.scht b{font-weight:700;font-size:16px;line-height:1.3}
+.scht small{font-size:13px;color:var(--soft);line-height:1.35}
+.scht em{font-style:normal;font-size:13px;font-weight:600;color:var(--ok);line-height:1.35}
+.schr{font-size:15px;color:var(--soft);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.schr.soon{color:var(--coralink);font-weight:700}
+.schg{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--coralink)}
+.schg:hover{border-color:var(--coral)}
+.schg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.schmore{justify-self:start;margin-top:4px}
+.schempty{padding:18px 0;margin:0}
+.sched .ppcal{margin-top:18px}
+.ppside{background:var(--tint);border-color:transparent}
+@media(max-width:560px){
+  .schrow{grid-template-columns:50px 38px minmax(0,1fr) auto;gap:4px 10px}
+  .schd,.schi{grid-row:span 2}.schd{flex-direction:column;align-items:flex-start;gap:3px}.schd b{font-size:26px}.schd b.mo{font-size:19px}
+  .schi{width:38px;height:38px}.schi svg{width:19px;height:19px}
+  .scht{grid-column:3;grid-row:1;min-height:0}.schr{grid-column:3;grid-row:2;text-align:left;font-size:13px}
+  .schg{grid-column:4;grid-row:1/span 2}
+}
+@media print{.schg,.schmore{display:none!important}}
