@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     <main className="adm">
       <header className="adm-top">
         <h1>Posts</h1>
-        <span className={`adm-pill ${mode}`}>{mode === "drive" ? "Saving to Google Drive" : "Saving to repo files (data/posts.json)"}</span>
+        <span className={`adm-pill ${mode}`}>{mode === "supabase" ? "Saving to Supabase" : mode === "drive" ? "Saving to Google Drive" : "Saving to repo files (data/posts.json)"}</span>
         <Link href="/admin/posts/new" className="adm-btn">+ New post</Link>
         <Link href="/" className="adm-link">View site ↗</Link>
         <form action={logout}><button className="adm-link">Log out</button></form>

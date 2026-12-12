@@ -39,7 +39,7 @@ Not yet (needs a backend or a decision):
 
 ## Where to plug in a backend
 
-- `web/src/lib/content.ts` — stories, events, camps (swap for CMS / Supabase)
+- `web/src/lib/content.ts` — stories, events, camps (stories already come from Supabase when it is set up)
 - `web/src/lib/store.ts` — per-user state (swap for `Stamp`, `Follow`, `Saved` tables, brief §5)
 
 ## Admin (`/admin`)
@@ -48,10 +48,11 @@ Post list with **+ New post** (creates a draft; its URL can be changed until it 
 
 - Login: shared password in `ADMIN_PASSWORD` (see `web/.env.example`). Without it the admin is switched off.
 - Storage, chosen automatically:
+  - **Supabase** when `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set: a `posts` table and a public `post-images` bucket (create both with `supabase/schema.sql`). An empty table is filled from `data/posts.json` on the first save. This is the live setup (see `DEPLOY.md`).
   - **Google Drive** when `DRIVE_POSTS_FILE_ID`, `DRIVE_IMAGES_FOLDER_ID` and Google credentials are set: `posts.json` and photos live in Drive. Use this on Vercel (its disk is read-only).
   - **Repo files** otherwise: `data/posts.json` and `data/uploads/`. Commit these after editing.
 - Photos are always served from our domain at `/api/img/<id>`; in Drive mode only image files inside the images folder are served.
-- Saving clears the page cache, so published changes appear on the live site within seconds, with no rebuild.
+- Saving clears the page cache, with no rebuild. On a Node host the change shows within seconds; on Cloudflare (no shared tag cache) pages refresh every 5 minutes, so allow up to 5 minutes.
 
 ### Connecting Google Drive (personal Gmail)
 One-time setup in Google Cloud (about 10 minutes):

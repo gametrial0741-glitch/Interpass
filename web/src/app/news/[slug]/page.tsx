@@ -10,7 +10,7 @@ import { fmtDate, todayBangkok } from "@/lib/dates";
 import { glossify } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/site";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 export const dynamicParams = true; // stories published from /admin appear without a rebuild
 export const generateStaticParams = async () => (await getPosts()).map((p) => ({ slug: p.slug }));
 

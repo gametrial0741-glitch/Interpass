@@ -18,7 +18,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <Link href="/admin" className="adm-link">← All posts</Link>
         <h1>Edit #{post.id}</h1>
       </header>
-      <EditForm post={post} drive={storageMode() === "drive"} countries={opts(CTRY)} cats={opts(CATS)} grades={opts(GRADES)} />
+      <EditForm post={post} store={storageMode()} countries={opts(CTRY)} cats={opts(CATS)} grades={opts(GRADES)} />
     </main>
   );
 }

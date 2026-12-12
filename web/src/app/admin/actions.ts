@@ -101,7 +101,7 @@ export async function savePostAction(_: FormState, fd: FormData): Promise<FormSt
     await savePost(post);
     revalidateTag(POSTS_TAG);
     revalidatePath("/", "layout");
-    return { ok: true, msg: status === "published" ? "Saved. The live site updates within a few seconds." : `Saved as ${status}. It is not on the live site.` };
+    return { ok: true, msg: status === "published" ? "Saved. The live site updates within 5 minutes." : `Saved as ${status}. It is not on the live site.` };
   } catch (e) {
     return { msg: e instanceof Error ? e.message : "Save failed." };
   }

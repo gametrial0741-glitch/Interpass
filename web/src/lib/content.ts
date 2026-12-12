@@ -15,7 +15,7 @@ export { CATS, COUNTRY_KEYS, CTRY, EVENT_FILTERS, GRADES, STAMPS } from "./taxon
 
 /** Cache tag cleared by the admin when a post is saved. */
 export const POSTS_TAG = "posts";
-const published = unstable_cache(async () => (await loadAllPosts()).filter((p) => p.status === "published"), ["published-posts"], { tags: [POSTS_TAG], revalidate: 3600 });
+const published = unstable_cache(async () => (await loadAllPosts()).filter((p) => p.status === "published"), ["published-posts"], { tags: [POSTS_TAG], revalidate: 300 });
 
 export const getPosts = (): Promise<Post[]> => published();
 export const getPost = async (slug: string) => (await published()).find((p) => p.slug === slug);

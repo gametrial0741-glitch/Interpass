@@ -4,7 +4,7 @@ import { HomePage } from "@/components/HomePage";
 import { COUNTRY_KEYS, CTRY } from "@/lib/content";
 import type { Country } from "@/lib/types";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 export const dynamicParams = false;
 export const generateStaticParams = () => COUNTRY_KEYS.map((k) => ({ k }));
 

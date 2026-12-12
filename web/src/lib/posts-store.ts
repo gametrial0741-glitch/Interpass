@@ -1,4 +1,6 @@
 // Where posts and images live. Server-only.
+//  • Supabase mode (SUPABASE_URL + SUPABASE_SECRET_KEY set): posts table and post-images bucket.
+//    An empty table is filled from the bundled data/posts.json on the first save.
 //  • Drive mode (DRIVE_POSTS_FILE_ID etc. set): posts.json and images are in Google Drive.
 //  • Repo mode (default): ../data/posts.json and ../data/uploads/ on disk. Good for local
 //    editing; on a read-only host (Vercel) saving needs Drive mode.
@@ -8,15 +10,18 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import repoPosts from "../../../data/posts.json";
 import * as drive from "./gdrive";
+import * as sb from "./supabase";
 import type { Post } from "./types";
 
 const DATA = path.join(process.cwd(), "..", "data");
 const POSTS_FILE = path.join(DATA, "posts.json");
 export const UPLOAD_DIR = path.join(DATA, "uploads");
 
-export const storageMode = () => (drive.driveConfigured() ? "drive" : "repo") as "drive" | "repo";
+export type StorageMode = "supabase" | "drive" | "repo";
+export const storageMode = (): StorageMode => (sb.supabaseConfigured() ? "supabase" : drive.driveConfigured() ? "drive" : "repo");
 
 export async function loadAllPosts(): Promise<Post[]> {
+  if (storageMode() === "supabase") return (await sb.readPosts()) ?? (repoPosts as Post[]);
   if (storageMode() === "drive") return JSON.parse(await drive.readText(process.env.DRIVE_POSTS_FILE_ID!));
   try {
     return JSON.parse(await fs.readFile(POSTS_FILE, "utf8"));
@@ -25,7 +30,12 @@ export async function loadAllPosts(): Promise<Post[]> {
   }
 }
 
-async function saveAllPosts(posts: Post[]): Promise<void> {
+/** Writes the changed posts (Supabase) or the whole file (Drive/repo). */
+async function saveAllPosts(posts: Post[], changed: Post[]): Promise<void> {
+  if (storageMode() === "supabase") {
+    // First save into an empty table: copy every post across, not just the edited one.
+    return sb.upsertPosts((await sb.readPosts()) === null ? posts : changed);
+  }
   const text = JSON.stringify(posts, null, 1) + "\n";
   if (storageMode() === "drive") return drive.writeText(process.env.DRIVE_POSTS_FILE_ID!, text);
   await fs.writeFile(POSTS_FILE, text, "utf8");
@@ -45,7 +55,7 @@ export async function createPost(draft: Omit<Post, "id" | "slug">, title: string
   for (let n = 2; all.some((p) => p.slug === slug); n++) slug = `${base}-${n}`;
   const post = { ...draft, id: Math.max(0, ...all.map((p) => p.id)) + 1, slug } as Post;
   all.push(post);
-  await saveAllPosts(all);
+  await saveAllPosts(all, [post]);
   return post;
 }
 
@@ -56,7 +66,7 @@ export async function savePost(post: Post): Promise<void> {
   if (i < 0) throw new Error(`Post ${post.id} not found`);
   if (all.some((p) => p.slug === post.slug && p.id !== post.id)) throw new Error(`Another story already uses the URL /news/${post.slug}`);
   all[i] = post;
-  await saveAllPosts(all);
+  await saveAllPosts(all, [post]);
 }
 
 export const IMAGE_TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "image/gif": "gif" };
@@ -69,6 +79,10 @@ export async function putImage(file: File, slug: string): Promise<string> {
   if (file.size > MAX_IMAGE_BYTES) throw new Error("Image is larger than 8 MB.");
   const bytes = Buffer.from(await file.arrayBuffer());
   const name = `${slug.slice(0, 60)}-${randomBytes(4).toString("hex")}.${ext}`;
+  if (storageMode() === "supabase") {
+    await sb.uploadImage(name, file.type, await file.arrayBuffer());
+    return `/api/img/${name}`;
+  }
   if (storageMode() === "drive") {
     const id = await drive.createFile(process.env.DRIVE_IMAGES_FOLDER_ID!, name, file.type, bytes);
     return `/api/img/${id}`;

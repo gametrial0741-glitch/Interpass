@@ -4,12 +4,13 @@ import type { Post } from "@/lib/types";
 import { savePostAction, type FormState } from "../../actions";
 
 type Opt = { v: string; l: string };
-type Props = { post: Post; drive: boolean; countries: Opt[]; cats: Opt[]; grades: Opt[] };
+type Props = { post: Post; store: "supabase" | "drive" | "repo"; countries: Opt[]; cats: Opt[]; grades: Opt[] };
 
 const LICENCES = ["Own photo (InterPass)", "Unsplash Licence", "Pexels Licence", "CC BY 4.0", "CC BY-SA 4.0", "CC0 / Public domain", "Press kit (permission on file)"];
 
-export function EditForm({ post, drive, countries, cats, grades }: Props) {
+export function EditForm({ post, store, countries, cats, grades }: Props) {
   const [st, act, pending] = useActionState<FormState, FormData>(savePostAction, {});
+  const drive = store === "drive";
   const [mode, setMode] = useState<"keep" | "upload" | "drive" | "remove">("keep");
   const [preview, setPreview] = useState<string | undefined>(post.img);
   const x = post.en;
@@ -40,8 +41,8 @@ export function EditForm({ post, drive, countries, cats, grades }: Props) {
             <fieldset className="adm-radios">
               <legend>Change photo</legend>
               <label><input type="radio" name="imgMode" value="keep" checked={mode === "keep"} onChange={() => { setMode("keep"); setPreview(post.img); }} /> Keep current</label>
-              <label><input type="radio" name="imgMode" value="upload" checked={mode === "upload"} onChange={() => setMode("upload")} /> Upload from computer{drive ? " (saved to Google Drive)" : ""}</label>
-              <label><input type="radio" name="imgMode" value="drive" checked={mode === "drive"} onChange={() => setMode("drive")} disabled={!drive} /> Use a file already in the Drive images folder{!drive && " (connect Drive first)"}</label>
+              <label><input type="radio" name="imgMode" value="upload" checked={mode === "upload"} onChange={() => setMode("upload")} /> Upload from computer{drive ? " (saved to Google Drive)" : store === "supabase" ? " (saved to Supabase)" : ""}</label>
+              {store !== "supabase" && <label><input type="radio" name="imgMode" value="drive" checked={mode === "drive"} onChange={() => setMode("drive")} disabled={!drive} /> Use a file already in the Drive images folder{!drive && " (connect Drive first)"}</label>}
               {post.img && <label><input type="radio" name="imgMode" value="remove" checked={mode === "remove"} onChange={() => setMode("remove")} /> Remove photo</label>}
             </fieldset>
             {mode === "upload" && (
