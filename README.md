@@ -1,6 +1,6 @@
 # InterPass
 
-Study-abroad news and tools for Thai international-school students, parents and teachers. Spec: `PROJECT_BRIEF.md` (handoff of 20 Nov 2026).
+Study-abroad news and tools for Thai international-school students, parents and teachers. Spec: `PROJECT_BRIEF.md` (handoff of 20 Nov 2026). Latest handoff: `HANDOFF.md`. Deploy: `DEPLOY.md`.
 
 ## Layout
 
@@ -20,6 +20,8 @@ cd web && npm install && npm run dev   # http://localhost:3000
 Set `NEXT_PUBLIC_SITE_URL` in production so the sitemap, robots.txt and canonical URLs use the real domain.
 
 ## Status
+
+> Current state, deploy steps and open items: **`HANDOFF.md`** (12 Dec 2026). The list below is from the first build.
 
 Done (English-only site, brief §15):
 - Routes: `/`, `/country/[uk|us|sg|nz|au|cn]`, `/news/[slug]`, `/explore`, `/me`, `/editorial-policy`, `/install`, `/book`; SSG + 1-hour ISR
