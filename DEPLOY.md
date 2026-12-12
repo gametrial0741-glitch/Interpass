@@ -49,11 +49,9 @@ Every push to `master` builds and deploys automatically.
 
 ### Page cache
 
-Cached pages (home, news, country) are kept in an R2 bucket, `interpass-opennext-cache`. The deploy command creates the bucket if it is missing.
+The initial deployment does not require R2. It uses a non-persistent Worker cache, so cached pages may be regenerated after a Worker restart and cache behavior is not shared across instances.
 
-If the deploy fails with an R2 error, open **R2 Object Storage** in the dashboard once to switch R2 on (the free allowance is enough), or create a bucket with that name yourself, then retry.
-
-Pages refresh every 5 minutes, so a published edit appears within 5 minutes.
+R2 can be enabled later by restoring the R2 incremental-cache override and the `NEXT_INC_CACHE_R2_BUCKET` binding. Pages refresh every 5 minutes when the persistent cache is enabled.
 
 ### Limits worth knowing
 

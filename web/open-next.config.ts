@@ -1,10 +1,11 @@
-// Cloudflare Workers build (OpenNext). Pages that revalidate (home, news, country) are cached in
-// R2 and refreshed in the background; see wrangler.jsonc for the bucket.
+// Cloudflare Workers build (OpenNext). This initial deployment uses the
+// non-persistent cache so it does not require a paid/usage-billed R2 subscription.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
 import memoryQueue from "@opennextjs/cloudflare/overrides/queue/memory-queue";
 
 export default defineCloudflareConfig({
-  incrementalCache: r2IncrementalCache,
+  // Start without a paid/usage-billed R2 subscription. Revalidation falls back
+  // to the Worker runtime's non-persistent cache until R2 is enabled later.
+  incrementalCache: "dummy",
   queue: memoryQueue,
 });

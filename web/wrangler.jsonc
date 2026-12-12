@@ -15,9 +15,5 @@
     // The worker calls itself to refresh cached pages in the background.
     { "binding": "WORKER_SELF_REFERENCE", "service": "interpass" }
   ],
-  "r2_buckets": [
-    // Cached pages (home, news, country). The deploy command creates the bucket if it is missing.
-    { "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "interpass-opennext-cache" }
-  ],
   "observability": { "enabled": true }
 }
