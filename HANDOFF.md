@@ -1,7 +1,7 @@
 # InterPass: project handoff
 
-**As of:** 12 Dec 2026, commit `a430b87` on `master`.
-**Repo:** `krittinrj-del/interpass` on GitHub. The repo is still empty: the push is blocked until the Claude GitHub App is given access (see "Deploy status").
+**As of:** 12 Dec 2026.
+**Repo:** `krittinrj-del/interpass` on GitHub, branch `master`.
 **Owner / news reviewer:** Krittin.
 
 InterPass is a study-abroad news and tools site for Thai international-school students (IGCSE / IB / A-Level / AP) and their parents. It covers the UK, US, Singapore, New Zealand, Australia and China. The UI is English-only (brief §15). The original spec is `PROJECT_BRIEF.md`, written in Thai, dated 20 Nov 2026. This file says where the build stands now. `README.md` § Status is older than this file.
@@ -14,7 +14,7 @@ InterPass is a study-abroad news and tools site for Thai international-school st
 |---|---|
 | Code ready for Cloudflare Workers (OpenNext) | Done. Tested locally in the Workers runtime. |
 | Supabase storage for stories and photos | Done. Tested against a local mock of the Supabase API, under Node and Workers. Not yet run against a real project. |
-| Push to GitHub | **Blocked.** GitHub returns 403 because the Claude GitHub App has no access to `interpass`. Fix it at github.com/apps/claude/installations/select_target: add `interpass` to the app, then run `git push -u origin master`. The `origin` remote is already set. |
+| Push to GitHub | Done (`master`). |
 | Create the Supabase project and run `supabase/schema.sql` | To do (owner). |
 | Import the repo in Cloudflare, set variables and secrets | To do (owner). |
 | First save in `/admin` to copy the stories into Supabase | To do. |
