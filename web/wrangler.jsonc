@@ -11,6 +11,9 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://interpass.krittinrj.workers.dev"
+  },
   "services": [
     // The worker calls itself to refresh cached pages in the background.
     { "binding": "WORKER_SELF_REFERENCE", "service": "interpass" }

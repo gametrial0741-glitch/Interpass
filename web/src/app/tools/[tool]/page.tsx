@@ -26,8 +26,9 @@ import cost from "../../../../../data/cost-presets.json";
 import tariff from "../../../../../data/ucas-tariff-alevel.json";
 import { Eyebrow } from "@/components/Eyebrow";
 
-export const dynamicParams = false;
-export const generateStaticParams = () => TOOLS.map((t) => ({ tool: t.slug }));
+// Render tool pages in the Worker runtime. Keeping this route dynamic avoids
+// Cloudflare serving the fallback 404 for the generated dynamic HTML assets.
+export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ tool: string }> }) {
   const t = toolBySlug((await params).tool);
   return t ? { title: t.title, description: t.short, alternates: { canonical: `/tools/${t.slug}` } } : {};
