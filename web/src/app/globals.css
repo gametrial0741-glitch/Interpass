@@ -326,6 +326,11 @@ main{overflow-x:clip}
 .tool:hover,.tool:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0824491f;border-color:var(--coral)}
 .tool .tgo{color:var(--coralink);font-weight:600;font-size:15px;margin-top:4px}
 .tool:hover .tgo{text-decoration:underline}
+.goal-picker{display:grid;gap:14px;justify-items:start}
+.goal-picker ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));width:100%;gap:16px 32px;padding-inline-start:1.6em}
+.goal-picker li p{margin:.25em 0;color:var(--soft)}
+.goal-picker button[aria-pressed=true]{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){.goal-picker ol{animation:tools-arrive .22s ease-out}}
 @keyframes tools-arrive{
   from{opacity:.8;translate:0 6px}
   to{opacity:1;translate:0 0}
