@@ -326,6 +326,24 @@ main{overflow-x:clip}
 .tool:hover,.tool:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0824491f;border-color:var(--coral)}
 .tool .tgo{color:var(--coralink);font-weight:600;font-size:15px;margin-top:4px}
 .tool:hover .tgo{text-decoration:underline}
+@keyframes tools-arrive{
+  from{opacity:.8;translate:0 6px}
+  to{opacity:1;translate:0 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .thub>.tool{animation:tools-arrive .28s ease-out backwards}
+  .thub>.tool:nth-child(3n+2){animation-delay:40ms}
+  .thub>.tool:nth-child(3n){animation-delay:80ms}
+  .thub .tgo{justify-self:start;transition:translate .16s ease-out}
+  .thub>.tool:focus-visible .tgo{translate:4px 0}
+  .thub>.tool:active{transform:scale(.99)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .thub>.tool:hover .tgo{translate:4px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .thub>.tool:focus-visible{transform:none}
+}
 .tstat{justify-self:start;font-size:13px;font-weight:600;background:var(--sky);border-radius:999px;padding:3px 10px}
 .ticon{color:var(--coral);flex:none}
 .tool.small{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px}
