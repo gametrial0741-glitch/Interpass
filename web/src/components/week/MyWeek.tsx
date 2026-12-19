@@ -46,6 +46,11 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
   const [copied, setCopied] = useState<string>("");
   const [month, setMonth] = useState<string | null>(null);
   const day = sel ?? today;
+  const [view, setView] = useState<"Today" | "Week" | "Year">("Today");
+  const [yearOffset, setYearOffset] = useState(0);
+  const year = Number(today.slice(0, 4)) + yearOffset;
+  const [goalTitle, setGoalTitle] = useState("");
+  const goals = t.termGoals ?? [];
   const st = weekStats(t, today);
   const box = useRef<HTMLDivElement>(null);
 
@@ -56,7 +61,17 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
         <h2>{hello}{prof ? `, ${prof.name}` : ""}</h2>
         <span className="note">{dayName(today)}, {fmtDate(today)}{labels[today] ? ` · ${labels[today]}` : ""}</span>
       </div>
-      <BooksArt />
+      {compact ? <BooksArt /> : <svg className="planner-pals" viewBox="0 0 180 108" aria-hidden="true">
+        <g stroke="#152d53" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+          <path fill="#c1dcfa" d="M4 106q0-40 37-40t38 40z"/><path fill="#183657" d="M16 56Q6 12 36 13q33-6 29 45z"/>
+          <ellipse fill="#fff8ee" cx="41" cy="45" rx="20" ry="24"/><path fill="#183657" d="M21 41q-2-24 20-25 20-1 22 20-14 3-20-10-4 12-22 15z"/>
+          <path fill="none" stroke="#90bdf6" strokeWidth="6" d="M15 45Q12 10 39 9q29-1 29 35"/><g fill="#86b1e6"><rect x="12" y="39" width="9" height="18" rx="4"/><rect x="62" y="39" width="9" height="18" rx="4"/></g>
+          <path fill="#608bd0" d="M82 106q1-33 32-37l14 1q15-4 24-32l16 8q-8 38-25 43l2 17z"/>
+          <path fill="#fff8ee" d="m152 39-2-12q0-6 4-4l4 7-1-17q1-5 4-1l3 14 3-13q3-4 4 1l-2 17 6-7q5-1 3 4l-12 17z"/>
+          <ellipse fill="#fff8ee" cx="114" cy="47" rx="21" ry="25"/><path fill="#183657" d="M92 43q-9-13 0-21-2-11 9-12 6-9 16-3 14-2 16 10 12 9 1 21-8-1-12-11-12 9-30 8z"/>
+          <g fill="none"><circle cx="106" cy="46" r="7"/><circle cx="123" cy="46" r="7"/><path d="M113 46h3m-8 12q6 7 12-1M30 46l3-1m13 0 3 1m-14 8q6 6 12-1"/></g>
+          <path fill="#edf5ff" d="m31 79 20 4 21-5-2 24-19 3-19-5z"/><path d="m51 84 0 18"/>
+        </g></svg>}
       <div className="mwpct">
         <span className="big"><CountUp value={st.pct} format={(n) => `${Math.round(n)}%`} /></span>
         <span className="note">{st.done} of {st.of} done this week</span>
@@ -137,8 +152,28 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
   const revThisMonth = [...revDays].filter((d) => d.startsWith(m)).length;
 
   return (
-    <div className="mw" ref={box}>
+    <div className="mw planner-board" ref={box}>
       {head}
+      <div className="row" role="group" aria-label="Planner view">{(["Today","Week","Year"] as const).map(v =>
+        <button key={v} className="chip" aria-pressed={view === v} onClick={() => {setView(v); if(v === "Today") setSel(null);}}>{v}</button>)}</div>
+      <section className="panel term-goals"><h3>Term goals</h3>
+        <form className="row" onSubmit={e => {e.preventDefault(); if(!goalTitle.trim()) return; setTool("termGoals", [...goals, {id:newId(), title:goalTitle.trim()}]); setGoalTitle("");}}>
+          <input aria-label="New term goal" placeholder="e.g. Prepare my UK applications" maxLength={90} value={goalTitle} onChange={e => setGoalTitle(e.target.value)} />
+          <button className="ghost" disabled={!goalTitle.trim()}>Add goal</button>
+        </form>
+        {goals.map(g => {const linked = tasks.filter(x => x.goalId === g.id); const count = linked.filter(x => x.done).length; return <div key={g.id}>
+          <b>{g.title}</b> <small aria-live="polite">{count}/{linked.length} tasks done</small>
+          <div className="bar"><i style={{width: (linked.length ? 100*count/linked.length : 0)+"%"}} /></div></div>;})}
+      </section>
+      {view === "Today" && <Agenda key={state.active} day={today} today={today} onTick={toggle} />}
+      {view === "Year" && <section><div className="row"><button className="mini" aria-label="Previous year" onClick={() => setYearOffset(yearOffset-1)}>‹</button><h3>{year}</h3><button className="mini" aria-label="Next year" onClick={() => setYearOffset(yearOffset+1)}>›</button></div>
+        <div className="planner-year">{Array.from({length:12}, (_,i) => {
+          const ym = year+"-"+String(i+1).padStart(2,"0");
+          const dots: Record<string, number> = {};
+          for(const task of tasks) if(task.date.startsWith(ym)) dots[task.date]=(dots[task.date]??0)+1;
+          return <div className="panel" key={ym}><MonthGrid month={ym} today={today} dots={dots} label="Planned tasks" onPick={date => {setSel(date);setView("Week");}} /></div>;
+        })}</div></section>}
+      {view === "Week" && <>
 
       <div className="wstrip">
         <div className="wnav">
@@ -220,6 +255,7 @@ export function MyWeek({ serverToday, templates, subjects, events, compact }: {
           </div>
         </div>
       </div>
+      </>}
     </div>
   );
 }

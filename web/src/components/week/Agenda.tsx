@@ -13,6 +13,7 @@ const LABELS = ["School day", "Exam day", "Mock exam", "Interview day", "Study d
 function TaskRow({ x, onTick }: { x: Task; onTick: (x: Task, el: HTMLElement | null) => void }) {
   const { state, setTool } = useUserState();
   const tasks = state.tools.tasks ?? [];
+  const goals = state.tools.termGoals ?? [];
   const [open, setOpen] = useState(false), [edit, setEdit] = useState(false), [pick, setPick] = useState(false);
   const [title, setTitle] = useState(x.title), [time, setTime] = useState(x.time ?? "");
   const box = useRef<HTMLDivElement>(null);
@@ -42,7 +43,11 @@ function TaskRow({ x, onTick }: { x: Task; onTick: (x: Task, el: HTMLElement | n
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>
       </button>
       <span className="ttime">{x.time ?? ""}</span>
-      <span className="ttitle">{x.title}<small><i className={`pdot pri-${x.pri}`} />{PRI[x.pri]} · {KINDS.find((k) => k[0] === x.kind)![1]}</small></span>
+      <span className="ttitle">{x.title}<small><i className={`pdot pri-${x.pri}`} />{PRI[x.pri]} · {KINDS.find((k) => k[0] === x.kind)![1]}</small>
+        {goals.length > 0 && <select aria-label={`Term goal for ${x.title}`} value={x.goalId ?? ""} onChange={e => upd({ goalId: e.target.value || undefined })}>
+          <option value="">No term goal</option>{goals.map(g => <option key={g.id} value={g.id}>{g.title}</option>)}
+        </select>}
+      </span>
       <div className="tmenu" ref={box}>
         <button className="more" aria-haspopup="menu" aria-expanded={open} aria-label={`More for ${x.title}`} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
@@ -72,9 +77,10 @@ export function Agenda({ day, today, onTick }: { day: string; today: string; onT
   const agenda = tasks.filter((y) => y.date === day).sort(byTime);
   const [title, setTitle] = useState(""), [time, setTime] = useState(""), [pri, setPri] = useState<Pri>("m"), [kind, setKind] = useState<Task["kind"]>("other");
   const [naming, setNaming] = useState(false), [label, setLabel] = useState("");
+  const [goalId, setGoalId] = useState("");
   const add = () => {
     if (!title.trim()) return;
-    setTool("tasks", [...tasks, { id: newId(), title: title.trim().slice(0, 90), date: day, time: time || undefined, pri, done: false, kind, ref: kind === "rev" ? title.trim() : undefined }]);
+    setTool("tasks", [...tasks, { id: newId(), title: title.trim().slice(0, 90), date: day, time: time || undefined, goalId: t.termGoals?.some(g => g.id === goalId) ? goalId : undefined, pri, done: false, kind, ref: kind === "rev" ? title.trim() : undefined }]);
     setTitle(""); setTime("");
   };
   const saveLabel = (v: string) => {
@@ -106,6 +112,9 @@ export function Agenda({ day, today, onTick }: { day: string; today: string; onT
       </div>
       <div className="row" role="group" aria-label="Type">{KINDS.map(([k, n]) => <button key={k} className="chip sm" aria-pressed={kind === k} onClick={() => setKind(k)}>{n}</button>)}</div>
       <div className="row" role="group" aria-label="Priority">{(Object.keys(PRI) as Pri[]).map((k) => <button key={k} className={`chip sm pri-${k}`} aria-pressed={pri === k} onClick={() => setPri(k)}><i aria-hidden="true" />{PRI[k]}</button>)}</div>
+      {!!t.termGoals?.length && <label>Term goal <select value={goalId} onChange={e => setGoalId(e.target.value)}>
+        <option value="">No term goal</option>{t.termGoals.map(g => <option key={g.id} value={g.id}>{g.title}</option>)}
+      </select></label>}
       <button className="pri" onClick={add} disabled={!title.trim()}>Add task</button>
       <div>{agenda.length ? agenda.map((x) => <TaskRow key={x.id} x={x} onTick={onTick} />) : <div className="empty">Nothing planned yet. Add a task above.</div>}</div>
       <p className="note" style={{ margin: 0 }}>Tap a circle to tick. The ··· button edits, moves, copies or deletes a task. Unfinished tasks move to “Carried over” the next day.</p>

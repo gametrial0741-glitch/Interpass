@@ -397,6 +397,16 @@ nav :focus-visible,footer :focus-visible,.ticker :focus-visible,.hero :focus-vis
 .mwtitle{display:grid;gap:2px}
 .mwtitle h2{font-size:clamp(34px,5vw,52px);line-height:1.05}
 .mwart{width:120px;height:100px}
+.planner-pals{width:100%;max-width:180px;min-width:80px}
+.planner-board .mwhead{background:linear-gradient(115deg,#182e58,#375b9b);color:white}
+.planner-board .mwhead :is(.note,.big,h2){color:inherit}
+.planner-year{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.term-goals{display:grid;gap:12px}.term-goals input,.ttitle select{max-width:100%}
+@keyframes planner-ink{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+  .planner-board .task.done .tick path{stroke-dasharray:24;animation:planner-ink .35s ease-out}
+  .term-goals .bar i{transition:width .32s ease-out}
+}
 .mwpct{display:grid;gap:4px;justify-items:start}
 .mwpct ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;width:100%;font-size:14px}
 .mwpct li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}

@@ -8,7 +8,7 @@ export const monthName = (ym: string) => `${MONTHS[+ym.slice(5) - 1]} ${ym.slice
 
 /** A Monday-first month grid. `marked` days are filled; `dots` show a count; days are buttons when onPick is given. */
 export function MonthGrid({ month, onMonth, today, marked, dots, titles, picked, onPick, dark, label }: {
-  month: string; onMonth: (m: string) => void; today: string; marked?: Set<string>; dots?: Record<string, number>; titles?: Record<string, string[]>;
+  month: string; onMonth?: (m: string) => void; today: string; marked?: Set<string>; dots?: Record<string, number>; titles?: Record<string, string[]>;
   picked?: string; onPick?: (d: string) => void; dark?: boolean; label: string;
 }) {
   const first = month + "-01", lead = (new Date(first + "T00:00:00Z").getUTCDay() + 6) % 7;
@@ -17,10 +17,10 @@ export function MonthGrid({ month, onMonth, today, marked, dots, titles, picked,
   return (
     <div className={`mgrid${dark ? " dark" : ""}${titles ? " wide" : ""}`}>
       <div className="mghead">
-        <button className="mini" onClick={() => onMonth(shiftMonth(month, -1))} aria-label="Previous month">‹</button>
+        {onMonth && <button className="mini" onClick={() => onMonth(shiftMonth(month, -1))} aria-label="Previous month">‹</button>}
         <b aria-live="polite">{monthName(month)}</b>
-        {month !== today.slice(0, 7) && <button className="chip sm" onClick={() => onMonth(today.slice(0, 7))}>This month</button>}
-        <button className="mini" onClick={() => onMonth(shiftMonth(month, 1))} aria-label="Next month">›</button>
+        {onMonth && month !== today.slice(0, 7) && <button className="chip sm" onClick={() => onMonth(today.slice(0, 7))}>This month</button>}
+        {onMonth && <button className="mini" onClick={() => onMonth(shiftMonth(month, 1))} aria-label="Next month">›</button>}
       </div>
       <div className="mgdays" role="grid" aria-label={`${label}, ${monthName(month)}`}>
         {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} className="mgw" aria-hidden="true">{d}</span>)}
